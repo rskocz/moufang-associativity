@@ -1,0 +1,2653 @@
+def MoufangAssoc.Research.Conclusion.{u} : (Q : Type u) → [MoufangAssoc.MoufangLoop Q] → [Fintype Q] → Prop :=
+fun Q [MoufangAssoc.MoufangLoop Q] [Fintype Q] =>
+  MoufangAssoc.assocProb Q ≤ 43 / 64 ∧ (MoufangAssoc.assocProb Q = 43 / 64 ↔ MoufangAssoc.Audit.QuotientIsCube Q)
+def MoufangAssoc.Research.PaigeClassification.{u} : Prop :=
+∀ (R : Type u) [inst : MoufangAssoc.MoufangLoop R] [Fintype R],
+  MoufangAssoc.IsMinimalNonassoc R →
+    ∀ (A : MoufangAssoc.NormalSubloop R),
+      A ≠ ⊥ →
+        (∀ (K : MoufangAssoc.NormalSubloop R), K ≠ ⊥ → A.carrier ⊆ K.carrier) →
+          (∃ a ∈ A, ∃ b ∈ A, ∃ c ∈ A, ¬MoufangAssoc.Assoc a b c) →
+            ∃ F x x_1,
+              Nonempty (MoufangAssoc.LoopEquiv R (MoufangAssoc.PaigeSimple F)) ∨
+                Odd (Fintype.card F) ∧ Nonempty (MoufangAssoc.LoopEquiv R (MoufangAssoc.PaigeExt F))
+def MoufangAssoc.Research.HasAssociativeNormalSeries.{u_1} : (Q : Type u_1) → [MoufangAssoc.MoufangLoop Q] → Prop :=
+fun Q [MoufangAssoc.MoufangLoop Q] =>
+  ∃ n K,
+    K 0 = ⊥ ∧
+      K n = ⊤ ∧
+        ∀ i < n,
+          (K i).carrier ⊆ (K (i + 1)).carrier ∧
+            ∀ a ∈ K (i + 1), ∀ b ∈ K (i + 1), ∀ c ∈ K (i + 1), a * b * c * (a * (b * c))⁻¹ ∈ K i
+structure MoufangAssoc.Research.ExceptionalPair.{u} {Q : Type u} [MoufangAssoc.MoufangLoop Q] [Fintype Q] (x y : Q) :
+  Prop
+number of parameters: 5
+fields:
+  MoufangAssoc.Research.ExceptionalPair.proper : MoufangAssoc.S_xy x y ≠ Set.univ
+  MoufangAssoc.Research.ExceptionalPair.large : 2 * Fintype.card Q < 3 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)
+  MoufangAssoc.Research.ExceptionalPair.noncommuting : x * y ≠ y * x
+  MoufangAssoc.Research.ExceptionalPair.nontrivial : MoufangAssoc.compC x y ∈ MoufangAssoc.fixedPairAdjoint x y ∧
+      MoufangAssoc.compC x y ≠ 1
+  MoufangAssoc.Research.ExceptionalPair.group : ∀ a ∈ MoufangAssoc.fixedPairAdjoint x y,
+      ∀ b ∈ MoufangAssoc.fixedPairAdjoint x y, ∀ c ∈ MoufangAssoc.fixedPairAdjoint x y, MoufangAssoc.Assoc a b c
+  MoufangAssoc.Research.ExceptionalPair.no_normal_core : ∀ (K : MoufangAssoc.NormalSubloop Q),
+      K.carrier ⊆ MoufangAssoc.fixedPairAdjoint x y → K = ⊥
+constructor:
+  MoufangAssoc.Research.ExceptionalPair.mk.{u} {Q : Type u} [MoufangAssoc.MoufangLoop Q] [Fintype Q] {x y : Q}
+    (proper : MoufangAssoc.S_xy x y ≠ Set.univ)
+    (large : 2 * Fintype.card Q < 3 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)) (noncommuting : x * y ≠ y * x)
+    (nontrivial : MoufangAssoc.compC x y ∈ MoufangAssoc.fixedPairAdjoint x y ∧ MoufangAssoc.compC x y ≠ 1)
+    (group :
+      ∀ a ∈ MoufangAssoc.fixedPairAdjoint x y,
+        ∀ b ∈ MoufangAssoc.fixedPairAdjoint x y, ∀ c ∈ MoufangAssoc.fixedPairAdjoint x y, MoufangAssoc.Assoc a b c)
+    (no_normal_core : ∀ (K : MoufangAssoc.NormalSubloop Q), K.carrier ⊆ MoufangAssoc.fixedPairAdjoint x y → K = ⊥) :
+    MoufangAssoc.Research.ExceptionalPair x y
+def MoufangAssoc.Research.SimpleSizes : ℕ → Prop :=
+fun n => n < 24 ∨ Odd n ∨ ∃ p, Nat.Prime p ∧ n = 2 * p
+def MoufangAssoc.Research.OrderObstruction : ℕ → Prop :=
+fun n => Even n ∧ ∃ h k, 3 ≤ h ∧ 8 ≤ k ∧ n = h * k
+def MoufangAssoc.Research.nucleusIndex.{u_2} : (Q : Type u_2) → [MoufangAssoc.MoufangLoop Q] → [Fintype Q] → ℕ :=
+fun Q [MoufangAssoc.MoufangLoop Q] [Fintype Q] =>
+  Fintype.card (MoufangAssoc.LoopQuotient (MoufangAssoc.nucleusNormalSubloop Q))
+structure MoufangAssoc.Research.Obstruction.{u} (R : Type u) [MoufangAssoc.MoufangLoop R] [Fintype R] : Prop
+number of parameters: 3
+fields:
+  MoufangAssoc.Research.Obstruction.minimal : MoufangAssoc.IsMinimalNonassoc R
+  MoufangAssoc.Research.Obstruction.nucleus : MoufangAssoc.Nucleus R = {1}
+  MoufangAssoc.Research.Obstruction.monolith : ∃ A,
+      A ≠ ⊥ ∧
+        (∀ (K : MoufangAssoc.NormalSubloop R), K ≠ ⊥ → A.carrier ⊆ K.carrier) ∧
+          ∃ a ∈ A, ∃ b ∈ A, ∃ c ∈ A, ¬MoufangAssoc.Assoc a b c
+  MoufangAssoc.Research.Obstruction.probability : 43 / 64 ≤ MoufangAssoc.assocProb R
+  MoufangAssoc.Research.Obstruction.majority : ∃ x y,
+      MoufangAssoc.S_xy x y ≠ Set.univ ∧ Fintype.card R < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)
+constructor:
+  MoufangAssoc.Research.Obstruction.mk.{u} {R : Type u} [MoufangAssoc.MoufangLoop R] [Fintype R]
+    (minimal : MoufangAssoc.IsMinimalNonassoc R) (nucleus : MoufangAssoc.Nucleus R = {1})
+    (monolith :
+      ∃ A,
+        A ≠ ⊥ ∧
+          (∀ (K : MoufangAssoc.NormalSubloop R), K ≠ ⊥ → A.carrier ⊆ K.carrier) ∧
+            ∃ a ∈ A, ∃ b ∈ A, ∃ c ∈ A, ¬MoufangAssoc.Assoc a b c)
+    (probability : 43 / 64 ≤ MoufangAssoc.assocProb R)
+    (majority :
+      ∃ x y, MoufangAssoc.S_xy x y ≠ Set.univ ∧ Fintype.card R < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)) :
+    MoufangAssoc.Research.Obstruction R
+structure MoufangAssoc.Research.RemainingPair.{u} {Q : Type u} [MoufangAssoc.MoufangLoop Q] [Fintype Q] (x y : Q) : Prop
+number of parameters: 5
+parents:
+  MoufangAssoc.Research.RemainingPair.toExceptionalPair : MoufangAssoc.Research.ExceptionalPair x y
+fields:
+  MoufangAssoc.Research.ExceptionalPair.proper : MoufangAssoc.S_xy x y ≠ Set.univ
+  MoufangAssoc.Research.ExceptionalPair.large : 2 * Fintype.card Q < 3 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)
+  MoufangAssoc.Research.ExceptionalPair.noncommuting : x * y ≠ y * x
+  MoufangAssoc.Research.ExceptionalPair.nontrivial : MoufangAssoc.compC x y ∈ MoufangAssoc.fixedPairAdjoint x y ∧
+      MoufangAssoc.compC x y ≠ 1
+  MoufangAssoc.Research.ExceptionalPair.group : ∀ a ∈ MoufangAssoc.fixedPairAdjoint x y,
+      ∀ b ∈ MoufangAssoc.fixedPairAdjoint x y, ∀ c ∈ MoufangAssoc.fixedPairAdjoint x y, MoufangAssoc.Assoc a b c
+  MoufangAssoc.Research.ExceptionalPair.no_normal_core : ∀ (K : MoufangAssoc.NormalSubloop Q),
+      K.carrier ⊆ MoufangAssoc.fixedPairAdjoint x y → K = ⊥
+  MoufangAssoc.Research.RemainingPair.outside : ∃ a, a * a ∉ MoufangAssoc.fixedSetStabilizer x y
+  MoufangAssoc.Research.RemainingPair.spread : ∀ (N : MoufangAssoc.NormalSubloop Q),
+      ∀ t ∉ N,
+        ∀ (z : Q), ∃ w, ¬MoufangAssoc.Assoc x y w ∧ MoufangAssoc.LoopQuotient.mk N w ≠ MoufangAssoc.LoopQuotient.mk N z
+  MoufangAssoc.Research.RemainingPair.sizes : ∃ k q r,
+      k = MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y) ∧
+        6 ≤ k ∧
+          Fintype.card Q = k * q ∧
+            MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ = k * r ∧ 3 ≤ r ∧ 3 * r < q ∧ q + 4 ≤ 8 * r
+constructor:
+  MoufangAssoc.Research.RemainingPair.mk.{u} {Q : Type u} [MoufangAssoc.MoufangLoop Q] [Fintype Q] {x y : Q}
+    (toExceptionalPair : MoufangAssoc.Research.ExceptionalPair x y)
+    (outside : ∃ a, a * a ∉ MoufangAssoc.fixedSetStabilizer x y)
+    (spread :
+      ∀ (N : MoufangAssoc.NormalSubloop Q),
+        ∀ t ∉ N,
+          ∀ (z : Q),
+            ∃ w, ¬MoufangAssoc.Assoc x y w ∧ MoufangAssoc.LoopQuotient.mk N w ≠ MoufangAssoc.LoopQuotient.mk N z)
+    (sizes :
+      ∃ k q r,
+        k = MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y) ∧
+          6 ≤ k ∧
+            Fintype.card Q = k * q ∧
+              MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ = k * r ∧ 3 ≤ r ∧ 3 * r < q ∧ q + 4 ≤ 8 * r) :
+    MoufangAssoc.Research.RemainingPair x y
+field notation resolution order:
+  MoufangAssoc.Research.RemainingPair, MoufangAssoc.Research.ExceptionalPair
+def MoufangAssoc.Research.PossibleOrder : ℕ → Prop :=
+fun n => Even n ∧ ∃ k q, 6 ≤ k ∧ 10 ≤ q ∧ n = k * q
+MoufangAssoc.enveloping_triality : ∀ (Q : Type u_1) [inst : MoufangAssoc.MoufangLoop Q],
+  ∃ G x T e, ∀ (a b : Q), e (a * b) = T.mulM (e a) (e b)
+'MoufangAssoc.enveloping_triality' depends on axioms: [propext, Classical.choice, Quot.sound]
+MoufangAssoc.s_simple_orbit_classification : ∀ (D : Type u_1) [inst : Group D] (T : MoufangAssoc.TrialityData D)
+  (V : Subgroup D) (hVσ : ∀ v ∈ V, T.σ v ∈ V) (hVρ : ∀ v ∈ V, T.ρ v ∈ V) (F : Type u_1) [inst_1 : Group F]
+  [inst_2 : Fintype F] [IsSimpleGroup F],
+  (¬∀ (a b : F), a * b = b * a) →
+    ∀ (n : ℕ) [NeZero n] (eV : ↥V ≃* (Fin n → F)) (π_σ π_ρ : Equiv.Perm (Fin n)),
+      (∀ (v : ↥V) (i : Fin n), ∃ φ, eV ⟨T.σ ↑v, ⋯⟩ i = φ (eV v (π_σ⁻¹ i))) →
+        (∀ (v : ↥V) (i : Fin n), ∃ φ, eV ⟨T.ρ ↑v, ⋯⟩ i = φ (eV v (π_ρ⁻¹ i))) →
+          MoufangAssoc.GZLemma4 T V hVσ hVρ eV π_σ π_ρ
+'MoufangAssoc.s_simple_orbit_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+MoufangAssoc.Research.inputs_iff : MoufangAssoc.GZPublishedInputs ↔ MoufangAssoc.Research.PaigeClassification
+'MoufangAssoc.Research.inputs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.group_subloop : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  MoufangAssoc.IsMinimalNonassoc Q →
+    ∀ (B : MoufangAssoc.NormalSubloop Q),
+      B ≠ ⊥ → (∀ a ∈ B, ∀ b ∈ B, ∀ c ∈ B, MoufangAssoc.Assoc a b c) → MoufangAssoc.Research.Conclusion Q
+'MoufangAssoc.Research.group_subloop' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.normal_series : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  ¬MoufangAssoc.IsAssociative Q →
+    MoufangAssoc.Research.HasAssociativeNormalSeries Q → MoufangAssoc.Research.Conclusion Q
+'MoufangAssoc.Research.normal_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.cardSet_H_x_le_quarter : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x : Q}, x ∉ MoufangAssoc.Nucleus Q → 4 * MoufangAssoc.cardSet (MoufangAssoc.H_x x) ≤ Fintype.card Q
+'MoufangAssoc.cardSet_H_x_le_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.cardSet_nucleus_le_eighth : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  ¬MoufangAssoc.IsAssociative Q → 8 * MoufangAssoc.cardSet (MoufangAssoc.Nucleus Q) ≤ Fintype.card Q
+'MoufangAssoc.cardSet_nucleus_le_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.fixedPairAdjoint_mul : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y d e : Q},
+  d ∈ MoufangAssoc.fixedPairAdjoint x y →
+    e ∈ MoufangAssoc.fixedPairAdjoint x y → d * e ∈ MoufangAssoc.fixedPairAdjoint x y
+'MoufangAssoc.fixedPairAdjoint_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.fixedPairAdjoint_assoc : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y d e f : Q},
+  d ∈ MoufangAssoc.fixedPairAdjoint x y →
+    e ∈ MoufangAssoc.fixedPairAdjoint x y → f ∈ MoufangAssoc.fixedPairAdjoint x y → MoufangAssoc.Assoc d e f
+'MoufangAssoc.fixedPairAdjoint_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Bmap_shift_iff : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y : Q} [inst_1 : Fintype Q],
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    ∀ (t w : Q), MoufangAssoc.Assoc x y (w * ((MoufangAssoc.Bmap x y) t)⁻¹) ↔ MoufangAssoc.Assoc x y (w * t⁻¹)
+'MoufangAssoc.Bmap_shift_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.ahmadidelir_conjecture_strict_of_odd : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q], Odd (Fintype.card Q) → ¬MoufangAssoc.IsAssociative Q → MoufangAssoc.assocProb Q < 43 / 64
+'MoufangAssoc.ahmadidelir_conjecture_strict_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.half_of_index_le_seven : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q},
+  Fintype.card Q ≤ 7 * MoufangAssoc.cardSet (MoufangAssoc.H_x x) →
+    MoufangAssoc.S_xy x y ≠ Set.univ → 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) ≤ Fintype.card Q
+'MoufangAssoc.half_of_index_le_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.half_of_order_le_nineteen : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q},
+  Fintype.card Q ≤ 19 →
+    MoufangAssoc.S_xy x y ≠ Set.univ → 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) ≤ Fintype.card Q
+'MoufangAssoc.half_of_order_le_nineteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.link_transport : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y z w : Q},
+  MoufangAssoc.Assoc x z w →
+    MoufangAssoc.Assoc x (y * z) w → (MoufangAssoc.Assoc x y z ↔ MoufangAssoc.Assoc x y (w * z))
+'MoufangAssoc.link_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.strong_triangle : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q] {x y z : Q},
+  ¬MoufangAssoc.Assoc x y z →
+    Fintype.card Q + 2 * MoufangAssoc.cardSet (MoufangAssoc.H_x x) ≤
+      MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ + MoufangAssoc.cardSet (MoufangAssoc.S_xy x z)ᶜ +
+        MoufangAssoc.cardSet (MoufangAssoc.S_xy x (y * z))ᶜ
+'MoufangAssoc.strong_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.link_weight : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q] (x : Q)
+  (w : Q → ℕ) (m : ℕ),
+  (∀ (y z : Q), ¬MoufangAssoc.Assoc x y z → m ≤ w y + w z + w (y * z)) →
+    m * ∑ y, MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ ≤
+      3 * ∑ y, MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ * w y
+'MoufangAssoc.link_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.capped_row : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q] (x : Q),
+  (∀ (y : Q),
+      MoufangAssoc.S_xy x y ≠ Set.univ → 3 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) ≤ 2 * Fintype.card Q) →
+    have n := Fintype.card Q;
+    have h := MoufangAssoc.cardSet (MoufangAssoc.H_x x);
+    (n + 6 * h) * n * (n - h) ≤ 3 * (n + 4 * h) * ∑ y, MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ
+'MoufangAssoc.Research.capped_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.two_thirds : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  ¬MoufangAssoc.IsAssociative Q →
+    MoufangAssoc.Nucleus Q = {1} →
+      43 / 64 ≤ MoufangAssoc.assocProb Q →
+        ∃ x y, MoufangAssoc.S_xy x y ≠ Set.univ ∧ 2 * Fintype.card Q < 3 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)
+'MoufangAssoc.Research.two_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.routeA : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  MoufangAssoc.Research.PaigeClassification →
+    ¬MoufangAssoc.IsAssociative Q →
+      MoufangAssoc.assocProb Q ≤ 43 / 64 ∧ (MoufangAssoc.assocProb Q = 43 / 64 ↔ MoufangAssoc.Audit.QuotientIsCube Q)
+'MoufangAssoc.Research.routeA' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.routeB : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  ¬MoufangAssoc.IsAssociative Q →
+    ¬MoufangAssoc.Research.Conclusion Q →
+      ∃ R x x_1 π,
+        (∀ (x_2 y : Q), π (x_2 * y) = π x_2 * π y) ∧
+          Function.Surjective π ∧
+            MoufangAssoc.IsMinimalNonassoc R ∧
+              MoufangAssoc.Nucleus R = {1} ∧
+                Even (Fintype.card R) ∧
+                  24 ≤ Fintype.card R ∧
+                    (∀ (K : MoufangAssoc.NormalSubloop R),
+                        K ≠ ⊥ → ∃ a ∈ K, ∃ b ∈ K, ∃ c ∈ K, ¬MoufangAssoc.Assoc a b c) ∧
+                      43 / 64 ≤ MoufangAssoc.assocProb R ∧ ∃ x_2 y, MoufangAssoc.Research.ExceptionalPair x_2 y
+'MoufangAssoc.Research.routeB' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.small_order : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  ¬MoufangAssoc.IsAssociative Q → Fintype.card Q < 24 → MoufangAssoc.Research.Conclusion Q
+'MoufangAssoc.Research.small_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.finish : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  (∀ (R : Type u_1) [inst : MoufangAssoc.MoufangLoop R] [inst_2 : Fintype R],
+      MoufangAssoc.IsMinimalNonassoc R →
+        MoufangAssoc.Nucleus R = {1} →
+          (∀ (K : MoufangAssoc.NormalSubloop R), K ≠ ⊥ → ∃ a ∈ K, ∃ b ∈ K, ∃ c ∈ K, ¬MoufangAssoc.Assoc a b c) →
+            ∀ (x y : R),
+              MoufangAssoc.S_xy x y ≠ Set.univ →
+                3 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) ≤ 2 * Fintype.card R) →
+    ¬MoufangAssoc.IsAssociative Q → MoufangAssoc.Research.Conclusion Q
+'MoufangAssoc.Research.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+MoufangAssoc.Research.nucleusIndex_dvd : ∀ (Q : Type u_1) [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  MoufangAssoc.Research.nucleusIndex Q ∣ Fintype.card Q
+'MoufangAssoc.Research.nucleusIndex_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.dvd_nucleusIndex : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {R : Type u_2} [inst_2 : MoufangAssoc.MoufangLoop R] [inst_3 : Fintype R] (π : Q → R),
+  (∀ (a b : Q), π (a * b) = π a * π b) →
+    Function.Surjective π → MoufangAssoc.Nucleus R = {1} → Fintype.card R ∣ MoufangAssoc.Research.nucleusIndex Q
+'MoufangAssoc.Research.dvd_nucleusIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.index_obstruction : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  ¬MoufangAssoc.IsAssociative Q →
+    ¬MoufangAssoc.Research.Conclusion Q → MoufangAssoc.Research.OrderObstruction (MoufangAssoc.Research.nucleusIndex Q)
+'MoufangAssoc.Research.index_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.by_size : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  ¬MoufangAssoc.IsAssociative Q →
+    MoufangAssoc.Research.SimpleSizes (Fintype.card Q) ∨
+        MoufangAssoc.Research.SimpleSizes (MoufangAssoc.Research.nucleusIndex Q) →
+      MoufangAssoc.Research.Conclusion Q
+'MoufangAssoc.Research.by_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.table_by_size : ∀ {L : Type u_1} [inst : Mul L] [inst_1 : One L] [inst_2 : Fintype L],
+  (∀ (a : L), 1 * a = a) →
+    (∀ (a : L), a * 1 = a) →
+      (∀ (a : L), Function.Bijective fun b => a * b) →
+        (∀ (b : L), Function.Bijective fun a => a * b) →
+          (∀ (x y z : L), x * y * (z * x) = x * (y * z) * x) →
+            (¬∀ (x y z : L), x * y * z = x * (y * z)) →
+              (Fintype.card L < 24 ∨ Odd (Fintype.card L) ∨ ∃ p, Nat.Prime p ∧ Fintype.card L = 2 * p) →
+                64 * MoufangAssoc.Audit.count L ≤ 43 * Fintype.card L ^ 3 ∧
+                  (64 * MoufangAssoc.Audit.count L = 43 * Fintype.card L ^ 3 ↔
+                    ∃ π,
+                      (∀ (x y : L), π (x * y) = π x + π y) ∧
+                        Function.Surjective π ∧
+                          ∀ (n : L),
+                            π n = 0 ↔
+                              ∀ (a b : L), n * a * b = n * (a * b) ∧ a * n * b = a * (n * b) ∧ a * b * n = a * (b * n))
+'MoufangAssoc.Research.table_by_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.table_odd : ∀ {L : Type u_1} [inst : Mul L] [inst_1 : One L] [inst_2 : Fintype L],
+  (∀ (a : L), 1 * a = a) →
+    (∀ (a : L), a * 1 = a) →
+      (∀ (a : L), Function.Bijective fun b => a * b) →
+        (∀ (b : L), Function.Bijective fun a => a * b) →
+          (∀ (x y z : L), x * y * (z * x) = x * (y * z) * x) →
+            (¬∀ (x y z : L), x * y * z = x * (y * z)) →
+              Odd (Fintype.card L) → 64 * MoufangAssoc.Audit.count L < 43 * Fintype.card L ^ 3
+'MoufangAssoc.Research.table_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.square_bad_bound : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y a : Q}
+  [inst_1 : Fintype Q],
+  MoufangAssoc.Assoc x y (a * a) →
+    MoufangAssoc.cardSet (MoufangAssoc.S_xy (MoufangAssoc.compC x y) (a * a))ᶜ ≤
+      3 * MoufangAssoc.cardSet (MoufangAssoc.Research.overlap x y a)
+'MoufangAssoc.Research.square_bad_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.overlap_sum : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  (x y : Q),
+  ∑ a, MoufangAssoc.cardSet (MoufangAssoc.Research.overlap x y a) =
+    MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ
+'MoufangAssoc.Research.overlap_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.small_overlap_many : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q},
+  MoufangAssoc.S_xy x y ≠ Set.univ →
+    Fintype.card Q + 2 * MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y) ≤
+      3 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ + MoufangAssoc.cardSet (MoufangAssoc.Research.SmallOverlap x y)
+'MoufangAssoc.Research.small_overlap_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.small_overlap_square : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y a : Q},
+  MoufangAssoc.Research.LeastFailure x y →
+    a ∈ MoufangAssoc.Research.SmallOverlap x y →
+      MoufangAssoc.Assoc x y (a * a) → a * a ∈ MoufangAssoc.H_x (MoufangAssoc.compC x y)
+'MoufangAssoc.Research.small_overlap_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.normal_of_squares : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] (K : Set Q),
+  1 ∈ K →
+    (∀ {x : Q}, x ∈ K → x⁻¹ ∈ K) →
+      (∀ {x y : Q}, x ∈ K → y ∈ K → x * y ∈ K) → (∀ (a : Q), a * a ∈ K) → ∃ N, N.carrier = K
+'MoufangAssoc.Research.normal_of_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.single_coset_normal : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y : Q}
+  [inst_1 : Fintype Q],
+  MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y) = MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ →
+    ∃ N, N.carrier = MoufangAssoc.fixedSetStabilizer x y
+'MoufangAssoc.Research.single_coset_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.nonassoc_stabilizer_large : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y : Q}
+  [inst_1 : Fintype Q],
+  MoufangAssoc.S_xy x y ≠ Set.univ →
+    Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+      (∃ a ∈ MoufangAssoc.fixedSetStabilizer x y,
+          ∃ b ∈ MoufangAssoc.fixedSetStabilizer x y,
+            ∃ c ∈ MoufangAssoc.fixedSetStabilizer x y, ¬MoufangAssoc.Assoc a b c) →
+        16 ≤ MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y)
+'MoufangAssoc.Research.nonassoc_stabilizer_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.even_complement : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q},
+  Even (MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y)) →
+    Even (MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ)
+'MoufangAssoc.Research.even_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.twelve : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q},
+  MoufangAssoc.Research.Obstruction Q →
+    MoufangAssoc.Research.ExceptionalPair x y → 12 ≤ MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ
+'MoufangAssoc.Research.Obstruction.twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.order38 : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  MoufangAssoc.Research.Obstruction Q → 38 ≤ Fintype.card Q
+'MoufangAssoc.Research.Obstruction.order38' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.left_symmetry : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] (x : Q),
+  MoufangAssoc.Research.Symmetry (MoufangAssoc.L x)
+'MoufangAssoc.Research.left_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.right_symmetry : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] (x : Q),
+  MoufangAssoc.Research.Symmetry (MoufangAssoc.R x)
+'MoufangAssoc.Research.right_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.inner_symmetry : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] (x y : Q),
+  MoufangAssoc.Research.Symmetry (MoufangAssoc.Fmap x y)
+'MoufangAssoc.Research.inner_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.fibre_forces_group : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  (N : MoufangAssoc.NormalSubloop Q),
+  ∀ t ∉ N,
+    ∀ {a b : Q},
+      MoufangAssoc.Research.InFibre N a b → a ≠ b → ∃ U, U ≠ ⊥ ∧ ∀ x ∈ U, ∀ y ∈ U, ∀ z ∈ U, MoufangAssoc.Assoc x y z
+'MoufangAssoc.Research.fibre_forces_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.spread : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  MoufangAssoc.Research.Obstruction Q →
+    ∀ {x y : Q},
+      MoufangAssoc.S_xy x y ≠ Set.univ →
+        ∀ (N : MoufangAssoc.NormalSubloop Q),
+          ∀ t ∉ N,
+            ∀ (z : Q),
+              ∃ w, ¬MoufangAssoc.Assoc x y w ∧ MoufangAssoc.LoopQuotient.mk N w ≠ MoufangAssoc.LoopQuotient.mk N z
+'MoufangAssoc.Research.Obstruction.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.swing_pair : ∀ {Q : Type u_1} [inst : Fintype Q] [inst_1 : MoufangAssoc.MoufangLoop Q]
+  {a b c : Q},
+  ¬MoufangAssoc.Assoc a b c → Fintype.card Q ≤ 2 * (MoufangAssoc.Research.swing a + MoufangAssoc.Research.swing c)
+'MoufangAssoc.Research.swing_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.step_group : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  ∃ N,
+    (∀ (t : Q), t ∈ N ↔ Relation.EqvGen MoufangAssoc.Research.Step 1 t) ∧
+      ∀ x ∈ N, ∀ y ∈ N, ∀ z ∈ N, MoufangAssoc.Assoc x y z
+'MoufangAssoc.Research.step_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.min_swing : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q],
+  MoufangAssoc.Research.Obstruction Q → ∀ {a : Q}, a ≠ 1 → Fintype.card Q ≤ 4 * MoufangAssoc.Research.swing a
+'MoufangAssoc.Research.Obstruction.min_swing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.min_move : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  MoufangAssoc.Research.Obstruction Q →
+    ∀ (g : Equiv.Perm Q),
+      MoufangAssoc.Research.Symmetry g → g ≠ 1 → Fintype.card Q ≤ 8 * MoufangAssoc.Research.moveDist g 1
+'MoufangAssoc.Research.Obstruction.min_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.seven_eighths : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q],
+  MoufangAssoc.Research.Obstruction Q →
+    ∀ {x y : Q}, MoufangAssoc.S_xy x y ≠ Set.univ → Fintype.card Q ≤ 8 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ
+'MoufangAssoc.Research.Obstruction.seven_eighths' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.support : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  MoufangAssoc.Research.Obstruction Q →
+    ∀ {x y : Q},
+      MoufangAssoc.S_xy x y ≠ Set.univ →
+        Fintype.card Q + 4 * MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y) ≤
+          8 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ
+'MoufangAssoc.Research.Obstruction.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.two_cosets : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q],
+  MoufangAssoc.Research.Obstruction Q →
+    ∀ {x y : Q},
+      MoufangAssoc.S_xy x y ≠ Set.univ →
+        ∀ (N : MoufangAssoc.NormalSubloop Q),
+          ∀ t ∉ N,
+            MoufangAssoc.fixedSetStabilizer x y ⊆ N.carrier →
+              2 * MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y) ≤
+                MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ
+'MoufangAssoc.Research.Obstruction.two_cosets' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.strict_stabilizer : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q],
+  MoufangAssoc.Research.Obstruction Q →
+    ∀ {x y : Q},
+      MoufangAssoc.S_xy x y ≠ Set.univ →
+        MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y) < MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ
+'MoufangAssoc.Research.Obstruction.strict_stabilizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.row_card : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y : Q} [inst_1 : Fintype Q],
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    ∀ (z : Q),
+      MoufangAssoc.cardSet {u | MoufangAssoc.Research.row x y u = MoufangAssoc.Research.row x y z} =
+        MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y)
+'MoufangAssoc.Research.row_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.stabilizer_dvd_order : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y : Q}
+  [inst_1 : Fintype Q],
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y) ∣ Fintype.card Q
+'MoufangAssoc.Research.stabilizer_dvd_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.stabilizer_dvd_fail : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y : Q}
+  [inst_1 : Fintype Q],
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y) ∣ MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ
+'MoufangAssoc.Research.stabilizer_dvd_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.two_stabilizers : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q],
+  MoufangAssoc.Research.Obstruction Q →
+    ∀ {x y : Q},
+      MoufangAssoc.S_xy x y ≠ Set.univ →
+        Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+          2 * MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y) ≤ MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ
+'MoufangAssoc.Research.Obstruction.two_stabilizers' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Agree.adjoint : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {N : MoufangAssoc.NormalSubloop Q} {a c : Q},
+  MoufangAssoc.Research.Agree N 1 a → MoufangAssoc.Research.Agree N 1 c → c ∈ MoufangAssoc.H_x a
+'MoufangAssoc.Research.Agree.adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.agree_group : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  (N : MoufangAssoc.NormalSubloop Q),
+  ∃ U,
+    (∀ (t : Q), t ∈ U ↔ Relation.EqvGen (MoufangAssoc.Research.Agree N) 1 t) ∧
+      ∀ x ∈ U, ∀ y ∈ U, ∀ z ∈ U, MoufangAssoc.Assoc x y z
+'MoufangAssoc.Research.agree_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.rigid : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  MoufangAssoc.Research.Obstruction Q →
+    ∀ {N : MoufangAssoc.NormalSubloop Q} {u v : Q}, MoufangAssoc.Research.Agree N u v → u = v
+'MoufangAssoc.Research.Obstruction.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.square_outside : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q],
+  MoufangAssoc.Research.Obstruction Q →
+    ∀ {x y : Q},
+      MoufangAssoc.S_xy x y ≠ Set.univ →
+        Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+          ∃ s, s * s ∉ MoufangAssoc.fixedSetStabilizer x y
+'MoufangAssoc.Research.Obstruction.square_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.diff_closed : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y : Q},
+  MoufangAssoc.S_xy x y ≠ Set.univ →
+    (∀ a ∈ MoufangAssoc.Research.Diff x y, ∀ b ∈ MoufangAssoc.Research.Diff x y, MoufangAssoc.Research.Near x y a b) →
+      ∃ N, N.carrier = MoufangAssoc.Research.Diff x y
+'MoufangAssoc.Research.diff_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.overlap_ge : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y a : Q},
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    a ∈ MoufangAssoc.Research.Diff x y →
+      MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y) ≤
+        MoufangAssoc.cardSet (MoufangAssoc.Research.overlap x y a)
+'MoufangAssoc.Research.overlap_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.diff_two : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q] {x y : Q},
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    MoufangAssoc.S_xy x y ≠ Set.univ →
+      MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ = 2 * MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y) →
+        MoufangAssoc.cardSet (MoufangAssoc.Research.Diff x y) ≤
+          3 * MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y)
+'MoufangAssoc.Research.diff_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.diff_three_rows : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y a : Q},
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    MoufangAssoc.S_xy x y ≠ Set.univ →
+      MoufangAssoc.cardSet (MoufangAssoc.Research.Diff x y) ≤
+          3 * MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y) →
+        a * a ∉ MoufangAssoc.fixedSetStabilizer x y →
+          ∀ u ∈ MoufangAssoc.Research.Diff x y, ∀ v ∈ MoufangAssoc.Research.Diff x y, MoufangAssoc.Research.Near x y u v
+'MoufangAssoc.Research.diff_three_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.three_stabilizers : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q],
+  MoufangAssoc.Research.Obstruction Q →
+    ∀ {x y : Q},
+      MoufangAssoc.S_xy x y ≠ Set.univ →
+        2 * Fintype.card Q < 3 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+          3 * MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y) ≤ MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ
+'MoufangAssoc.Research.Obstruction.three_stabilizers' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.stabilizer_six : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q},
+  MoufangAssoc.S_xy x y ≠ Set.univ →
+    Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+      6 ≤ MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y)
+'MoufangAssoc.Research.stabilizer_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.remaining : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q],
+  MoufangAssoc.Research.Obstruction Q →
+    ∀ {x y : Q}, MoufangAssoc.Research.ExceptionalPair x y → MoufangAssoc.Research.RemainingPair x y
+'MoufangAssoc.Research.Obstruction.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.possible : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  MoufangAssoc.Research.Obstruction Q → MoufangAssoc.Research.PossibleOrder (Fintype.card Q)
+'MoufangAssoc.Research.Obstruction.possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.routeB_reduced : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  ¬MoufangAssoc.IsAssociative Q →
+    ¬MoufangAssoc.Research.Conclusion Q →
+      ∃ R x x_1 π,
+        (∀ (a b : Q), π (a * b) = π a * π b) ∧
+          Function.Surjective π ∧
+            MoufangAssoc.Research.Obstruction R ∧
+              Fintype.card R ∣ MoufangAssoc.Research.nucleusIndex Q ∧
+                60 ≤ Fintype.card R ∧ ∃ x_2 y, MoufangAssoc.Research.RemainingPair x_2 y
+'MoufangAssoc.Research.routeB_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.by_order_test : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  ¬MoufangAssoc.IsAssociative Q →
+    ¬MoufangAssoc.Research.PossibleOrder (MoufangAssoc.Research.nucleusIndex Q) ∨
+        ¬MoufangAssoc.Research.PossibleOrder (Fintype.card Q) →
+      MoufangAssoc.Research.Conclusion Q
+'MoufangAssoc.Research.by_order_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.below_sixty : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  ¬MoufangAssoc.IsAssociative Q →
+    Fintype.card Q < 60 ∨ MoufangAssoc.Research.nucleusIndex Q < 60 → MoufangAssoc.Research.Conclusion Q
+'MoufangAssoc.Research.below_sixty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.small_multiple_prime : ∀ {n : ℕ},
+  (∃ p a, Nat.Prime p ∧ a ≤ 5 ∧ n = a * p) → ¬MoufangAssoc.Research.PossibleOrder n
+'MoufangAssoc.Research.small_multiple_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.finish_reduced : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  (∀ (R : Type u_1) [inst : MoufangAssoc.MoufangLoop R] [inst_2 : Fintype R],
+      MoufangAssoc.Research.Obstruction R → ∀ (x y : R), ¬MoufangAssoc.Research.RemainingPair x y) →
+    ¬MoufangAssoc.IsAssociative Q → MoufangAssoc.Research.Conclusion Q
+'MoufangAssoc.Research.finish_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.table_routeB : ∀ {L : Type u_1} [inst : Mul L] [inst_1 : One L] [inst_2 : Fintype L],
+  (∀ (a : L), 1 * a = a) →
+    (∀ (a : L), a * 1 = a) →
+      (∀ (a : L), Function.Bijective fun b => a * b) →
+        (∀ (b : L), Function.Bijective fun a => a * b) →
+          (∀ (x y z : L), x * y * (z * x) = x * (y * z) * x) →
+            (¬∀ (x y z : L), x * y * z = x * (y * z)) →
+              (Fintype.card L < 60 ∨ Odd (Fintype.card L) ∨ ∃ p a, Nat.Prime p ∧ a ≤ 5 ∧ Fintype.card L = a * p) →
+                64 * MoufangAssoc.Audit.count L ≤ 43 * Fintype.card L ^ 3 ∧
+                  (64 * MoufangAssoc.Audit.count L = 43 * Fintype.card L ^ 3 ↔
+                    ∃ π,
+                      (∀ (x y : L), π (x * y) = π x + π y) ∧
+                        Function.Surjective π ∧
+                          ∀ (n : L),
+                            π n = 0 ↔
+                              ∀ (a b : L), n * a * b = n * (a * b) ∧ a * n * b = a * (n * b) ∧ a * b * n = a * (b * n))
+'MoufangAssoc.Research.table_routeB' depends on axioms: [propext, Classical.choice, Quot.sound]
+def MoufangAssoc.Research.GraphOrder : ℕ → Prop :=
+fun n => Even n ∧ ∃ k q, 6 ≤ k ∧ 14 ≤ q ∧ ¬Nat.Prime q ∧ n = k * q
+structure MoufangAssoc.Research.GraphPair.{u} {Q : Type u} [MoufangAssoc.MoufangLoop Q] [Fintype Q] (x y : Q) : Prop
+number of parameters: 5
+parents:
+  MoufangAssoc.Research.GraphPair.toRemainingPair : MoufangAssoc.Research.RemainingPair x y
+fields:
+  MoufangAssoc.Research.ExceptionalPair.proper : MoufangAssoc.S_xy x y ≠ Set.univ
+  MoufangAssoc.Research.ExceptionalPair.large : 2 * Fintype.card Q < 3 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)
+  MoufangAssoc.Research.ExceptionalPair.noncommuting : x * y ≠ y * x
+  MoufangAssoc.Research.ExceptionalPair.nontrivial : MoufangAssoc.compC x y ∈ MoufangAssoc.fixedPairAdjoint x y ∧
+      MoufangAssoc.compC x y ≠ 1
+  MoufangAssoc.Research.ExceptionalPair.group : ∀ a ∈ MoufangAssoc.fixedPairAdjoint x y,
+      ∀ b ∈ MoufangAssoc.fixedPairAdjoint x y, ∀ c ∈ MoufangAssoc.fixedPairAdjoint x y, MoufangAssoc.Assoc a b c
+  MoufangAssoc.Research.ExceptionalPair.no_normal_core : ∀ (K : MoufangAssoc.NormalSubloop Q),
+      K.carrier ⊆ MoufangAssoc.fixedPairAdjoint x y → K = ⊥
+  MoufangAssoc.Research.RemainingPair.outside : ∃ a, a * a ∉ MoufangAssoc.fixedSetStabilizer x y
+  MoufangAssoc.Research.RemainingPair.spread : ∀ (N : MoufangAssoc.NormalSubloop Q),
+      ∀ t ∉ N,
+        ∀ (z : Q), ∃ w, ¬MoufangAssoc.Assoc x y w ∧ MoufangAssoc.LoopQuotient.mk N w ≠ MoufangAssoc.LoopQuotient.mk N z
+  MoufangAssoc.Research.RemainingPair.sizes : ∃ k q r,
+      k = MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y) ∧
+        6 ≤ k ∧
+          Fintype.card Q = k * q ∧
+            MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ = k * r ∧ 3 ≤ r ∧ 3 * r < q ∧ q + 4 ≤ 8 * r
+  MoufangAssoc.Research.GraphPair.composite : ¬Nat.Prime (Fintype.card (MoufangAssoc.Research.Vertex x y))
+  MoufangAssoc.Research.GraphPair.graph_sizes : ∃ k q r,
+      k = MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y) ∧
+        6 ≤ k ∧
+          Fintype.card Q = k * q ∧
+            MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ = k * r ∧
+              4 ≤ r ∧
+                3 * r < q ∧
+                  q + 4 ≤ 8 * r ∧
+                    14 ≤ q ∧
+                      ¬Nat.Prime q ∧
+                        Fintype.card (MoufangAssoc.Research.Vertex x y) = q ∧
+                          ∀ (U : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb U).card = r
+  MoufangAssoc.Research.GraphPair.connected : ∀ (a b : MoufangAssoc.Research.Vertex x y),
+      Relation.EqvGen (MoufangAssoc.Research.Share 1) a b
+constructor:
+  MoufangAssoc.Research.GraphPair.mk.{u} {Q : Type u} [MoufangAssoc.MoufangLoop Q] [Fintype Q] {x y : Q}
+    (toRemainingPair : MoufangAssoc.Research.RemainingPair x y)
+    (composite : ¬Nat.Prime (Fintype.card (MoufangAssoc.Research.Vertex x y)))
+    (graph_sizes :
+      ∃ k q r,
+        k = MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y) ∧
+          6 ≤ k ∧
+            Fintype.card Q = k * q ∧
+              MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ = k * r ∧
+                4 ≤ r ∧
+                  3 * r < q ∧
+                    q + 4 ≤ 8 * r ∧
+                      14 ≤ q ∧
+                        ¬Nat.Prime q ∧
+                          Fintype.card (MoufangAssoc.Research.Vertex x y) = q ∧
+                            ∀ (U : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb U).card = r)
+    (connected : ∀ (a b : MoufangAssoc.Research.Vertex x y), Relation.EqvGen (MoufangAssoc.Research.Share 1) a b) :
+    MoufangAssoc.Research.GraphPair x y
+field notation resolution order:
+  MoufangAssoc.Research.GraphPair, MoufangAssoc.Research.RemainingPair, MoufangAssoc.Research.ExceptionalPair
+def MoufangAssoc.Research.ParityOrder : ℕ → Prop :=
+fun n => Even n ∧ ∃ k q, 6 ≤ k ∧ 16 ≤ q ∧ ¬Nat.Prime k ∧ ¬Nat.Prime q ∧ n = k * q
+structure MoufangAssoc.Research.ParityPair.{u} {Q : Type u} [MoufangAssoc.MoufangLoop Q] [Fintype Q] (x y : Q) : Prop
+number of parameters: 5
+parents:
+  MoufangAssoc.Research.ParityPair.toGraphPair : MoufangAssoc.Research.GraphPair x y
+fields:
+  MoufangAssoc.Research.ExceptionalPair.proper : MoufangAssoc.S_xy x y ≠ Set.univ
+  MoufangAssoc.Research.ExceptionalPair.large : 2 * Fintype.card Q < 3 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)
+  MoufangAssoc.Research.ExceptionalPair.noncommuting : x * y ≠ y * x
+  MoufangAssoc.Research.ExceptionalPair.nontrivial : MoufangAssoc.compC x y ∈ MoufangAssoc.fixedPairAdjoint x y ∧
+      MoufangAssoc.compC x y ≠ 1
+  MoufangAssoc.Research.ExceptionalPair.group : ∀ a ∈ MoufangAssoc.fixedPairAdjoint x y,
+      ∀ b ∈ MoufangAssoc.fixedPairAdjoint x y, ∀ c ∈ MoufangAssoc.fixedPairAdjoint x y, MoufangAssoc.Assoc a b c
+  MoufangAssoc.Research.ExceptionalPair.no_normal_core : ∀ (K : MoufangAssoc.NormalSubloop Q),
+      K.carrier ⊆ MoufangAssoc.fixedPairAdjoint x y → K = ⊥
+  MoufangAssoc.Research.RemainingPair.outside : ∃ a, a * a ∉ MoufangAssoc.fixedSetStabilizer x y
+  MoufangAssoc.Research.RemainingPair.spread : ∀ (N : MoufangAssoc.NormalSubloop Q),
+      ∀ t ∉ N,
+        ∀ (z : Q), ∃ w, ¬MoufangAssoc.Assoc x y w ∧ MoufangAssoc.LoopQuotient.mk N w ≠ MoufangAssoc.LoopQuotient.mk N z
+  MoufangAssoc.Research.RemainingPair.sizes : ∃ k q r,
+      k = MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y) ∧
+        6 ≤ k ∧
+          Fintype.card Q = k * q ∧
+            MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ = k * r ∧ 3 ≤ r ∧ 3 * r < q ∧ q + 4 ≤ 8 * r
+  MoufangAssoc.Research.GraphPair.composite : ¬Nat.Prime (Fintype.card (MoufangAssoc.Research.Vertex x y))
+  MoufangAssoc.Research.GraphPair.graph_sizes : ∃ k q r,
+      k = MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y) ∧
+        6 ≤ k ∧
+          Fintype.card Q = k * q ∧
+            MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ = k * r ∧
+              4 ≤ r ∧
+                3 * r < q ∧
+                  q + 4 ≤ 8 * r ∧
+                    14 ≤ q ∧
+                      ¬Nat.Prime q ∧
+                        Fintype.card (MoufangAssoc.Research.Vertex x y) = q ∧
+                          ∀ (U : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb U).card = r
+  MoufangAssoc.Research.GraphPair.connected : ∀ (a b : MoufangAssoc.Research.Vertex x y),
+      Relation.EqvGen (MoufangAssoc.Research.Share 1) a b
+  MoufangAssoc.Research.ParityPair.factors : ¬Nat.Prime (MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y))
+  MoufangAssoc.Research.ParityPair.counts : ∃ r,
+      (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) ∧
+        5 ≤ r ∧
+          3 * r < Fintype.card (MoufangAssoc.Research.Vertex x y) ∧
+            Even (Fintype.card (MoufangAssoc.Research.Vertex x y) * r)
+  MoufangAssoc.Research.ParityPair.odd_masks : ∀ (k : ℕ),
+      Odd k →
+        ∀ (i : MoufangAssoc.Research.Vertex x y),
+          Even
+            {j |
+                i ≠ j ∧
+                  MoufangAssoc.Research.Masked i j ∧
+                    (MoufangAssoc.Research.nb i ∩ MoufangAssoc.Research.nb j).card = k}.card
+  MoufangAssoc.Research.ParityPair.full : ∀ (B : MoufangAssoc.Research.BinaryBlocks x y)
+      (c : MoufangAssoc.LoopQuotient B.N), 0 < B.profile c
+  MoufangAssoc.Research.ParityPair.swap : ∀ (s : MoufangAssoc.Research.Vertex x y),
+      ¬MoufangAssoc.Research.Edge (MoufangAssoc.Research.cls x y 1) s →
+        (∀ (j : MoufangAssoc.Research.Vertex x y),
+            (∀ (z : MoufangAssoc.Research.Vertex x y),
+                ¬MoufangAssoc.Research.Edge (MoufangAssoc.Research.cls x y 1) z →
+                  (MoufangAssoc.Research.Edge s z ↔ MoufangAssoc.Research.Edge j z)) →
+              j = s) →
+          ∀ (v : MoufangAssoc.Research.Vertex x y),
+            ∃ w,
+              ¬MoufangAssoc.Research.Edge v w ∧
+                (MoufangAssoc.Research.nb w ∩ MoufangAssoc.Research.nb s).card =
+                    (MoufangAssoc.Research.nb v ∩ MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y 1)).card ∧
+                  (MoufangAssoc.Research.nb w ∩ MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y 1)).card =
+                    (MoufangAssoc.Research.nb v ∩ MoufangAssoc.Research.nb s).card
+  MoufangAssoc.Research.ParityPair.cyclic : ∀ (q : ℕ) [NeZero q] (a : MoufangAssoc.Research.AdditiveGraph x y (ZMod q))
+      (p j : ℕ), Nat.Prime p → q ≠ p ^ j
+constructor:
+  MoufangAssoc.Research.ParityPair.mk.{u} {Q : Type u} [MoufangAssoc.MoufangLoop Q] [Fintype Q] {x y : Q}
+    (toGraphPair : MoufangAssoc.Research.GraphPair x y)
+    (factors : ¬Nat.Prime (MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y)))
+    (counts :
+      ∃ r,
+        (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) ∧
+          5 ≤ r ∧
+            3 * r < Fintype.card (MoufangAssoc.Research.Vertex x y) ∧
+              Even (Fintype.card (MoufangAssoc.Research.Vertex x y) * r))
+    (odd_masks :
+      ∀ (k : ℕ),
+        Odd k →
+          ∀ (i : MoufangAssoc.Research.Vertex x y),
+            Even
+              {j |
+                  i ≠ j ∧
+                    MoufangAssoc.Research.Masked i j ∧
+                      (MoufangAssoc.Research.nb i ∩ MoufangAssoc.Research.nb j).card = k}.card)
+    (full : ∀ (B : MoufangAssoc.Research.BinaryBlocks x y) (c : MoufangAssoc.LoopQuotient B.N), 0 < B.profile c)
+    (swap :
+      ∀ (s : MoufangAssoc.Research.Vertex x y),
+        ¬MoufangAssoc.Research.Edge (MoufangAssoc.Research.cls x y 1) s →
+          (∀ (j : MoufangAssoc.Research.Vertex x y),
+              (∀ (z : MoufangAssoc.Research.Vertex x y),
+                  ¬MoufangAssoc.Research.Edge (MoufangAssoc.Research.cls x y 1) z →
+                    (MoufangAssoc.Research.Edge s z ↔ MoufangAssoc.Research.Edge j z)) →
+                j = s) →
+            ∀ (v : MoufangAssoc.Research.Vertex x y),
+              ∃ w,
+                ¬MoufangAssoc.Research.Edge v w ∧
+                  (MoufangAssoc.Research.nb w ∩ MoufangAssoc.Research.nb s).card =
+                      (MoufangAssoc.Research.nb v ∩ MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y 1)).card ∧
+                    (MoufangAssoc.Research.nb w ∩ MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y 1)).card =
+                      (MoufangAssoc.Research.nb v ∩ MoufangAssoc.Research.nb s).card)
+    (cyclic :
+      ∀ (q : ℕ) [NeZero q] (a : MoufangAssoc.Research.AdditiveGraph x y (ZMod q)) (p j : ℕ), Nat.Prime p → q ≠ p ^ j) :
+    MoufangAssoc.Research.ParityPair x y
+field notation resolution order:
+  MoufangAssoc.Research.ParityPair, MoufangAssoc.Research.GraphPair, MoufangAssoc.Research.RemainingPair, MoufangAssoc.Research.ExceptionalPair
+def MoufangAssoc.Research.SixOrder : ℕ → Prop :=
+fun n => Even n ∧ ∃ k q, 6 ≤ k ∧ 20 ≤ q ∧ ¬Nat.Prime k ∧ ¬Nat.Prime q ∧ n = k * q
+structure MoufangAssoc.Research.SixPair.{u} {Q : Type u} [MoufangAssoc.MoufangLoop Q] [Fintype Q] (x y : Q) : Prop
+number of parameters: 5
+parents:
+  MoufangAssoc.Research.SixPair.toParityPair : MoufangAssoc.Research.ParityPair x y
+fields:
+  MoufangAssoc.Research.ExceptionalPair.proper : MoufangAssoc.S_xy x y ≠ Set.univ
+  MoufangAssoc.Research.ExceptionalPair.large : 2 * Fintype.card Q < 3 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)
+  MoufangAssoc.Research.ExceptionalPair.noncommuting : x * y ≠ y * x
+  MoufangAssoc.Research.ExceptionalPair.nontrivial : MoufangAssoc.compC x y ∈ MoufangAssoc.fixedPairAdjoint x y ∧
+      MoufangAssoc.compC x y ≠ 1
+  MoufangAssoc.Research.ExceptionalPair.group : ∀ a ∈ MoufangAssoc.fixedPairAdjoint x y,
+      ∀ b ∈ MoufangAssoc.fixedPairAdjoint x y, ∀ c ∈ MoufangAssoc.fixedPairAdjoint x y, MoufangAssoc.Assoc a b c
+  MoufangAssoc.Research.ExceptionalPair.no_normal_core : ∀ (K : MoufangAssoc.NormalSubloop Q),
+      K.carrier ⊆ MoufangAssoc.fixedPairAdjoint x y → K = ⊥
+  MoufangAssoc.Research.RemainingPair.outside : ∃ a, a * a ∉ MoufangAssoc.fixedSetStabilizer x y
+  MoufangAssoc.Research.RemainingPair.spread : ∀ (N : MoufangAssoc.NormalSubloop Q),
+      ∀ t ∉ N,
+        ∀ (z : Q), ∃ w, ¬MoufangAssoc.Assoc x y w ∧ MoufangAssoc.LoopQuotient.mk N w ≠ MoufangAssoc.LoopQuotient.mk N z
+  MoufangAssoc.Research.RemainingPair.sizes : ∃ k q r,
+      k = MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y) ∧
+        6 ≤ k ∧
+          Fintype.card Q = k * q ∧
+            MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ = k * r ∧ 3 ≤ r ∧ 3 * r < q ∧ q + 4 ≤ 8 * r
+  MoufangAssoc.Research.GraphPair.composite : ¬Nat.Prime (Fintype.card (MoufangAssoc.Research.Vertex x y))
+  MoufangAssoc.Research.GraphPair.graph_sizes : ∃ k q r,
+      k = MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y) ∧
+        6 ≤ k ∧
+          Fintype.card Q = k * q ∧
+            MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ = k * r ∧
+              4 ≤ r ∧
+                3 * r < q ∧
+                  q + 4 ≤ 8 * r ∧
+                    14 ≤ q ∧
+                      ¬Nat.Prime q ∧
+                        Fintype.card (MoufangAssoc.Research.Vertex x y) = q ∧
+                          ∀ (U : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb U).card = r
+  MoufangAssoc.Research.GraphPair.connected : ∀ (a b : MoufangAssoc.Research.Vertex x y),
+      Relation.EqvGen (MoufangAssoc.Research.Share 1) a b
+  MoufangAssoc.Research.ParityPair.factors : ¬Nat.Prime (MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y))
+  MoufangAssoc.Research.ParityPair.counts : ∃ r,
+      (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) ∧
+        5 ≤ r ∧
+          3 * r < Fintype.card (MoufangAssoc.Research.Vertex x y) ∧
+            Even (Fintype.card (MoufangAssoc.Research.Vertex x y) * r)
+  MoufangAssoc.Research.ParityPair.odd_masks : ∀ (k : ℕ),
+      Odd k →
+        ∀ (i : MoufangAssoc.Research.Vertex x y),
+          Even
+            {j |
+                i ≠ j ∧
+                  MoufangAssoc.Research.Masked i j ∧
+                    (MoufangAssoc.Research.nb i ∩ MoufangAssoc.Research.nb j).card = k}.card
+  MoufangAssoc.Research.ParityPair.full : ∀ (B : MoufangAssoc.Research.BinaryBlocks x y)
+      (c : MoufangAssoc.LoopQuotient B.N), 0 < B.profile c
+  MoufangAssoc.Research.ParityPair.swap : ∀ (s : MoufangAssoc.Research.Vertex x y),
+      ¬MoufangAssoc.Research.Edge (MoufangAssoc.Research.cls x y 1) s →
+        (∀ (j : MoufangAssoc.Research.Vertex x y),
+            (∀ (z : MoufangAssoc.Research.Vertex x y),
+                ¬MoufangAssoc.Research.Edge (MoufangAssoc.Research.cls x y 1) z →
+                  (MoufangAssoc.Research.Edge s z ↔ MoufangAssoc.Research.Edge j z)) →
+              j = s) →
+          ∀ (v : MoufangAssoc.Research.Vertex x y),
+            ∃ w,
+              ¬MoufangAssoc.Research.Edge v w ∧
+                (MoufangAssoc.Research.nb w ∩ MoufangAssoc.Research.nb s).card =
+                    (MoufangAssoc.Research.nb v ∩ MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y 1)).card ∧
+                  (MoufangAssoc.Research.nb w ∩ MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y 1)).card =
+                    (MoufangAssoc.Research.nb v ∩ MoufangAssoc.Research.nb s).card
+  MoufangAssoc.Research.ParityPair.cyclic : ∀ (q : ℕ) [NeZero q] (a : MoufangAssoc.Research.AdditiveGraph x y (ZMod q))
+      (p j : ℕ), Nat.Prime p → q ≠ p ^ j
+  MoufangAssoc.Research.SixPair.high : ∃ r,
+      (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) ∧
+        6 ≤ r ∧
+          3 * r < Fintype.card (MoufangAssoc.Research.Vertex x y) ∧ 20 ≤ Fintype.card (MoufangAssoc.Research.Vertex x y)
+  MoufangAssoc.Research.SixPair.faithful : ∀ (N : MoufangAssoc.NormalSubloop Q),
+      N.carrier ⊆ MoufangAssoc.fixedSetStabilizer x y → N = ⊥
+  MoufangAssoc.Research.SixPair.motion : ∃ p,
+      p.f.support.Nonempty ∧ p.f.support ⊆ MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y 1)
+constructor:
+  MoufangAssoc.Research.SixPair.mk.{u} {Q : Type u} [MoufangAssoc.MoufangLoop Q] [Fintype Q] {x y : Q}
+    (toParityPair : MoufangAssoc.Research.ParityPair x y)
+    (high :
+      ∃ r,
+        (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) ∧
+          6 ≤ r ∧
+            3 * r < Fintype.card (MoufangAssoc.Research.Vertex x y) ∧
+              20 ≤ Fintype.card (MoufangAssoc.Research.Vertex x y))
+    (faithful : ∀ (N : MoufangAssoc.NormalSubloop Q), N.carrier ⊆ MoufangAssoc.fixedSetStabilizer x y → N = ⊥)
+    (motion : ∃ p, p.f.support.Nonempty ∧ p.f.support ⊆ MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y 1)) :
+    MoufangAssoc.Research.SixPair x y
+field notation resolution order:
+  MoufangAssoc.Research.SixPair, MoufangAssoc.Research.ParityPair, MoufangAssoc.Research.GraphPair, MoufangAssoc.Research.RemainingPair, MoufangAssoc.Research.ExceptionalPair
+structure MoufangAssoc.Research.DensePair.{u_1} {Q : Type u_1} [MoufangAssoc.MoufangLoop Q] [Fintype Q] (x y : Q) : Prop
+number of parameters: 5
+parents:
+  MoufangAssoc.Research.DensePair.toSixPair : MoufangAssoc.Research.SixPair x y
+fields:
+  MoufangAssoc.Research.ExceptionalPair.proper : MoufangAssoc.S_xy x y ≠ Set.univ
+  MoufangAssoc.Research.ExceptionalPair.large : 2 * Fintype.card Q < 3 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)
+  MoufangAssoc.Research.ExceptionalPair.noncommuting : x * y ≠ y * x
+  MoufangAssoc.Research.ExceptionalPair.nontrivial : MoufangAssoc.compC x y ∈ MoufangAssoc.fixedPairAdjoint x y ∧
+      MoufangAssoc.compC x y ≠ 1
+  MoufangAssoc.Research.ExceptionalPair.group : ∀ a ∈ MoufangAssoc.fixedPairAdjoint x y,
+      ∀ b ∈ MoufangAssoc.fixedPairAdjoint x y, ∀ c ∈ MoufangAssoc.fixedPairAdjoint x y, MoufangAssoc.Assoc a b c
+  MoufangAssoc.Research.ExceptionalPair.no_normal_core : ∀ (K : MoufangAssoc.NormalSubloop Q),
+      K.carrier ⊆ MoufangAssoc.fixedPairAdjoint x y → K = ⊥
+  MoufangAssoc.Research.RemainingPair.outside : ∃ a, a * a ∉ MoufangAssoc.fixedSetStabilizer x y
+  MoufangAssoc.Research.RemainingPair.spread : ∀ (N : MoufangAssoc.NormalSubloop Q),
+      ∀ t ∉ N,
+        ∀ (z : Q), ∃ w, ¬MoufangAssoc.Assoc x y w ∧ MoufangAssoc.LoopQuotient.mk N w ≠ MoufangAssoc.LoopQuotient.mk N z
+  MoufangAssoc.Research.RemainingPair.sizes : ∃ k q r,
+      k = MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y) ∧
+        6 ≤ k ∧
+          Fintype.card Q = k * q ∧
+            MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ = k * r ∧ 3 ≤ r ∧ 3 * r < q ∧ q + 4 ≤ 8 * r
+  MoufangAssoc.Research.GraphPair.composite : ¬Nat.Prime (Fintype.card (MoufangAssoc.Research.Vertex x y))
+  MoufangAssoc.Research.GraphPair.graph_sizes : ∃ k q r,
+      k = MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y) ∧
+        6 ≤ k ∧
+          Fintype.card Q = k * q ∧
+            MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ = k * r ∧
+              4 ≤ r ∧
+                3 * r < q ∧
+                  q + 4 ≤ 8 * r ∧
+                    14 ≤ q ∧
+                      ¬Nat.Prime q ∧
+                        Fintype.card (MoufangAssoc.Research.Vertex x y) = q ∧
+                          ∀ (U : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb U).card = r
+  MoufangAssoc.Research.GraphPair.connected : ∀ (a b : MoufangAssoc.Research.Vertex x y),
+      Relation.EqvGen (MoufangAssoc.Research.Share 1) a b
+  MoufangAssoc.Research.ParityPair.factors : ¬Nat.Prime (MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y))
+  MoufangAssoc.Research.ParityPair.counts : ∃ r,
+      (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) ∧
+        5 ≤ r ∧
+          3 * r < Fintype.card (MoufangAssoc.Research.Vertex x y) ∧
+            Even (Fintype.card (MoufangAssoc.Research.Vertex x y) * r)
+  MoufangAssoc.Research.ParityPair.odd_masks : ∀ (k : ℕ),
+      Odd k →
+        ∀ (i : MoufangAssoc.Research.Vertex x y),
+          Even
+            {j |
+                i ≠ j ∧
+                  MoufangAssoc.Research.Masked i j ∧
+                    (MoufangAssoc.Research.nb i ∩ MoufangAssoc.Research.nb j).card = k}.card
+  MoufangAssoc.Research.ParityPair.full : ∀ (B : MoufangAssoc.Research.BinaryBlocks x y)
+      (c : MoufangAssoc.LoopQuotient B.N), 0 < B.profile c
+  MoufangAssoc.Research.ParityPair.swap : ∀ (s : MoufangAssoc.Research.Vertex x y),
+      ¬MoufangAssoc.Research.Edge (MoufangAssoc.Research.cls x y 1) s →
+        (∀ (j : MoufangAssoc.Research.Vertex x y),
+            (∀ (z : MoufangAssoc.Research.Vertex x y),
+                ¬MoufangAssoc.Research.Edge (MoufangAssoc.Research.cls x y 1) z →
+                  (MoufangAssoc.Research.Edge s z ↔ MoufangAssoc.Research.Edge j z)) →
+              j = s) →
+          ∀ (v : MoufangAssoc.Research.Vertex x y),
+            ∃ w,
+              ¬MoufangAssoc.Research.Edge v w ∧
+                (MoufangAssoc.Research.nb w ∩ MoufangAssoc.Research.nb s).card =
+                    (MoufangAssoc.Research.nb v ∩ MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y 1)).card ∧
+                  (MoufangAssoc.Research.nb w ∩ MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y 1)).card =
+                    (MoufangAssoc.Research.nb v ∩ MoufangAssoc.Research.nb s).card
+  MoufangAssoc.Research.ParityPair.cyclic : ∀ (q : ℕ) [NeZero q] (a : MoufangAssoc.Research.AdditiveGraph x y (ZMod q))
+      (p j : ℕ), Nat.Prime p → q ≠ p ^ j
+  MoufangAssoc.Research.SixPair.high : ∃ r,
+      (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) ∧
+        6 ≤ r ∧
+          3 * r < Fintype.card (MoufangAssoc.Research.Vertex x y) ∧ 20 ≤ Fintype.card (MoufangAssoc.Research.Vertex x y)
+  MoufangAssoc.Research.SixPair.faithful : ∀ (N : MoufangAssoc.NormalSubloop Q),
+      N.carrier ⊆ MoufangAssoc.fixedSetStabilizer x y → N = ⊥
+  MoufangAssoc.Research.SixPair.motion : ∃ p,
+      p.f.support.Nonempty ∧ p.f.support ⊆ MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y 1)
+  MoufangAssoc.Research.DensePair.overlap : ∃ r,
+      (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) ∧
+        6 ≤ r ∧
+          3 * r < Fintype.card (MoufangAssoc.Research.Vertex x y) ∧
+            Fintype.card (MoufangAssoc.Research.Vertex x y) + 2 ≤ 4 * r ∧
+              ∀ (i : MoufangAssoc.Research.Vertex x y),
+                ∃ j, i ≠ j ∧ r + 2 ≤ 2 * (MoufangAssoc.Research.nb i ∩ MoufangAssoc.Research.nb j).card
+  MoufangAssoc.Research.DensePair.ambiguous : ∃ a b, MoufangAssoc.Research.SplitRows x y a b
+constructor:
+  MoufangAssoc.Research.DensePair.mk.{u_1} {Q : Type u_1} [MoufangAssoc.MoufangLoop Q] [Fintype Q] {x y : Q}
+    (toSixPair : MoufangAssoc.Research.SixPair x y)
+    (overlap :
+      ∃ r,
+        (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) ∧
+          6 ≤ r ∧
+            3 * r < Fintype.card (MoufangAssoc.Research.Vertex x y) ∧
+              Fintype.card (MoufangAssoc.Research.Vertex x y) + 2 ≤ 4 * r ∧
+                ∀ (i : MoufangAssoc.Research.Vertex x y),
+                  ∃ j, i ≠ j ∧ r + 2 ≤ 2 * (MoufangAssoc.Research.nb i ∩ MoufangAssoc.Research.nb j).card)
+    (ambiguous : ∃ a b, MoufangAssoc.Research.SplitRows x y a b) : MoufangAssoc.Research.DensePair x y
+field notation resolution order:
+  MoufangAssoc.Research.DensePair, MoufangAssoc.Research.SixPair, MoufangAssoc.Research.ParityPair, MoufangAssoc.Research.GraphPair, MoufangAssoc.Research.RemainingPair, MoufangAssoc.Research.ExceptionalPair
+def MoufangAssoc.Research.FitsProfile : ℕ → ℕ → Prop :=
+fun q r => 3 * r < q ∧ q + 2 ≤ 4 * r ∧ ∃ n b, q = 2 ^ n * b ∧ 4 ≤ b ∧ 2 * 2 ^ n + b ≤ r + 3 ∧ 2 ^ n + b ≤ r + 1
+def MoufangAssoc.Research.ProfileOrder : ℕ → Prop :=
+fun m =>
+  MoufangAssoc.Research.SixOrder m ∧ ∃ k q r, 6 ≤ k ∧ ¬Nat.Prime k ∧ MoufangAssoc.Research.FitsProfile q r ∧ m = k * q
+structure MoufangAssoc.Research.ProfilePair.{u} {Q : Type u} [MoufangAssoc.MoufangLoop Q] [Fintype Q] (x y : Q) : Prop
+number of parameters: 5
+parents:
+  MoufangAssoc.Research.ProfilePair.toDensePair : MoufangAssoc.Research.DensePair x y
+fields:
+  MoufangAssoc.Research.ExceptionalPair.proper : MoufangAssoc.S_xy x y ≠ Set.univ
+  MoufangAssoc.Research.ExceptionalPair.large : 2 * Fintype.card Q < 3 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)
+  MoufangAssoc.Research.ExceptionalPair.noncommuting : x * y ≠ y * x
+  MoufangAssoc.Research.ExceptionalPair.nontrivial : MoufangAssoc.compC x y ∈ MoufangAssoc.fixedPairAdjoint x y ∧
+      MoufangAssoc.compC x y ≠ 1
+  MoufangAssoc.Research.ExceptionalPair.group : ∀ a ∈ MoufangAssoc.fixedPairAdjoint x y,
+      ∀ b ∈ MoufangAssoc.fixedPairAdjoint x y, ∀ c ∈ MoufangAssoc.fixedPairAdjoint x y, MoufangAssoc.Assoc a b c
+  MoufangAssoc.Research.ExceptionalPair.no_normal_core : ∀ (K : MoufangAssoc.NormalSubloop Q),
+      K.carrier ⊆ MoufangAssoc.fixedPairAdjoint x y → K = ⊥
+  MoufangAssoc.Research.RemainingPair.outside : ∃ a, a * a ∉ MoufangAssoc.fixedSetStabilizer x y
+  MoufangAssoc.Research.RemainingPair.spread : ∀ (N : MoufangAssoc.NormalSubloop Q),
+      ∀ t ∉ N,
+        ∀ (z : Q), ∃ w, ¬MoufangAssoc.Assoc x y w ∧ MoufangAssoc.LoopQuotient.mk N w ≠ MoufangAssoc.LoopQuotient.mk N z
+  MoufangAssoc.Research.RemainingPair.sizes : ∃ k q r,
+      k = MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y) ∧
+        6 ≤ k ∧
+          Fintype.card Q = k * q ∧
+            MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ = k * r ∧ 3 ≤ r ∧ 3 * r < q ∧ q + 4 ≤ 8 * r
+  MoufangAssoc.Research.GraphPair.composite : ¬Nat.Prime (Fintype.card (MoufangAssoc.Research.Vertex x y))
+  MoufangAssoc.Research.GraphPair.graph_sizes : ∃ k q r,
+      k = MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y) ∧
+        6 ≤ k ∧
+          Fintype.card Q = k * q ∧
+            MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ = k * r ∧
+              4 ≤ r ∧
+                3 * r < q ∧
+                  q + 4 ≤ 8 * r ∧
+                    14 ≤ q ∧
+                      ¬Nat.Prime q ∧
+                        Fintype.card (MoufangAssoc.Research.Vertex x y) = q ∧
+                          ∀ (U : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb U).card = r
+  MoufangAssoc.Research.GraphPair.connected : ∀ (a b : MoufangAssoc.Research.Vertex x y),
+      Relation.EqvGen (MoufangAssoc.Research.Share 1) a b
+  MoufangAssoc.Research.ParityPair.factors : ¬Nat.Prime (MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y))
+  MoufangAssoc.Research.ParityPair.counts : ∃ r,
+      (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) ∧
+        5 ≤ r ∧
+          3 * r < Fintype.card (MoufangAssoc.Research.Vertex x y) ∧
+            Even (Fintype.card (MoufangAssoc.Research.Vertex x y) * r)
+  MoufangAssoc.Research.ParityPair.odd_masks : ∀ (k : ℕ),
+      Odd k →
+        ∀ (i : MoufangAssoc.Research.Vertex x y),
+          Even
+            {j |
+                i ≠ j ∧
+                  MoufangAssoc.Research.Masked i j ∧
+                    (MoufangAssoc.Research.nb i ∩ MoufangAssoc.Research.nb j).card = k}.card
+  MoufangAssoc.Research.ParityPair.full : ∀ (B : MoufangAssoc.Research.BinaryBlocks x y)
+      (c : MoufangAssoc.LoopQuotient B.N), 0 < B.profile c
+  MoufangAssoc.Research.ParityPair.swap : ∀ (s : MoufangAssoc.Research.Vertex x y),
+      ¬MoufangAssoc.Research.Edge (MoufangAssoc.Research.cls x y 1) s →
+        (∀ (j : MoufangAssoc.Research.Vertex x y),
+            (∀ (z : MoufangAssoc.Research.Vertex x y),
+                ¬MoufangAssoc.Research.Edge (MoufangAssoc.Research.cls x y 1) z →
+                  (MoufangAssoc.Research.Edge s z ↔ MoufangAssoc.Research.Edge j z)) →
+              j = s) →
+          ∀ (v : MoufangAssoc.Research.Vertex x y),
+            ∃ w,
+              ¬MoufangAssoc.Research.Edge v w ∧
+                (MoufangAssoc.Research.nb w ∩ MoufangAssoc.Research.nb s).card =
+                    (MoufangAssoc.Research.nb v ∩ MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y 1)).card ∧
+                  (MoufangAssoc.Research.nb w ∩ MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y 1)).card =
+                    (MoufangAssoc.Research.nb v ∩ MoufangAssoc.Research.nb s).card
+  MoufangAssoc.Research.ParityPair.cyclic : ∀ (q : ℕ) [NeZero q] (a : MoufangAssoc.Research.AdditiveGraph x y (ZMod q))
+      (p j : ℕ), Nat.Prime p → q ≠ p ^ j
+  MoufangAssoc.Research.SixPair.high : ∃ r,
+      (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) ∧
+        6 ≤ r ∧
+          3 * r < Fintype.card (MoufangAssoc.Research.Vertex x y) ∧ 20 ≤ Fintype.card (MoufangAssoc.Research.Vertex x y)
+  MoufangAssoc.Research.SixPair.faithful : ∀ (N : MoufangAssoc.NormalSubloop Q),
+      N.carrier ⊆ MoufangAssoc.fixedSetStabilizer x y → N = ⊥
+  MoufangAssoc.Research.SixPair.motion : ∃ p,
+      p.f.support.Nonempty ∧ p.f.support ⊆ MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y 1)
+  MoufangAssoc.Research.DensePair.overlap : ∃ r,
+      (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) ∧
+        6 ≤ r ∧
+          3 * r < Fintype.card (MoufangAssoc.Research.Vertex x y) ∧
+            Fintype.card (MoufangAssoc.Research.Vertex x y) + 2 ≤ 4 * r ∧
+              ∀ (i : MoufangAssoc.Research.Vertex x y),
+                ∃ j, i ≠ j ∧ r + 2 ≤ 2 * (MoufangAssoc.Research.nb i ∩ MoufangAssoc.Research.nb j).card
+  MoufangAssoc.Research.DensePair.ambiguous : ∃ a b, MoufangAssoc.Research.SplitRows x y a b
+  MoufangAssoc.Research.ProfilePair.shape : ∃ r,
+      (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) ∧
+        21 ≤ r ∧ MoufangAssoc.Research.FitsProfile (Fintype.card (MoufangAssoc.Research.Vertex x y)) r
+  MoufangAssoc.Research.ProfilePair.labels : ∃ B c,
+      B.part c ⊆ MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y 1) ∧
+        (∀ (i j : MoufangAssoc.Research.Vertex x y), B.lab i = B.lab j ↔ MoufangAssoc.Research.Block i j) ∧
+          ∃ h,
+            ∀ (d : MoufangAssoc.LoopQuotient B.N),
+              B.profile d = 1 → B.part (h * d) ⊆ MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y 1)
+constructor:
+  MoufangAssoc.Research.ProfilePair.mk.{u} {Q : Type u} [MoufangAssoc.MoufangLoop Q] [Fintype Q] {x y : Q}
+    (toDensePair : MoufangAssoc.Research.DensePair x y)
+    (shape :
+      ∃ r,
+        (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) ∧
+          21 ≤ r ∧ MoufangAssoc.Research.FitsProfile (Fintype.card (MoufangAssoc.Research.Vertex x y)) r)
+    (labels :
+      ∃ B c,
+        B.part c ⊆ MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y 1) ∧
+          (∀ (i j : MoufangAssoc.Research.Vertex x y), B.lab i = B.lab j ↔ MoufangAssoc.Research.Block i j) ∧
+            ∃ h,
+              ∀ (d : MoufangAssoc.LoopQuotient B.N),
+                B.profile d = 1 → B.part (h * d) ⊆ MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y 1)) :
+    MoufangAssoc.Research.ProfilePair x y
+field notation resolution order:
+  MoufangAssoc.Research.ProfilePair, MoufangAssoc.Research.DensePair, MoufangAssoc.Research.SixPair, MoufangAssoc.Research.ParityPair, MoufangAssoc.Research.GraphPair, MoufangAssoc.Research.RemainingPair, MoufangAssoc.Research.ExceptionalPair
+@MoufangAssoc.Research.Example77.exclude : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [Fintype Q] {x y : Q}
+  (l : Fin 77 ≃ MoufangAssoc.Research.Vertex x y),
+  l 0 = MoufangAssoc.Research.cls x y 1 →
+    (∀ (i j : Fin 77), MoufangAssoc.Research.Edge (l i) (l j) ↔ MoufangAssoc.Research.Example77.adj i j = true) → False
+'MoufangAssoc.Research.Example77.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.nb_inj : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y : Q} [inst_1 : Fintype Q],
+  Function.Injective MoufangAssoc.Research.nb
+'MoufangAssoc.Research.nb_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.vertices_card : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y : Q}
+  [inst_1 : Fintype Q],
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    Fintype.card Q =
+      MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y) * Fintype.card (MoufangAssoc.Research.Vertex x y)
+'MoufangAssoc.Research.vertices_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.degree_card : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y : Q}
+  [inst_1 : Fintype Q],
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    ∀ (U : MoufangAssoc.Research.Vertex x y),
+      MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ =
+        MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y) * (MoufangAssoc.Research.nb U).card
+'MoufangAssoc.Research.degree_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.edge_transitive : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y : Q}
+  [inst_1 : Fintype Q],
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    ∀ (U V : MoufangAssoc.Research.Vertex x y),
+      ∃ f g,
+        Function.Injective f ∧
+          Function.Injective g ∧
+            f U = V ∧
+              ∀ (a b : MoufangAssoc.Research.Vertex x y),
+                MoufangAssoc.Research.Edge a b → MoufangAssoc.Research.Edge (f a) (g b)
+'MoufangAssoc.Research.edge_transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.graph_quotient : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q},
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    ∀ (E : MoufangAssoc.Research.Vertex x y → MoufangAssoc.Research.Vertex x y → Prop),
+      Equivalence E →
+        (∀ (u : Q), E (MoufangAssoc.Research.cls x y u) (MoufangAssoc.Research.cls x y u⁻¹)) →
+          (∀ (s : Q),
+              MoufangAssoc.Assoc x y s →
+                ∀ (U V : MoufangAssoc.Research.Vertex x y),
+                  E U V → E (MoufangAssoc.Research.shift x y s U) (MoufangAssoc.Research.shift x y s V)) →
+            ∃ N,
+              ∀ (a b : Q),
+                MoufangAssoc.LoopQuotient.mk N a = MoufangAssoc.LoopQuotient.mk N b ↔
+                  E (MoufangAssoc.Research.cls x y a) (MoufangAssoc.Research.cls x y b)
+'MoufangAssoc.Research.graph_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.graph_half : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y : Q},
+  MoufangAssoc.Research.Obstruction Q →
+    MoufangAssoc.S_xy x y ≠ Set.univ →
+      Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+        ∀ (E : MoufangAssoc.Research.Vertex x y → MoufangAssoc.Research.Vertex x y → Prop),
+          Equivalence E →
+            (∀ (u : Q), E (MoufangAssoc.Research.cls x y u) (MoufangAssoc.Research.cls x y u⁻¹)) →
+              (∀ (s : Q),
+                  MoufangAssoc.Assoc x y s →
+                    ∀ (U V : MoufangAssoc.Research.Vertex x y),
+                      E U V → E (MoufangAssoc.Research.shift x y s U) (MoufangAssoc.Research.shift x y s V)) →
+                ∀ (B : Finset (MoufangAssoc.Research.Vertex x y)),
+                  (∀ u ∈ MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y 1),
+                      ∀ (v : MoufangAssoc.Research.Vertex x y), E u v → v ∈ B) →
+                    Fintype.card (MoufangAssoc.Research.Vertex x y) ≤ 2 * B.card
+'MoufangAssoc.Research.Obstruction.graph_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.inverse_overlap : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q} {r : ℕ},
+  (∀ (U : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb U).card = r) →
+    ∀ (a : Q),
+      MoufangAssoc.Research.Share ((r + 1) / 2) (MoufangAssoc.Research.cls x y a) (MoufangAssoc.Research.cls x y a⁻¹)
+'MoufangAssoc.Research.inverse_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.share_quotient : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q} {r t : ℕ},
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    (∀ (U : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb U).card = r) →
+      t ≤ (r + 1) / 2 →
+        ∃ N,
+          ∀ (a b : Q),
+            MoufangAssoc.LoopQuotient.mk N a = MoufangAssoc.LoopQuotient.mk N b ↔
+              Relation.EqvGen (MoufangAssoc.Research.Share t) (MoufangAssoc.Research.cls x y a)
+                (MoufangAssoc.Research.cls x y b)
+'MoufangAssoc.Research.share_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.graph_connected : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y : Q},
+  MoufangAssoc.Research.Obstruction Q →
+    MoufangAssoc.S_xy x y ≠ Set.univ →
+      Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+        ∀ {r : ℕ},
+          (∀ (U : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb U).card = r) →
+            1 ≤ r → ∀ (u v : MoufangAssoc.Research.Vertex x y), Relation.EqvGen (MoufangAssoc.Research.Share 1) u v
+'MoufangAssoc.Research.Obstruction.graph_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.no_island : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q},
+  MoufangAssoc.Research.Obstruction Q →
+    MoufangAssoc.S_xy x y ≠ Set.univ →
+      Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+        ∀ {r : ℕ},
+          (∀ (U : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb U).card = r) →
+            1 ≤ r →
+              ∀ (A B : Finset (MoufangAssoc.Research.Vertex x y)),
+                A.Nonempty →
+                  (∀ u ∈ A, MoufangAssoc.Research.nb u ⊆ B) →
+                    (∀ u ∈ B, MoufangAssoc.Research.nb u ⊆ A) → Fintype.card (MoufangAssoc.Research.Vertex x y) ≤ A.card
+'MoufangAssoc.Research.Obstruction.no_island' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.no_matching : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q},
+  MoufangAssoc.Research.Obstruction Q →
+    MoufangAssoc.S_xy x y ≠ Set.univ →
+      Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+        (∀ (U : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb U).card = 3) →
+          9 < Fintype.card (MoufangAssoc.Research.Vertex x y) →
+            ∃ i j k, i ≠ j ∧ i ≠ k ∧ j ≠ k ∧ MoufangAssoc.Research.Share 2 i j ∧ MoufangAssoc.Research.Share 2 i k
+'MoufangAssoc.Research.no_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.CubicCase.touch : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q},
+  MoufangAssoc.Research.CubicCase x y →
+    ∀ {u a b c : MoufangAssoc.Research.Vertex x y},
+      MoufangAssoc.Research.Triple u a b c → MoufangAssoc.Research.Share 2 a b ∨ MoufangAssoc.Research.Share 2 a c
+'MoufangAssoc.Research.CubicCase.touch' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.CubicCase.sparse : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q},
+  MoufangAssoc.Research.CubicCase x y →
+    ∀ {u a b c : MoufangAssoc.Research.Vertex x y},
+      MoufangAssoc.Research.Triple u a b c →
+        MoufangAssoc.Research.Share 2 a b →
+          MoufangAssoc.Research.Share 2 a c → MoufangAssoc.Research.Share 2 b c → False
+'MoufangAssoc.Research.CubicCase.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.CubicCase.island : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q} {u v w a b c d e f z : MoufangAssoc.Research.Vertex x y},
+  MoufangAssoc.Research.CubicCase x y →
+    MoufangAssoc.Research.Triple u b c a →
+      MoufangAssoc.Research.Triple v b c d →
+        MoufangAssoc.Research.Triple w a d z →
+          MoufangAssoc.Research.Triple b u v e →
+            MoufangAssoc.Research.Triple c u v f →
+              ¬MoufangAssoc.Research.Edge w b →
+                ¬MoufangAssoc.Research.Edge w c →
+                  MoufangAssoc.Research.Edge e a → MoufangAssoc.Research.Edge f d → False
+'MoufangAssoc.Research.CubicCase.island' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.CubicCase.cross : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q} {u v w a b c d z : MoufangAssoc.Research.Vertex x y},
+  MoufangAssoc.Research.CubicCase x y →
+    MoufangAssoc.Research.Triple u b c a →
+      MoufangAssoc.Research.Triple v b c d → MoufangAssoc.Research.Triple w a d z → u ≠ v → False
+'MoufangAssoc.Research.CubicCase.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.CubicCase.impossible : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q}, MoufangAssoc.Research.CubicCase x y → False
+'MoufangAssoc.Research.CubicCase.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.four_classes : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y : Q},
+  MoufangAssoc.Research.Obstruction Q →
+    MoufangAssoc.Research.ExceptionalPair x y →
+      ∃ k q r,
+        k = MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y) ∧
+          6 ≤ k ∧
+            Fintype.card Q = k * q ∧
+              MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ = k * r ∧
+                4 ≤ r ∧
+                  3 * r < q ∧
+                    q + 4 ≤ 8 * r ∧
+                      Fintype.card (MoufangAssoc.Research.Vertex x y) = q ∧
+                        ∀ (U : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb U).card = r
+'MoufangAssoc.Research.Obstruction.four_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.seventy_eight : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q], MoufangAssoc.Research.Obstruction Q → 78 ≤ Fintype.card Q
+'MoufangAssoc.Research.Obstruction.seventy_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.below_seventy_eight : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  ¬MoufangAssoc.IsAssociative Q →
+    Fintype.card Q < 78 ∨ MoufangAssoc.Research.nucleusIndex Q < 78 → MoufangAssoc.Research.Conclusion Q
+'MoufangAssoc.Research.below_seventy_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.PrimeGraph.Harm.down : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)] {D : Finset (ZMod p)}
+  {f g : Polynomial (ZMod p)},
+  MoufangAssoc.Research.PrimeGraph.Harm D f →
+    f.natDegree < p → g.natDegree ≤ f.natDegree → MoufangAssoc.Research.PrimeGraph.Harm D g
+'MoufangAssoc.Research.PrimeGraph.Harm.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.PrimeGraph.affine : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)] {D : Finset (ZMod p)},
+  D.Nonempty →
+    0 ∉ D →
+      2 * D.card < p →
+        (∀ t ∈ D, -t ∈ D) →
+          ∀ (f : Equiv.Perm (ZMod p)),
+            (∀ (i j : ZMod p), j - i ∈ D ↔ f j - f i ∈ D) → ∃ a b, ∀ (i : ZMod p), f i = a * i + b
+'MoufangAssoc.Research.PrimeGraph.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.PrimeGraph.paired_cycles : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y : Q} {p : ℕ} [Fact (Nat.Prime p)],
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    Fintype.card (MoufangAssoc.Research.Vertex x y) = p →
+      ∃ f g,
+        orderOf f = p ∧
+          orderOf g = p ∧
+            ∀ (i j : MoufangAssoc.Research.Vertex x y),
+              MoufangAssoc.Research.Edge i j ↔ MoufangAssoc.Research.Edge (f i) (g j)
+'MoufangAssoc.Research.PrimeGraph.paired_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.PrimeGraph.cycle_affine : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)] (R : ZMod p → ZMod p → Prop),
+  (∀ (i j : ZMod p), R i j ↔ R j i) →
+    (∀ (i j : ZMod p), R i j ↔ R (i + 1) (j + 1)) →
+      (∃ i, i ≠ 0 ∧ R 0 i) →
+        (∃ i, i ≠ 0 ∧ ¬R 0 i) →
+          ∀ (f : Equiv.Perm (ZMod p)),
+            (∀ (i j : ZMod p), R i j ↔ R (f i) (f j)) → (∀ (i : ZMod p), f i ≠ i) → ∃ b, ∀ (i : ZMod p), f i = i + b
+'MoufangAssoc.Research.PrimeGraph.cycle_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.PrimeGraph.simultaneous : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)] {Q : Type u_1}
+  [inst_1 : MoufangAssoc.MoufangLoop Q] [inst_2 : Fintype Q] {x y : Q},
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    Fintype.card (MoufangAssoc.Research.Vertex x y) = p →
+      ∀ (v : MoufangAssoc.Research.Vertex x y) (t : ℕ),
+        (∃ w, w ≠ v ∧ MoufangAssoc.Research.Share t v w) →
+          (∃ w, w ≠ v ∧ ¬MoufangAssoc.Research.Share t v w) →
+            (∃ w, MoufangAssoc.Research.Edge v w) →
+              (∀ (w : MoufangAssoc.Research.Vertex x y), ¬MoufangAssoc.Research.Edge w w) →
+                ∃ l,
+                  l 0 = v ∧
+                    ∀ (i j z : ZMod p),
+                      MoufangAssoc.Research.Edge (l i) (l j) ↔ MoufangAssoc.Research.Edge (l (i + z)) (l (j + z))
+'MoufangAssoc.Research.PrimeGraph.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.PrimeGraph.propagation : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)] (S : ZMod p → Prop),
+  (∀ (i : ZMod p), S (-i) ↔ S i) →
+    ∀ (a b : ZMod p),
+      a ≠ b → (∀ (i : ZMod p), S i → (S (i - a) ↔ S (i - b))) → ∀ (z : ZMod p), S z → S (z + a) → ∀ (i : ZMod p), S i
+'MoufangAssoc.Research.PrimeGraph.propagation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.PrimeGraph.low_pair : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q} {r : ℕ},
+  (∀ (U : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb U).card = r) →
+    3 * r < Fintype.card (MoufangAssoc.Research.Vertex x y) →
+      0 < r → ∀ (u : MoufangAssoc.Research.Vertex x y), ∃ v, v ≠ u ∧ ¬MoufangAssoc.Research.Share ((r + 1) / 2) u v
+'MoufangAssoc.Research.PrimeGraph.low_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.PrimeGraph.exclude : ∀ {p : ℕ} [Fact (Nat.Prime p)] {Q : Type u_1}
+  [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q] {x y : Q} {r : ℕ},
+  MoufangAssoc.Research.Obstruction Q →
+    MoufangAssoc.S_xy x y ≠ Set.univ →
+      Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+        Fintype.card (MoufangAssoc.Research.Vertex x y) = p →
+          (∀ (U : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb U).card = r) →
+            3 * r < Fintype.card (MoufangAssoc.Research.Vertex x y) → 0 < r → False
+'MoufangAssoc.Research.PrimeGraph.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.not_prime_classes : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q],
+  MoufangAssoc.Research.Obstruction Q →
+    ∀ {x y : Q},
+      MoufangAssoc.Research.ExceptionalPair x y → ¬Nat.Prime (Fintype.card (MoufangAssoc.Research.Vertex x y))
+'MoufangAssoc.Research.Obstruction.not_prime_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.GraphOrder.ge : ∀ {n : ℕ}, MoufangAssoc.Research.GraphOrder n → 84 ≤ n
+'MoufangAssoc.Research.GraphOrder.ge' depends on axioms: [propext]
+@MoufangAssoc.Research.GraphOrder.prime_multiple : ∀ {n p a : ℕ},
+  MoufangAssoc.Research.GraphOrder n → Nat.Prime p → n = a * p → 12 ≤ a
+'MoufangAssoc.Research.GraphOrder.prime_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.graph_pair : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q],
+  MoufangAssoc.Research.Obstruction Q →
+    ∀ {x y : Q}, MoufangAssoc.Research.ExceptionalPair x y → MoufangAssoc.Research.GraphPair x y
+'MoufangAssoc.Research.Obstruction.graph_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.graph_order : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q], MoufangAssoc.Research.Obstruction Q → MoufangAssoc.Research.GraphOrder (Fintype.card Q)
+'MoufangAssoc.Research.Obstruction.graph_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.graph_reduction : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  ¬MoufangAssoc.IsAssociative Q →
+    ¬MoufangAssoc.Research.Conclusion Q →
+      ∃ R x x_1 π,
+        (∀ (a b : Q), π (a * b) = π a * π b) ∧
+          Function.Surjective π ∧
+            MoufangAssoc.Research.Obstruction R ∧
+              Fintype.card R ∣ MoufangAssoc.Research.nucleusIndex Q ∧
+                84 ≤ Fintype.card R ∧ ∃ x_2 y, MoufangAssoc.Research.GraphPair x_2 y
+'MoufangAssoc.Research.graph_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.graph_order_test : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  ¬MoufangAssoc.IsAssociative Q →
+    ¬MoufangAssoc.Research.GraphOrder (MoufangAssoc.Research.nucleusIndex Q) ∨
+        ¬MoufangAssoc.Research.GraphOrder (Fintype.card Q) →
+      MoufangAssoc.Research.Conclusion Q
+'MoufangAssoc.Research.graph_order_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.below_eighty_four : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  ¬MoufangAssoc.IsAssociative Q →
+    Fintype.card Q < 84 ∨ MoufangAssoc.Research.nucleusIndex Q < 84 → MoufangAssoc.Research.Conclusion Q
+'MoufangAssoc.Research.below_eighty_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.finish_graph : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  (∀ (R : Type u_1) [inst : MoufangAssoc.MoufangLoop R] [inst_2 : Fintype R],
+      MoufangAssoc.Research.Obstruction R → ∀ (x y : R), ¬MoufangAssoc.Research.GraphPair x y) →
+    ¬MoufangAssoc.IsAssociative Q → MoufangAssoc.Research.Conclusion Q
+'MoufangAssoc.Research.finish_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.table_graph : ∀ {L : Type u_1} [inst : Mul L] [inst_1 : One L] [inst_2 : Fintype L],
+  (∀ (a : L), 1 * a = a) →
+    (∀ (a : L), a * 1 = a) →
+      (∀ (a : L), Function.Bijective fun b => a * b) →
+        (∀ (b : L), Function.Bijective fun a => a * b) →
+          (∀ (x y z : L), x * y * (z * x) = x * (y * z) * x) →
+            (¬∀ (x y z : L), x * y * z = x * (y * z)) →
+              (Fintype.card L < 84 ∨ Odd (Fintype.card L) ∨ ∃ p a, Nat.Prime p ∧ a ≤ 11 ∧ Fintype.card L = a * p) →
+                64 * MoufangAssoc.Audit.count L ≤ 43 * Fintype.card L ^ 3 ∧
+                  (64 * MoufangAssoc.Audit.count L = 43 * Fintype.card L ^ 3 ↔
+                    ∃ π,
+                      (∀ (x y : L), π (x * y) = π x + π y) ∧
+                        Function.Surjective π ∧
+                          ∀ (n : L),
+                            π n = 0 ↔
+                              ∀ (a b : L), n * a * b = n * (a * b) ∧ a * n * b = a * (n * b) ∧ a * b * n = a * (b * n))
+'MoufangAssoc.Research.table_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.inverse_masked : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] (x y a : Q),
+  MoufangAssoc.Research.Masked (MoufangAssoc.Research.cls x y a) (MoufangAssoc.Research.cls x y a⁻¹)
+'MoufangAssoc.Research.inverse_masked' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.block_move : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y : Q}
+  {f g : MoufangAssoc.Research.Vertex x y → MoufangAssoc.Research.Vertex x y},
+  Function.Surjective g →
+    (∀ (i j : MoufangAssoc.Research.Vertex x y),
+        MoufangAssoc.Research.Edge (f i) (g j) ↔ MoufangAssoc.Research.Edge i j) →
+      ∀ {i j : MoufangAssoc.Research.Vertex x y},
+        MoufangAssoc.Research.Block i j → MoufangAssoc.Research.Block (f i) (f j)
+'MoufangAssoc.Research.block_move' depends on axioms: [propext, Classical.choice]
+@MoufangAssoc.Research.binary_quotient : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y : Q}
+  [inst_1 : Fintype Q],
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    ∃ B, ∀ (i j : MoufangAssoc.Research.Vertex x y), B.lab i = B.lab j ↔ MoufangAssoc.Research.Block i j
+'MoufangAssoc.Research.binary_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.BinaryBlocks.assoc : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y : Q}
+  (B : MoufangAssoc.Research.BinaryBlocks x y) (i j z : MoufangAssoc.LoopQuotient B.N), i * j * z = i * (j * z)
+'MoufangAssoc.Research.BinaryBlocks.assoc' depends on axioms: [Quot.sound]
+@MoufangAssoc.Research.BinaryBlocks.order : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y : Q}
+  (B : MoufangAssoc.Research.BinaryBlocks x y) [inst_1 : Fintype Q],
+  ∃ k, Fintype.card (MoufangAssoc.LoopQuotient B.N) = 2 ^ k
+'MoufangAssoc.Research.BinaryBlocks.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.BinaryBlocks.weight_eq : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y : Q} (B : MoufangAssoc.Research.BinaryBlocks x y),
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    ∀ (i : MoufangAssoc.Research.Vertex x y) (c : MoufangAssoc.LoopQuotient B.N), B.weight i c = B.profile (B.lab i * c)
+'MoufangAssoc.Research.BinaryBlocks.weight_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.BinaryBlocks.size_dvd : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q} (B : MoufangAssoc.Research.BinaryBlocks x y),
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    Fintype.card (MoufangAssoc.LoopQuotient B.N) ∣ Fintype.card (MoufangAssoc.Research.Vertex x y)
+'MoufangAssoc.Research.BinaryBlocks.size_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.BinaryBlocks.parity : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q} (B : MoufangAssoc.Research.BinaryBlocks x y),
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    ∀ (i j : MoufangAssoc.Research.Vertex x y),
+      B.lab i ≠ B.lab j →
+        ∀ (P : ℕ → ℕ → Prop) [inst_2 : DecidableRel P],
+          (∀ (m n : ℕ), P m n → P n m) → Even {c | P (B.weight i c) (B.weight j c)}.card
+'MoufangAssoc.Research.BinaryBlocks.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.BinaryBlocks.common_weight_even : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y : Q} (B : MoufangAssoc.Research.BinaryBlocks x y),
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    ∀ (i j : MoufangAssoc.Research.Vertex x y),
+      B.lab i ≠ B.lab j → ∀ (k : ℕ), Even {c | B.weight i c = k ∧ B.weight j c = k}.card
+'MoufangAssoc.Research.BinaryBlocks.common_weight_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Walk.power_sum : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {p : ℕ}
+  [inst_2 : Fact (Nat.Prime p)] (D : Finset V) (f : V → V → V),
+  (∀ (a b c : V), f a (f b c) = f b (f a c)) →
+    (∑ a ∈ D, MoufangAssoc.Research.Walk.step p (f a)) ^ p = ∑ a ∈ D, MoufangAssoc.Research.Walk.step p (f a)^[p]
+'MoufangAssoc.Research.Walk.power_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Walk.closure : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {p : ℕ}
+  [inst_2 : Fact (Nat.Prime p)] (D : Finset V) (f : V → V → V),
+  (∀ (a b c : V), f a (f b c) = f b (f a c)) →
+    ∀ (o : V),
+      (∀ (a : V), f a o = a) →
+        (∑ a ∈ D, MoufangAssoc.Research.Walk.step p (f a)) ^ p = ∑ a ∈ D, MoufangAssoc.Research.Walk.step p (f a) →
+          ∀ a ∈ D, (f a)^[p] o ∈ D
+'MoufangAssoc.Research.Walk.closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.BinaryBlocks.layer_prime : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y : Q} (B : MoufangAssoc.Research.BinaryBlocks x y) (k p : ℕ) [inst_2 : Fact (Nat.Prime p)],
+  Odd p → B.layer k p ^ p = B.layer k p
+'MoufangAssoc.Research.BinaryBlocks.layer_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.BlockChart.odd_weight : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q} {B : MoufangAssoc.Research.BinaryBlocks x y} {A : Type u_2} [inst_2 : AddCommGroup A]
+  (C : MoufangAssoc.Research.BlockChart B A) (a : A) (n : ℕ), Odd n → B.profile (C.π (n • a)) = B.profile (C.π a)
+'MoufangAssoc.Research.BlockChart.odd_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.AdditiveGraph.chart : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q} {A : Type u_2} [inst_2 : AddCommGroup A] (G : MoufangAssoc.Research.AdditiveGraph x y A),
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    ∀ (B : MoufangAssoc.Research.BinaryBlocks x y),
+      (∀ (i j : MoufangAssoc.Research.Vertex x y), B.lab i = B.lab j ↔ MoufangAssoc.Research.Block i j) →
+        ∃ C, ∀ (a : A), C.π a = B.lab (G.l a)
+'MoufangAssoc.Research.AdditiveGraph.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.BinaryBlocks.offset_group : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y : Q}
+  (B : MoufangAssoc.Research.BinaryBlocks x y) (d : MoufangAssoc.LoopQuotient B.N),
+  ∃ U, (∀ (u : Q), u ∈ U ↔ B.AtOffset d 1 u) ∧ ∀ a ∈ U, ∀ b ∈ U, ∀ c ∈ U, MoufangAssoc.Assoc a b c
+'MoufangAssoc.Research.BinaryBlocks.offset_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.BinaryBlocks.offset_rigid : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y : Q}
+  (B : MoufangAssoc.Research.BinaryBlocks x y) [inst_1 : Fintype Q],
+  MoufangAssoc.Research.Obstruction Q → ∀ {d : MoufangAssoc.LoopQuotient B.N} {u v : Q}, B.AtOffset d u v → u = v
+'MoufangAssoc.Research.BinaryBlocks.offset_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.BinaryBlocks.hits_all : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y : Q}
+  (B : MoufangAssoc.Research.BinaryBlocks x y) [inst_1 : Fintype Q],
+  MoufangAssoc.Research.Obstruction Q →
+    MoufangAssoc.S_xy x y ≠ Set.univ →
+      ∀ (c : MoufangAssoc.LoopQuotient B.N), ∃ w, MoufangAssoc.LoopQuotient.mk B.N w = c ∧ ¬MoufangAssoc.Assoc x y w
+'MoufangAssoc.Research.BinaryBlocks.hits_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.BinaryBlocks.profile_pos : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y : Q}
+  (B : MoufangAssoc.Research.BinaryBlocks x y) [inst_1 : Fintype Q],
+  MoufangAssoc.Research.Obstruction Q →
+    MoufangAssoc.S_xy x y ≠ Set.univ → ∀ (c : MoufangAssoc.LoopQuotient B.N), 0 < B.profile c
+'MoufangAssoc.Research.BinaryBlocks.profile_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.BinaryBlocks.order_le : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y : Q}
+  (B : MoufangAssoc.Research.BinaryBlocks x y) [inst_1 : Fintype Q],
+  MoufangAssoc.Research.Obstruction Q →
+    MoufangAssoc.S_xy x y ≠ Set.univ →
+      Fintype.card (MoufangAssoc.LoopQuotient B.N) ≤ (MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y 1)).card
+'MoufangAssoc.Research.BinaryBlocks.order_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.AdditiveGraph.line : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y : Q}
+  {A : Type u_2} [inst_1 : AddCommGroup A] (G : MoufangAssoc.Research.AdditiveGraph x y A) {d u : A},
+  (∀ (t : A), G.clear t → (G.clear (t - u) ↔ G.clear (t - u + d))) →
+    ∀ {v : A}, G.clear v → G.clear (v + u) → ∀ {w : A}, w - v ∈ AddSubgroup.zmultiples d → G.clear w
+'MoufangAssoc.Research.AdditiveGraph.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.AdditiveGraph.escape : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y : Q}
+  {A : Type u_2} [inst_1 : AddCommGroup A] (G : MoufangAssoc.Research.AdditiveGraph x y A) [inst_2 : Fintype Q],
+  MoufangAssoc.Research.Obstruction Q →
+    MoufangAssoc.Research.ExceptionalPair x y →
+      ∀ {a b : A},
+        MoufangAssoc.Research.Masked (G.l a) (G.l b) →
+          ∃ c d, MoufangAssoc.Research.Masked (G.l c) (G.l d) ∧ c - d ∉ AddSubgroup.zmultiples (a - b)
+'MoufangAssoc.Research.AdditiveGraph.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.AdditiveGraph.two_dirty : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y : Q} {A : Type u_2} [inst_2 : AddCommGroup A]
+  (G : MoufangAssoc.Research.AdditiveGraph x y A),
+  MoufangAssoc.Research.Obstruction Q →
+    MoufangAssoc.Research.ExceptionalPair x y →
+      ∀ {a b : A},
+        MoufangAssoc.Research.Masked (G.l a) (G.l b) →
+          ∃ v w, ¬G.clear v ∧ ¬G.clear w ∧ v - w ∉ AddSubgroup.zmultiples (a - b)
+'MoufangAssoc.Research.AdditiveGraph.two_dirty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.AdditiveGraph.order_bound : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y : Q} {A : Type u_2} [inst_2 : AddCommGroup A]
+  (G : MoufangAssoc.Research.AdditiveGraph x y A),
+  MoufangAssoc.Research.Obstruction Q →
+    MoufangAssoc.Research.ExceptionalPair x y →
+      ∀ {a b : A},
+        MoufangAssoc.Research.Masked (G.l a) (G.l b) → addOrderOf (a - b) ≤ (MoufangAssoc.Research.nb (G.l 0)).card
+'MoufangAssoc.Research.AdditiveGraph.order_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.AdditiveGraph.generated : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y : Q}
+  {A : Type u_2} [inst_1 : AddCommGroup A] (G : MoufangAssoc.Research.AdditiveGraph x y A) {H : AddSubgroup A},
+  (∀ (a b : A), MoufangAssoc.Research.Masked (G.l a) (G.l b) → a - b ∈ H) → G.subgroup ≤ H
+'MoufangAssoc.Research.AdditiveGraph.generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.AdditiveGraph.block_split : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y : Q}
+  {A : Type u_2} [inst_1 : AddCommGroup A] (G : MoufangAssoc.Research.AdditiveGraph x y A) [inst_2 : Fintype Q],
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    ∃ e,
+      Fintype.card (MoufangAssoc.Research.Vertex x y) = 2 ^ e * Nat.card ↥G.subgroup ∧
+        ∀ (B : MoufangAssoc.Research.BinaryBlocks x y),
+          (∀ (i j : MoufangAssoc.Research.Vertex x y), B.lab i = B.lab j ↔ MoufangAssoc.Research.Block i j) →
+            Fintype.card (MoufangAssoc.LoopQuotient B.N) = 2 ^ e
+'MoufangAssoc.Research.AdditiveGraph.block_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.AdditiveGraph.strict_order : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y : Q}
+  {A : Type u_2} [inst_1 : AddCommGroup A] (G : MoufangAssoc.Research.AdditiveGraph x y A) [inst_2 : Fintype Q],
+  MoufangAssoc.Research.Obstruction Q →
+    MoufangAssoc.Research.ExceptionalPair x y →
+      ∀ {a b : A}, MoufangAssoc.Research.Masked (G.l a) (G.l b) → addOrderOf (a - b) < Nat.card ↥G.subgroup
+'MoufangAssoc.Research.AdditiveGraph.strict_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.AdditiveGraph.prime_bound : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y : Q} {A : Type u_2} [inst_2 : AddCommGroup A]
+  (G : MoufangAssoc.Research.AdditiveGraph x y A),
+  MoufangAssoc.Research.Obstruction Q →
+    MoufangAssoc.Research.ExceptionalPair x y →
+      ∀ {p : ℕ},
+        Nat.Prime p →
+          Odd p → p ∣ Fintype.card (MoufangAssoc.Research.Vertex x y) → p ≤ (MoufangAssoc.Research.nb (G.l 0)).card
+'MoufangAssoc.Research.AdditiveGraph.prime_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.AdditiveGraph.exclude_small_cofactor : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y : Q} {A : Type u_2} [inst_2 : AddCommGroup A]
+  (G : MoufangAssoc.Research.AdditiveGraph x y A),
+  MoufangAssoc.Research.Obstruction Q →
+    MoufangAssoc.Research.ExceptionalPair x y →
+      ∀ {p : ℕ},
+        Nat.Prime p →
+          Odd p →
+            p ∣ Fintype.card (MoufangAssoc.Research.Vertex x y) →
+              Fintype.card (MoufangAssoc.Research.Vertex x y) ≤ 3 * p → False
+'MoufangAssoc.Research.AdditiveGraph.exclude_small_cofactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.AdditiveGraph.prime_power_witness : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [Fintype Q] {x y : Q} {A : Type u_2} [inst_2 : AddCommGroup A] (G : MoufangAssoc.Research.AdditiveGraph x y A)
+  [IsAddCyclic A] {p j : ℕ},
+  Nat.Prime p →
+    0 < j →
+      p ^ j ∣ Nat.card ↥G.subgroup → ∃ a b, MoufangAssoc.Research.Masked (G.l a) (G.l b) ∧ p ^ j ∣ addOrderOf (a - b)
+'MoufangAssoc.Research.AdditiveGraph.prime_power_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.AdditiveGraph.power_bound : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y : Q} {A : Type u_2} [inst_2 : AddCommGroup A]
+  (G : MoufangAssoc.Research.AdditiveGraph x y A) [IsAddCyclic A],
+  MoufangAssoc.Research.Obstruction Q →
+    MoufangAssoc.Research.ExceptionalPair x y →
+      ∀ {p j : ℕ},
+        Nat.Prime p →
+          Odd p →
+            0 < j →
+              p ^ j ∣ Fintype.card (MoufangAssoc.Research.Vertex x y) → p ^ j ≤ (MoufangAssoc.Research.nb (G.l 0)).card
+'MoufangAssoc.Research.AdditiveGraph.power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.AdditiveGraph.mixed_block : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y : Q} {A : Type u_2} [inst_2 : AddCommGroup A]
+  (G : MoufangAssoc.Research.AdditiveGraph x y A) [IsAddCyclic A],
+  MoufangAssoc.Research.Obstruction Q →
+    MoufangAssoc.Research.ExceptionalPair x y → ∀ {p j : ℕ}, Nat.Prime p → Nat.card ↥G.subgroup ≠ p ^ j
+'MoufangAssoc.Research.AdditiveGraph.mixed_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.AdditiveGraph.exclude_power : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y : Q} {A : Type u_2} [inst_2 : AddCommGroup A]
+  (G : MoufangAssoc.Research.AdditiveGraph x y A) [IsAddCyclic A],
+  MoufangAssoc.Research.Obstruction Q →
+    MoufangAssoc.Research.ExceptionalPair x y →
+      ∀ {p j : ℕ}, Nat.Prime p → Fintype.card (MoufangAssoc.Research.Vertex x y) = p ^ j → False
+'MoufangAssoc.Research.AdditiveGraph.exclude_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.AdditiveGraph.exclude_small_times_power : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y : Q} {A : Type u_2} [inst_2 : AddCommGroup A]
+  (G : MoufangAssoc.Research.AdditiveGraph x y A) [IsAddCyclic A],
+  MoufangAssoc.Research.Obstruction Q →
+    MoufangAssoc.Research.ExceptionalPair x y →
+      ∀ {p j : ℕ},
+        Nat.Prime p →
+          Odd p →
+            0 < j →
+              p ^ j ∣ Fintype.card (MoufangAssoc.Research.Vertex x y) →
+                Fintype.card (MoufangAssoc.Research.Vertex x y) ≤ 3 * p ^ j → False
+'MoufangAssoc.Research.AdditiveGraph.exclude_small_times_power' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@MoufangAssoc.Research.Quartic.split : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q} {u v : MoufangAssoc.Research.Vertex x y},
+  MoufangAssoc.Research.Quartic x y →
+    u ≠ v → MoufangAssoc.Research.Masked u v → MoufangAssoc.Research.Close u v ∨ MoufangAssoc.Research.Mate u v
+'MoufangAssoc.Research.Quartic.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Quartic.no_tiny : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q},
+  MoufangAssoc.Research.Quartic x y →
+    (∀ (i : MoufangAssoc.Research.Vertex x y),
+        ∃ D,
+          D.card ≤ 3 ∧
+            i ∈ D ∧ ∀ j ∈ D, ∀ (k : MoufangAssoc.Research.Vertex x y), MoufangAssoc.Research.Masked j k → k ∈ D) →
+      False
+'MoufangAssoc.Research.Quartic.no_tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.links_even : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q] {x y : Q}
+  (D : Finset (MoufangAssoc.Research.Vertex x y)), Even (MoufangAssoc.Research.links D).card
+'MoufangAssoc.Research.links_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Quartic.inside : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q},
+  MoufangAssoc.Research.Quartic x y →
+    ∀ (i : MoufangAssoc.Research.Vertex x y),
+      (MoufangAssoc.Research.links (MoufangAssoc.Research.nb i)).card = 3 * (MoufangAssoc.Research.nearSet i).card
+'MoufangAssoc.Research.Quartic.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Quartic.capacity : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q},
+  MoufangAssoc.Research.Quartic x y →
+    ∀ (u : MoufangAssoc.Research.Vertex x y),
+      3 * (MoufangAssoc.Research.nearSet u).card + 2 * (MoufangAssoc.Research.mates u).card ≤ 12
+'MoufangAssoc.Research.Quartic.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Quartic.alternatives : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q},
+  MoufangAssoc.Research.Quartic x y →
+    ∀ (i : MoufangAssoc.Research.Vertex x y),
+      (MoufangAssoc.Research.nearSet i).card = 0 ∨ (MoufangAssoc.Research.nearSet i).card = 2
+'MoufangAssoc.Research.Quartic.alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.TwoNear.triangle : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q} {u v w : MoufangAssoc.Research.Vertex x y},
+  MoufangAssoc.Research.TwoNear x y →
+    MoufangAssoc.Research.Close u v → MoufangAssoc.Research.Close u w → MoufangAssoc.Research.Close v w → False
+'MoufangAssoc.Research.TwoNear.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.TwoNear.proper_gap : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q},
+  MoufangAssoc.Research.TwoNear x y →
+    ∀ (D : Finset (MoufangAssoc.Research.Vertex x y)),
+      D.Nonempty → D.card ≤ 8 → (MoufangAssoc.Research.links D).card + 2 ≤ 2 * D.card
+'MoufangAssoc.Research.TwoNear.proper_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.TwoNear.no_thin : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q},
+  MoufangAssoc.Research.TwoNear x y →
+    ∀ {u v : MoufangAssoc.Research.Vertex x y},
+      MoufangAssoc.Research.Close u v → MoufangAssoc.Research.Masked u v → False
+'MoufangAssoc.Research.TwoNear.no_thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Quartic.mask_line : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q},
+  MoufangAssoc.Research.Quartic x y →
+    ∀ {u v : MoufangAssoc.Research.Vertex x y},
+      u ≠ v → MoufangAssoc.Research.Masked u v → MoufangAssoc.Research.Mate u v
+'MoufangAssoc.Research.Quartic.mask_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Quartic.no_close : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q},
+  MoufangAssoc.Research.Quartic x y →
+    ∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nearSet i).card = 0
+'MoufangAssoc.Research.Quartic.no_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Quartic.two_steps : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q} {u v w : MoufangAssoc.Research.Vertex x y},
+  MoufangAssoc.Research.Quartic x y →
+    MoufangAssoc.Research.Mate u v → MoufangAssoc.Research.Mate v w → MoufangAssoc.Research.Share 1 u w
+'MoufangAssoc.Research.Quartic.two_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Quartic.via_mate : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q} {u v w : MoufangAssoc.Research.Vertex x y},
+  MoufangAssoc.Research.Quartic x y →
+    MoufangAssoc.Research.Share 1 u v → MoufangAssoc.Research.Mate v w → MoufangAssoc.Research.Share 1 u w
+'MoufangAssoc.Research.Quartic.via_mate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Quartic.join : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q} {u v w : MoufangAssoc.Research.Vertex x y},
+  MoufangAssoc.Research.Quartic x y →
+    MoufangAssoc.Research.Share 1 u v → MoufangAssoc.Research.Share 1 v w → MoufangAssoc.Research.Share 1 u w
+'MoufangAssoc.Research.Quartic.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Quartic.impossible : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q}, MoufangAssoc.Research.Quartic x y → False
+'MoufangAssoc.Research.Quartic.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.five_classes : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y : Q},
+  MoufangAssoc.Research.Obstruction Q →
+    MoufangAssoc.Research.ExceptionalPair x y →
+      ∃ k q r,
+        k = MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y) ∧
+          6 ≤ k ∧
+            Fintype.card Q = k * q ∧
+              MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ = k * r ∧
+                5 ≤ r ∧
+                  3 * r < q ∧
+                    q + 4 ≤ 8 * r ∧
+                      16 ≤ q ∧
+                        ¬Nat.Prime q ∧
+                          Fintype.card (MoufangAssoc.Research.Vertex x y) = q ∧
+                            ∀ (U : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb U).card = r
+'MoufangAssoc.Research.Obstruction.five_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.odd_layer : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q] {x y : Q},
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    ∀ (P : MoufangAssoc.Research.Vertex x y → MoufangAssoc.Research.Vertex x y → Prop) [inst_2 : DecidableRel P],
+      (∀ (i j : MoufangAssoc.Research.Vertex x y), P i j → P j i) →
+        (∀ (i : MoufangAssoc.Research.Vertex x y), ¬P i i) →
+          (∀ (f g : Equiv.Perm (MoufangAssoc.Research.Vertex x y)),
+              (∀ (i j : MoufangAssoc.Research.Vertex x y),
+                  MoufangAssoc.Research.Edge i j ↔ MoufangAssoc.Research.Edge (f i) (g j)) →
+                ∀ (i j : MoufangAssoc.Research.Vertex x y), P i j → P (f i) (f j)) →
+            ∀ (k : ℕ),
+              Odd k →
+                (∀ (i j : MoufangAssoc.Research.Vertex x y),
+                    P i j → (MoufangAssoc.Research.nb i ∩ MoufangAssoc.Research.nb j).card = k) →
+                  ∀ (o : MoufangAssoc.Research.Vertex x y), Even (Finset.filter (P o) Finset.univ).card
+'MoufangAssoc.Research.odd_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.odd_overlap : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q},
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    ∀ (R : MoufangAssoc.Research.Vertex x y → MoufangAssoc.Research.Vertex x y → Prop) [inst_2 : DecidableRel R],
+      (∀ (i j : MoufangAssoc.Research.Vertex x y), R i j → R j i) →
+        (∀ (f g : Equiv.Perm (MoufangAssoc.Research.Vertex x y)),
+            (∀ (i j : MoufangAssoc.Research.Vertex x y),
+                MoufangAssoc.Research.Edge i j ↔ MoufangAssoc.Research.Edge (f i) (g j)) →
+              ∀ (i j : MoufangAssoc.Research.Vertex x y), R i j → R (f i) (f j)) →
+          ∀ (k : ℕ),
+            Odd k →
+              ∀ (o : MoufangAssoc.Research.Vertex x y),
+                Even {j | o ≠ j ∧ R o j ∧ (MoufangAssoc.Research.nb o ∩ MoufangAssoc.Research.nb j).card = k}.card
+'MoufangAssoc.Research.odd_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.odd_masked : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q] {x y : Q},
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    ∀ (k : ℕ),
+      Odd k →
+        ∀ (o : MoufangAssoc.Research.Vertex x y),
+          Even
+            {j |
+                o ≠ j ∧
+                  MoufangAssoc.Research.Masked o j ∧
+                    (MoufangAssoc.Research.nb o ∩ MoufangAssoc.Research.nb j).card = k}.card
+'MoufangAssoc.Research.odd_masked' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.odd_multiplicity : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q},
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    ∀ (k : ℕ),
+      Odd k →
+        ∀ (o : MoufangAssoc.Research.Vertex x y),
+          Even {j | o ≠ j ∧ (MoufangAssoc.Research.nb o ∩ MoufangAssoc.Research.nb j).card = k}.card
+'MoufangAssoc.Research.odd_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.ParityOrder.ge : ∀ {n : ℕ}, MoufangAssoc.Research.ParityOrder n → 96 ≤ n
+'MoufangAssoc.Research.ParityOrder.ge' depends on axioms: [propext]
+@MoufangAssoc.Research.ParityOrder.four_factors : ∀ {n : ℕ},
+  MoufangAssoc.Research.ParityOrder n → 4 ≤ n.primeFactorsList.length
+'MoufangAssoc.Research.ParityOrder.four_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.stabilizer_composite : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q}, MoufangAssoc.S_xy x y ≠ Set.univ → ¬Nat.Prime (MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y))
+'MoufangAssoc.Research.stabilizer_composite' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.degree_even : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q] {x y : Q}
+  {r : ℕ},
+  (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) →
+    Even (Fintype.card (MoufangAssoc.Research.Vertex x y) * r)
+'MoufangAssoc.Research.degree_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.parity_pair : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y : Q},
+  MoufangAssoc.Research.Obstruction Q → MoufangAssoc.Research.ExceptionalPair x y → MoufangAssoc.Research.ParityPair x y
+'MoufangAssoc.Research.Obstruction.parity_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.parity_order : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q], MoufangAssoc.Research.Obstruction Q → MoufangAssoc.Research.ParityOrder (Fintype.card Q)
+'MoufangAssoc.Research.Obstruction.parity_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.parity_reduction : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  ¬MoufangAssoc.IsAssociative Q →
+    ¬MoufangAssoc.Research.Conclusion Q →
+      ∃ R x x_1 π,
+        (∀ (a b : Q), π (a * b) = π a * π b) ∧
+          Function.Surjective π ∧
+            MoufangAssoc.Research.Obstruction R ∧
+              Fintype.card R ∣ MoufangAssoc.Research.nucleusIndex Q ∧
+                96 ≤ Fintype.card R ∧ ∃ x_2 y, MoufangAssoc.Research.ParityPair x_2 y
+'MoufangAssoc.Research.parity_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.parity_order_test : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  ¬MoufangAssoc.IsAssociative Q →
+    ¬MoufangAssoc.Research.ParityOrder (MoufangAssoc.Research.nucleusIndex Q) ∨
+        ¬MoufangAssoc.Research.ParityOrder (Fintype.card Q) →
+      MoufangAssoc.Research.Conclusion Q
+'MoufangAssoc.Research.parity_order_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.below_ninety_six : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  ¬MoufangAssoc.IsAssociative Q →
+    Fintype.card Q < 96 ∨ MoufangAssoc.Research.nucleusIndex Q < 96 → MoufangAssoc.Research.Conclusion Q
+'MoufangAssoc.Research.below_ninety_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.few_factors : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  ¬MoufangAssoc.IsAssociative Q →
+    (Fintype.card Q).primeFactorsList.length ≤ 3 ∨ (MoufangAssoc.Research.nucleusIndex Q).primeFactorsList.length ≤ 3 →
+      MoufangAssoc.Research.Conclusion Q
+'MoufangAssoc.Research.few_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.finish_parity : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  (∀ (R : Type u_1) [inst : MoufangAssoc.MoufangLoop R] [inst_2 : Fintype R],
+      MoufangAssoc.Research.Obstruction R → ∀ (x y : R), ¬MoufangAssoc.Research.ParityPair x y) →
+    ¬MoufangAssoc.IsAssociative Q → MoufangAssoc.Research.Conclusion Q
+'MoufangAssoc.Research.finish_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.table_parity : ∀ {L : Type u_1} [inst : Mul L] [inst_1 : One L] [inst_2 : Fintype L],
+  (∀ (a : L), 1 * a = a) →
+    (∀ (a : L), a * 1 = a) →
+      (∀ (a : L), Function.Bijective fun b => a * b) →
+        (∀ (b : L), Function.Bijective fun a => a * b) →
+          (∀ (x y z : L), x * y * (z * x) = x * (y * z) * x) →
+            (¬∀ (x y z : L), x * y * z = x * (y * z)) →
+              (Fintype.card L < 96 ∨
+                  Odd (Fintype.card L) ∨
+                    (Fintype.card L).primeFactorsList.length ≤ 3 ∨
+                      ∃ p a, Nat.Prime p ∧ a ≤ 11 ∧ Fintype.card L = a * p) →
+                64 * MoufangAssoc.Audit.count L ≤ 43 * Fintype.card L ^ 3 ∧
+                  (64 * MoufangAssoc.Audit.count L = 43 * Fintype.card L ^ 3 ↔
+                    ∃ π,
+                      (∀ (x y : L), π (x * y) = π x + π y) ∧
+                        Function.Surjective π ∧
+                          ∀ (n : L),
+                            π n = 0 ↔
+                              ∀ (a b : L), n * a * b = n * (a * b) ∧ a * n * b = a * (n * b) ∧ a * b * n = a * (b * n))
+'MoufangAssoc.Research.table_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.shift_witness : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q} {s : MoufangAssoc.Research.Vertex x y},
+  ¬MoufangAssoc.Research.Edge (MoufangAssoc.Research.cls x y 1) s →
+    ∃ j,
+      (∀ (z : MoufangAssoc.Research.Vertex x y),
+          ¬MoufangAssoc.Research.Edge (MoufangAssoc.Research.cls x y 1) z →
+            (MoufangAssoc.Research.Edge s z ↔ MoufangAssoc.Research.Edge j z)) ∧
+        ∃ f,
+          f (MoufangAssoc.Research.cls x y 1) = s ∧
+            f j = MoufangAssoc.Research.cls x y 1 ∧
+              (∀ (i : MoufangAssoc.Research.Vertex x y), ¬MoufangAssoc.Research.Edge i (f i)) ∧
+                ∀ (i t : MoufangAssoc.Research.Vertex x y),
+                  (MoufangAssoc.Research.nb (f i) ∩ MoufangAssoc.Research.nb (f t)).card =
+                    (MoufangAssoc.Research.nb i ∩ MoufangAssoc.Research.nb t).card
+'MoufangAssoc.Research.shift_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.swap_test : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q] {x y : Q}
+  {s : MoufangAssoc.Research.Vertex x y},
+  ¬MoufangAssoc.Research.Edge (MoufangAssoc.Research.cls x y 1) s →
+    (∀ (j : MoufangAssoc.Research.Vertex x y),
+        (∀ (z : MoufangAssoc.Research.Vertex x y),
+            ¬MoufangAssoc.Research.Edge (MoufangAssoc.Research.cls x y 1) z →
+              (MoufangAssoc.Research.Edge s z ↔ MoufangAssoc.Research.Edge j z)) →
+          j = s) →
+      ∀ (v : MoufangAssoc.Research.Vertex x y),
+        ∃ w,
+          ¬MoufangAssoc.Research.Edge v w ∧
+            (MoufangAssoc.Research.nb w ∩ MoufangAssoc.Research.nb s).card =
+                (MoufangAssoc.Research.nb v ∩ MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y 1)).card ∧
+              (MoufangAssoc.Research.nb w ∩ MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y 1)).card =
+                (MoufangAssoc.Research.nb v ∩ MoufangAssoc.Research.nb s).card
+'MoufangAssoc.Research.swap_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.one_fibre : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q],
+  MoufangAssoc.Research.Obstruction Q →
+    ∀ (N : MoufangAssoc.NormalSubloop Q) {u v : Q},
+      MoufangAssoc.LoopQuotient.mk N u = MoufangAssoc.LoopQuotient.mk N v →
+        ∀ {d : MoufangAssoc.LoopQuotient N}, MoufangAssoc.Research.FibreMatch.test N u v d → u = v
+'MoufangAssoc.Research.Obstruction.one_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.unsaturated : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y : Q},
+  MoufangAssoc.Research.Obstruction Q →
+    MoufangAssoc.S_xy x y ≠ Set.univ →
+      Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+        ∀ (N : MoufangAssoc.NormalSubloop Q), MoufangAssoc.Research.Saturated N (MoufangAssoc.S_xy x y) → N = ⊥
+'MoufangAssoc.Research.Obstruction.unsaturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.no_core : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q},
+  MoufangAssoc.Research.Obstruction Q →
+    MoufangAssoc.S_xy x y ≠ Set.univ →
+      Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+        ∀ (N : MoufangAssoc.NormalSubloop Q), N.carrier ⊆ MoufangAssoc.fixedSetStabilizer x y → N = ⊥
+'MoufangAssoc.Research.Obstruction.no_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.not_normal : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y : Q},
+  MoufangAssoc.Research.Obstruction Q →
+    MoufangAssoc.S_xy x y ≠ Set.univ →
+      Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+        ∀ (N : MoufangAssoc.NormalSubloop Q), N.carrier = MoufangAssoc.fixedSetStabilizer x y → False
+'MoufangAssoc.Research.Obstruction.not_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.roll_moves : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y : Q}
+  [inst_1 : Fintype Q],
+  MoufangAssoc.Research.Obstruction Q →
+    MoufangAssoc.S_xy x y ≠ Set.univ →
+      Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+        ∃ k ∈ MoufangAssoc.fixedSetStabilizer x y, ∃ i, MoufangAssoc.Research.roll x y k i ≠ i
+'MoufangAssoc.Research.Obstruction.roll_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.local_action : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y : Q}
+  [inst_1 : Fintype Q],
+  MoufangAssoc.Research.Obstruction Q →
+    MoufangAssoc.S_xy x y ≠ Set.univ →
+      Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+        ∃ f g,
+          (∃ i, f i ≠ i) ∧
+            (∀ (i : MoufangAssoc.Research.Vertex x y),
+                ¬MoufangAssoc.Research.Edge (MoufangAssoc.Research.cls x y 1) i → f i = i) ∧
+              ∀ (i j : MoufangAssoc.Research.Vertex x y),
+                MoufangAssoc.Research.Edge (f i) (g j) ↔ MoufangAssoc.Research.Edge i j
+'MoufangAssoc.Research.Obstruction.local_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Pent.has_tight : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q}, MoufangAssoc.Research.Pent x y → ∃ i j, MoufangAssoc.Research.Tight i j
+'MoufangAssoc.Research.Pent.has_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.exits_count : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q] {x y : Q}
+  {H : MoufangAssoc.Research.Vertex x y → MoufangAssoc.Research.Vertex x y → Prop},
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    MoufangAssoc.Research.Respected H →
+      ∀ {d l : ℕ},
+        (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = d) →
+          (∀ (i j : MoufangAssoc.Research.Vertex x y),
+              H i j → (MoufangAssoc.Research.nb i ∩ MoufangAssoc.Research.nb j).card = l) →
+            ∀ (i : MoufangAssoc.Research.Vertex x y),
+              (MoufangAssoc.Research.exits H i).card + l * (MoufangAssoc.Research.rim H i).card =
+                d * (MoufangAssoc.Research.rim H i).card
+'MoufangAssoc.Research.exits_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Trade.cross : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q] {x y : Q}
+  {u v a b c d : MoufangAssoc.Research.Vertex x y}
+  {H : MoufangAssoc.Research.Vertex x y → MoufangAssoc.Research.Vertex x y → Prop},
+  MoufangAssoc.Research.Trade u v a b →
+    (∀ (i j : MoufangAssoc.Research.Vertex x y), H i j → H j i) →
+      (∀ (i : MoufangAssoc.Research.Vertex x y), ¬H i i) →
+        (∀ (i j : MoufangAssoc.Research.Vertex x y),
+            (MoufangAssoc.Research.exits H i).card = (MoufangAssoc.Research.rim H j).card) →
+          (c, d) ∈ MoufangAssoc.Research.exits H u → c = a ∨ d = b
+'MoufangAssoc.Research.Trade.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Pent.clique : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q] {x y : Q}
+  {i j k : MoufangAssoc.Research.Vertex x y},
+  MoufangAssoc.Research.Pent x y →
+    MoufangAssoc.Research.Tight i j → MoufangAssoc.Research.Tight i k → j ≠ k → MoufangAssoc.Research.Tight j k
+'MoufangAssoc.Research.Pent.clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Pent.pin_exists : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q},
+  MoufangAssoc.Research.Pent x y →
+    ∀ (i : MoufangAssoc.Research.Vertex x y),
+      (∃ a, MoufangAssoc.Research.Pin true i a) ∨
+        (∃ a, MoufangAssoc.Research.Pin false i a) ∧ 3 ≤ (MoufangAssoc.Research.star5 i).card
+'MoufangAssoc.Research.Pent.pin_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Pent.marks : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q] {x y : Q},
+  MoufangAssoc.Research.Pent x y → ∃ s, Nonempty (MoufangAssoc.Research.Mark x y s)
+'MoufangAssoc.Research.Pent.marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Mark.alignment : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q} {i j : MoufangAssoc.Research.Vertex x y} {s : Bool} (M : MoufangAssoc.Research.Mark x y s),
+  (MoufangAssoc.Research.star5 i).card = 2 →
+    MoufangAssoc.Research.Tight (M.pt i) (M.pt j) → MoufangAssoc.Research.Tight i j
+'MoufangAssoc.Research.Mark.alignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Mark.different : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q} {i j k : MoufangAssoc.Research.Vertex x y} {s : Bool} (M : MoufangAssoc.Research.Mark x y s),
+  MoufangAssoc.Research.Shield i j k → M.pt j ∉ MoufangAssoc.Research.star5 (M.pt i)
+'MoufangAssoc.Research.Mark.different' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Mark.extra : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q] {x y : Q}
+  {i j k : MoufangAssoc.Research.Vertex x y} {s : Bool} (M : MoufangAssoc.Research.Mark x y s),
+  MoufangAssoc.Research.Shield i j k →
+    ∃ a ∈ MoufangAssoc.Research.star5 (M.pt i), a ∈ MoufangAssoc.Research.nb k \ MoufangAssoc.Research.diffN i j
+'MoufangAssoc.Research.Mark.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Mark.forbid : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q] {x y : Q}
+  {i j k : MoufangAssoc.Research.Vertex x y} {s : Bool} (M : MoufangAssoc.Research.Mark x y s),
+  MoufangAssoc.Research.Shield i j k → False
+'MoufangAssoc.Research.Mark.forbid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Pent.impossible : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q}, MoufangAssoc.Research.Pent x y → False
+'MoufangAssoc.Research.Pent.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.six_classes : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y : Q},
+  MoufangAssoc.Research.Obstruction Q →
+    MoufangAssoc.Research.ExceptionalPair x y →
+      ∃ k q r,
+        k = MoufangAssoc.cardSet (MoufangAssoc.fixedSetStabilizer x y) ∧
+          6 ≤ k ∧
+            Fintype.card Q = k * q ∧
+              MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ = k * r ∧
+                6 ≤ r ∧
+                  3 * r < q ∧
+                    q + 4 ≤ 8 * r ∧
+                      20 ≤ q ∧
+                        ¬Nat.Prime q ∧
+                          Fintype.card (MoufangAssoc.Research.Vertex x y) = q ∧
+                            ∀ (U : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb U).card = r
+'MoufangAssoc.Research.Obstruction.six_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.SixOrder.ge : ∀ {n : ℕ}, MoufangAssoc.Research.SixOrder n → 120 ≤ n
+'MoufangAssoc.Research.SixOrder.ge' depends on axioms: [propext]
+@MoufangAssoc.Research.Obstruction.six_pair : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q},
+  MoufangAssoc.Research.Obstruction Q → MoufangAssoc.Research.ExceptionalPair x y → MoufangAssoc.Research.SixPair x y
+'MoufangAssoc.Research.Obstruction.six_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.six_order : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q], MoufangAssoc.Research.Obstruction Q → MoufangAssoc.Research.SixOrder (Fintype.card Q)
+'MoufangAssoc.Research.Obstruction.six_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.six_reduction : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  ¬MoufangAssoc.IsAssociative Q →
+    ¬MoufangAssoc.Research.Conclusion Q →
+      ∃ R x x_1 π,
+        (∀ (a b : Q), π (a * b) = π a * π b) ∧
+          Function.Surjective π ∧
+            MoufangAssoc.Research.Obstruction R ∧
+              Fintype.card R ∣ MoufangAssoc.Research.nucleusIndex Q ∧
+                120 ≤ Fintype.card R ∧ ∃ x_2 y, MoufangAssoc.Research.SixPair x_2 y
+'MoufangAssoc.Research.six_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.six_order_test : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  ¬MoufangAssoc.IsAssociative Q →
+    ¬MoufangAssoc.Research.SixOrder (MoufangAssoc.Research.nucleusIndex Q) ∨
+        ¬MoufangAssoc.Research.SixOrder (Fintype.card Q) →
+      MoufangAssoc.Research.Conclusion Q
+'MoufangAssoc.Research.six_order_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.below_one_twenty : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  ¬MoufangAssoc.IsAssociative Q →
+    Fintype.card Q < 120 ∨ MoufangAssoc.Research.nucleusIndex Q < 120 → MoufangAssoc.Research.Conclusion Q
+'MoufangAssoc.Research.below_one_twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.finish_six : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  (∀ (R : Type u_1) [inst : MoufangAssoc.MoufangLoop R] [inst_2 : Fintype R],
+      MoufangAssoc.Research.Obstruction R → ∀ (x y : R), ¬MoufangAssoc.Research.SixPair x y) →
+    ¬MoufangAssoc.IsAssociative Q → MoufangAssoc.Research.Conclusion Q
+'MoufangAssoc.Research.finish_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.table_six : ∀ {L : Type u_1} [inst : Mul L] [inst_1 : One L] [inst_2 : Fintype L],
+  (∀ (a : L), 1 * a = a) →
+    (∀ (a : L), a * 1 = a) →
+      (∀ (a : L), Function.Bijective fun b => a * b) →
+        (∀ (b : L), Function.Bijective fun a => a * b) →
+          (∀ (x y z : L), x * y * (z * x) = x * (y * z) * x) →
+            (¬∀ (x y z : L), x * y * z = x * (y * z)) →
+              (Fintype.card L < 120 ∨
+                  Odd (Fintype.card L) ∨
+                    (Fintype.card L).primeFactorsList.length ≤ 3 ∨
+                      ∃ p a, Nat.Prime p ∧ a ≤ 11 ∧ Fintype.card L = a * p) →
+                64 * MoufangAssoc.Audit.count L ≤ 43 * Fintype.card L ^ 3 ∧
+                  (64 * MoufangAssoc.Audit.count L = 43 * Fintype.card L ^ 3 ↔
+                    ∃ π,
+                      (∀ (x y : L), π (x * y) = π x + π y) ∧
+                        Function.Surjective π ∧
+                          ∀ (n : L),
+                            π n = 0 ↔
+                              ∀ (a b : L), n * a * b = n * (a * b) ∧ a * n * b = a * (n * b) ∧ a * b * n = a * (b * n))
+'MoufangAssoc.Research.table_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Changed.move : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y s t z : Q},
+  MoufangAssoc.Assoc x y s →
+    MoufangAssoc.Research.Changed x y s z →
+      MoufangAssoc.Assoc x y t → MoufangAssoc.Assoc x y (s * t) → MoufangAssoc.Research.Changed x y s (t⁻¹ * z)
+'MoufangAssoc.Research.Changed.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Changed.hit : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y s t z : Q},
+  MoufangAssoc.Assoc x y s →
+    MoufangAssoc.Research.Changed x y s z →
+      MoufangAssoc.Assoc x y t →
+        MoufangAssoc.Assoc x y (s * t) →
+          MoufangAssoc.Research.Edge (MoufangAssoc.Research.cls x y t⁻¹) (MoufangAssoc.Research.cls x y z) ∨
+            MoufangAssoc.Research.Edge (MoufangAssoc.Research.cls x y (t⁻¹ * s)) (MoufangAssoc.Research.cls x y z)
+'MoufangAssoc.Research.Changed.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Changed.count : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y s z : Q}
+  [inst_1 : Fintype Q] {r : ℕ},
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) →
+      MoufangAssoc.Assoc x y s →
+        MoufangAssoc.Research.Changed x y s z →
+          have o := MoufangAssoc.Research.cls x y 1;
+          have q := Fintype.card (MoufangAssoc.Research.Vertex x y);
+          have u := (MoufangAssoc.Research.nb o ∩ MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y s)).card;
+          have v := (MoufangAssoc.Research.nb o ∩ MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y z)).card;
+          q + 2 * u ≤ 4 * r ∧ q + u + 2 * v ≤ 4 * r
+'MoufangAssoc.Research.Changed.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.detect_cap : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y a b s z : Q}
+  [inst_1 : Fintype Q] {r : ℕ},
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) →
+      MoufangAssoc.Assoc x y s →
+        MoufangAssoc.Research.cls x y a⁻¹ = MoufangAssoc.Research.cls x y b⁻¹ →
+          MoufangAssoc.Research.Detect x y a b z →
+            MoufangAssoc.Assoc x y (s * z) →
+              have o := MoufangAssoc.Research.cls x y 1;
+              have q := Fintype.card (MoufangAssoc.Research.Vertex x y);
+              have u := (MoufangAssoc.Research.nb o ∩ MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y s)).card;
+              have v := (MoufangAssoc.Research.nb o ∩ MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y z)).card;
+              q + 2 * u ≤ 4 * r ∧ q + u + 2 * v ≤ 4 * r
+'MoufangAssoc.Research.detect_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.detect_light : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y a b z : Q}
+  [inst_1 : Fintype Q] {r : ℕ},
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) →
+      MoufangAssoc.Research.cls x y a⁻¹ = MoufangAssoc.Research.cls x y b⁻¹ →
+        MoufangAssoc.Research.Detect x y a b z →
+          Fintype.card (MoufangAssoc.Research.Vertex x y) +
+              2 *
+                (MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y 1) ∩
+                    MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y z)).card ≤
+            4 * r
+'MoufangAssoc.Research.detect_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.detect_heavy : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y a b z : Q}
+  [inst_1 : Fintype Q] {r : ℕ},
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) →
+      3 * r < Fintype.card (MoufangAssoc.Research.Vertex x y) →
+        ∀ {i : MoufangAssoc.Research.Vertex x y},
+          i ∉ MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y 1) →
+            r ≤ 2 * (MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y 1) ∩ MoufangAssoc.Research.nb i).card →
+              MoufangAssoc.Research.cls x y a⁻¹ = MoufangAssoc.Research.cls x y b⁻¹ →
+                MoufangAssoc.Research.Detect x y a b z → MoufangAssoc.Research.cls x y z ∈ MoufangAssoc.Research.nb i
+'MoufangAssoc.Research.detect_heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.ambiguity : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y : Q}
+  [inst_1 : Fintype Q],
+  MoufangAssoc.Research.Obstruction Q →
+    MoufangAssoc.S_xy x y ≠ Set.univ →
+      Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+        ∃ a b,
+          MoufangAssoc.Research.cls x y a⁻¹ = MoufangAssoc.Research.cls x y b⁻¹ ∧
+            MoufangAssoc.Research.cls x y a ≠ MoufangAssoc.Research.cls x y b
+'MoufangAssoc.Research.Obstruction.ambiguity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.SplitRows.strict_order : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y a b : Q}
+  [inst_1 : Fintype Q],
+  MoufangAssoc.Research.SplitRows x y a b →
+    ∀ {r : ℕ},
+      Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+        (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) →
+          Fintype.card (MoufangAssoc.Research.Vertex x y) + 2 ≤ 4 * r
+'MoufangAssoc.Research.SplitRows.strict_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.SplitRows.proper : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] {x y a b : Q}
+  [inst_1 : Fintype Q] (D : MoufangAssoc.Research.SplitRows x y a b) {r : ℕ},
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) →
+      3 * r < Fintype.card (MoufangAssoc.Research.Vertex x y) → D.spots.card < r
+'MoufangAssoc.Research.SplitRows.proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.PairMove.short_cycle : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q} {r : ℕ},
+  5 ≤ r →
+    (∀ (i j : MoufangAssoc.Research.Vertex x y), i ≠ j → r ≤ (MoufangAssoc.Research.diffN i j).card + 1) →
+      ∀ (p : MoufangAssoc.Research.PairMove x y),
+        p.f.support.card ≤ r → ∀ (z : MoufangAssoc.Research.Vertex x y), p.g (p.g z) = z
+'MoufangAssoc.Research.PairMove.short_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.PairMove.same_delta : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q} {r : ℕ},
+  5 ≤ r →
+    (∀ (i j : MoufangAssoc.Research.Vertex x y), i ≠ j → r ≤ (MoufangAssoc.Research.diffN i j).card + 1) →
+      ∀ (p : MoufangAssoc.Research.PairMove x y),
+        p.f.support.card ≤ r →
+          ∀ (z : MoufangAssoc.Research.Vertex x y), p.g z ≠ z → p.f.support = MoufangAssoc.Research.diffN z (p.g z)
+'MoufangAssoc.Research.PairMove.same_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.PairMove.no_singleton : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q} {r : ℕ},
+  5 ≤ r →
+    (∀ (i j : MoufangAssoc.Research.Vertex x y), i ≠ j → r ≤ (MoufangAssoc.Research.diffN i j).card + 1) →
+      ∀ (p : MoufangAssoc.Research.PairMove x y),
+        p.f.support.card ≤ r →
+          ∀ {a b c i : MoufangAssoc.Research.Vertex x y},
+            i ∈ p.f.support →
+              3 ≤ p.f.support.card →
+                (∀ (j : MoufangAssoc.Research.Vertex x y),
+                    j = i ↔
+                      ¬(j ∈ MoufangAssoc.Research.nb a ↔
+                          ¬(j ∈ MoufangAssoc.Research.nb b ↔ j ∈ MoufangAssoc.Research.nb c))) →
+                  False
+'MoufangAssoc.Research.PairMove.no_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.SplitRows.short : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y a b : Q} {r : ℕ},
+  MoufangAssoc.Research.SplitRows x y a b →
+    Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+      (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) →
+        5 ≤ r →
+          3 * r < Fintype.card (MoufangAssoc.Research.Vertex x y) →
+            ∀ (p : MoufangAssoc.Research.PairMove x y),
+              p.f.support.Nonempty →
+                p.f.support ⊆ MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y 1) →
+                  ∃ i j, i ≠ j ∧ (MoufangAssoc.Research.diffN i j).card + 2 ≤ r
+'MoufangAssoc.Research.SplitRows.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.SixPair.dense : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q} {r : ℕ},
+  MoufangAssoc.Research.SixPair x y →
+    MoufangAssoc.Research.Obstruction Q →
+      (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) →
+        5 ≤ r →
+          3 * r < Fintype.card (MoufangAssoc.Research.Vertex x y) →
+            Fintype.card (MoufangAssoc.Research.Vertex x y) + 2 ≤ 4 * r ∧
+              ∀ (i : MoufangAssoc.Research.Vertex x y),
+                ∃ j, i ≠ j ∧ r + 2 ≤ 2 * (MoufangAssoc.Research.nb i ∩ MoufangAssoc.Research.nb j).card
+'MoufangAssoc.Research.SixPair.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.dense_pair : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y : Q},
+  MoufangAssoc.Research.Obstruction Q → MoufangAssoc.Research.ExceptionalPair x y → MoufangAssoc.Research.DensePair x y
+'MoufangAssoc.Research.Obstruction.dense_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.many_choices : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q},
+  2 * Fintype.card Q < 3 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    ∀ (z : Q), Fintype.card Q < 3 * (MoufangAssoc.Research.choices x y z).card
+'MoufangAssoc.Research.many_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.SplitRows.free : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y a b s t z : Q} (D : MoufangAssoc.Research.SplitRows x y a b),
+  MoufangAssoc.Research.cls x y z ∈ D.spots →
+    s ∈ MoufangAssoc.Research.choices x y z →
+      t ∈ MoufangAssoc.Research.choices x y z → s * t ∉ MoufangAssoc.Research.choices x y z
+'MoufangAssoc.Research.SplitRows.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.respects_right : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y a b s : Q} {r : ℕ},
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) →
+      MoufangAssoc.Assoc x y s →
+        4 * r <
+            Fintype.card (MoufangAssoc.Research.Vertex x y) +
+              2 *
+                (MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y 1) ∩
+                    MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y s)).card →
+          MoufangAssoc.Research.cls x y a = MoufangAssoc.Research.cls x y b →
+            MoufangAssoc.Research.cls x y (a * s) = MoufangAssoc.Research.cls x y (b * s)
+'MoufangAssoc.Research.respects_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.dense_reduction : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  ¬MoufangAssoc.IsAssociative Q →
+    ¬MoufangAssoc.Research.Conclusion Q →
+      ∃ R x x_1 π,
+        (∀ (a b : Q), π (a * b) = π a * π b) ∧
+          Function.Surjective π ∧
+            MoufangAssoc.Research.Obstruction R ∧
+              Fintype.card R ∣ MoufangAssoc.Research.nucleusIndex Q ∧
+                120 ≤ Fintype.card R ∧ ∃ x_2 y, MoufangAssoc.Research.DensePair x_2 y
+'MoufangAssoc.Research.dense_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.finish_dense : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  (∀ (R : Type u_1) [inst : MoufangAssoc.MoufangLoop R] [inst_2 : Fintype R],
+      MoufangAssoc.Research.Obstruction R → ∀ (x y : R), ¬MoufangAssoc.Research.DensePair x y) →
+    ¬MoufangAssoc.IsAssociative Q → MoufangAssoc.Research.Conclusion Q
+'MoufangAssoc.Research.finish_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Changed.separate : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y s z w : Q} {r : ℕ},
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) →
+      3 * r < Fintype.card (MoufangAssoc.Research.Vertex x y) →
+        MoufangAssoc.Assoc x y s →
+          MoufangAssoc.Research.Changed x y s z →
+            MoufangAssoc.Research.Share ((r + 1) / 2) (MoufangAssoc.Research.cls x y z)
+                (MoufangAssoc.Research.cls x y w) →
+              w ∉ MoufangAssoc.Research.good x y s
+'MoufangAssoc.Research.Changed.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Changed.propagate : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y s z w : Q} {r : ℕ},
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) →
+      3 * r < Fintype.card (MoufangAssoc.Research.Vertex x y) →
+        MoufangAssoc.Assoc x y s →
+          2 * Fintype.card Q < 3 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+            MoufangAssoc.Research.Changed x y s z →
+              MoufangAssoc.Research.Share ((r + 1) / 2) (MoufangAssoc.Research.cls x y z)
+                  (MoufangAssoc.Research.cls x y w) →
+                MoufangAssoc.Research.Changed x y s w
+'MoufangAssoc.Research.Changed.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Masked.high : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q] {x y : Q}
+  {r : ℕ},
+  (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) →
+    ∀ {i j : MoufangAssoc.Research.Vertex x y},
+      MoufangAssoc.Research.Masked i j → MoufangAssoc.Research.Share ((r + 1) / 2) i j
+'MoufangAssoc.Research.Masked.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Changed.block : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y s z w : Q} {r : ℕ},
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) →
+      3 * r < Fintype.card (MoufangAssoc.Research.Vertex x y) →
+        MoufangAssoc.Assoc x y s →
+          2 * Fintype.card Q < 3 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+            MoufangAssoc.Research.Changed x y s z →
+              MoufangAssoc.Research.Block (MoufangAssoc.Research.cls x y z) (MoufangAssoc.Research.cls x y w) →
+                MoufangAssoc.Research.Changed x y s w
+'MoufangAssoc.Research.Changed.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.SplitRows.total_failure : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y a b : Q} {r : ℕ},
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) →
+      3 * r < Fintype.card (MoufangAssoc.Research.Vertex x y) →
+        ∀ {i j : MoufangAssoc.Research.Vertex x y} (D : MoufangAssoc.Research.SplitRows x y a b),
+          2 * Fintype.card Q < 3 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+            i ∈ D.spots →
+              MoufangAssoc.Research.Block i j → j ∈ MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y 1)
+'MoufangAssoc.Research.SplitRows.total_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.BinaryBlocks.occupied : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q} (B : MoufangAssoc.Research.BinaryBlocks x y),
+  MoufangAssoc.Research.Obstruction Q →
+    MoufangAssoc.S_xy x y ≠ Set.univ →
+      ∀ (c : MoufangAssoc.LoopQuotient B.N),
+        B.part c ⊆ MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y 1) →
+          Fintype.card (MoufangAssoc.LoopQuotient B.N) + (B.part c).card ≤
+            (MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y 1)).card + 1
+'MoufangAssoc.Research.BinaryBlocks.occupied' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.DensePair.block_bound : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q},
+  MoufangAssoc.Research.DensePair x y →
+    MoufangAssoc.Research.Obstruction Q →
+      ∀ {r : ℕ},
+        (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) →
+          3 * r < Fintype.card (MoufangAssoc.Research.Vertex x y) →
+            ∃ B c,
+              B.part c ⊆ MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y 1) ∧
+                Fintype.card (MoufangAssoc.Research.Vertex x y) =
+                    Fintype.card (MoufangAssoc.LoopQuotient B.N) * (B.part c).card ∧
+                  Fintype.card (MoufangAssoc.LoopQuotient B.N) + (B.part c).card ≤ r + 1
+'MoufangAssoc.Research.DensePair.block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.block_arithmetic : ∀ {q r n b : ℕ},
+  3 * r < q → q = 2 ^ n * b → 2 ^ n + b ≤ r + 1 → 12 ≤ r ∧ 40 ≤ q ∧ 4 ∣ q
+'MoufangAssoc.Research.block_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.BinaryBlocks.single_hit : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y : Q} (B : MoufangAssoc.Research.BinaryBlocks x y),
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    ∀ {i j : MoufangAssoc.Research.Vertex x y},
+      i ≠ j →
+        B.lab i = B.lab j →
+          ∀ {c : MoufangAssoc.LoopQuotient B.N},
+            B.profile c = 1 → ∃ t ∈ MoufangAssoc.Research.diffN i j, B.lab t = B.lab i * c
+'MoufangAssoc.Research.BinaryBlocks.single_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.BinaryBlocks.single_forces_full : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y a b : Q} (B : MoufangAssoc.Research.BinaryBlocks x y),
+  Fintype.card Q < 2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+    ∀ {r : ℕ},
+      (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) →
+        3 * r < Fintype.card (MoufangAssoc.Research.Vertex x y) →
+          MoufangAssoc.Research.SplitRows x y a b →
+            (∀ (i j : MoufangAssoc.Research.Vertex x y), B.lab i = B.lab j ↔ MoufangAssoc.Research.Block i j) →
+              2 * Fintype.card Q < 3 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+                ∀ {c : MoufangAssoc.LoopQuotient B.N},
+                  B.profile c = 1 →
+                    B.part (B.lab (MoufangAssoc.Research.cls x y a) * c) ⊆
+                      MoufangAssoc.Research.nb (MoufangAssoc.Research.cls x y 1)
+'MoufangAssoc.Research.BinaryBlocks.single_forces_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.profile_arithmetic : ∀ {A : Type u_1} [inst : Fintype A] (f : A → ℕ) (p : Equiv.Perm A) {b : ℕ},
+  4 ≤ b →
+    (∀ (i : A), 0 < f i) →
+      ∀ (c : A), f c = b → (∀ (i : A), f i = 1 → f (p i) = b) → 2 * Fintype.card A + b ≤ ∑ i, f i + 3
+'MoufangAssoc.Research.profile_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.DensePair.profile_bound : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y : Q},
+  MoufangAssoc.Research.DensePair x y →
+    MoufangAssoc.Research.Obstruction Q →
+      ∀ {r : ℕ},
+        (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) →
+          3 * r < Fintype.card (MoufangAssoc.Research.Vertex x y) →
+            ∃ n b,
+              Fintype.card (MoufangAssoc.Research.Vertex x y) = 2 ^ n * b ∧
+                4 ≤ b ∧ 2 * 2 ^ n + b ≤ r + 3 ∧ 2 ^ n + b ≤ r + 1
+'MoufangAssoc.Research.DensePair.profile_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.stronger_arithmetic : ∀ {q r n b : ℕ},
+  3 * r < q → q = 2 ^ n * b → 4 ≤ b → 2 * 2 ^ n + b ≤ r + 3 → 2 ^ n + b ≤ r + 1 → 21 ≤ r ∧ 64 ≤ q ∧ 4 ∣ q
+'MoufangAssoc.Research.stronger_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.FitsProfile.bounds : ∀ {q r : ℕ}, MoufangAssoc.Research.FitsProfile q r → 21 ≤ r ∧ 64 ≤ q ∧ 4 ∣ q
+'MoufangAssoc.Research.FitsProfile.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.profile_pair : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y : Q},
+  MoufangAssoc.Research.Obstruction Q →
+    MoufangAssoc.Research.ExceptionalPair x y → MoufangAssoc.Research.ProfilePair x y
+'MoufangAssoc.Research.Obstruction.profile_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.ProfileOrder.ge : ∀ {m : ℕ}, MoufangAssoc.Research.ProfileOrder m → 384 ≤ m
+'MoufangAssoc.Research.ProfileOrder.ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.ProfileOrder.four : ∀ {m : ℕ}, MoufangAssoc.Research.ProfileOrder m → 4 ∣ m
+'MoufangAssoc.Research.ProfileOrder.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.profile_order : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q], MoufangAssoc.Research.Obstruction Q → MoufangAssoc.Research.ProfileOrder (Fintype.card Q)
+'MoufangAssoc.Research.Obstruction.profile_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.profile_reduction : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  ¬MoufangAssoc.IsAssociative Q →
+    ¬MoufangAssoc.Research.Conclusion Q →
+      ∃ R x x_1 π,
+        (∀ (a b : Q), π (a * b) = π a * π b) ∧
+          Function.Surjective π ∧
+            MoufangAssoc.Research.Obstruction R ∧
+              Fintype.card R ∣ MoufangAssoc.Research.nucleusIndex Q ∧
+                384 ≤ Fintype.card R ∧ ∃ x_2 y, MoufangAssoc.Research.ProfilePair x_2 y
+'MoufangAssoc.Research.profile_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.profile_order_test : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  ¬MoufangAssoc.IsAssociative Q →
+    ¬MoufangAssoc.Research.ProfileOrder (MoufangAssoc.Research.nucleusIndex Q) ∨
+        ¬MoufangAssoc.Research.ProfileOrder (Fintype.card Q) →
+      MoufangAssoc.Research.Conclusion Q
+'MoufangAssoc.Research.profile_order_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.below_384 : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  ¬MoufangAssoc.IsAssociative Q →
+    Fintype.card Q < 384 ∨ MoufangAssoc.Research.nucleusIndex Q < 384 → MoufangAssoc.Research.Conclusion Q
+'MoufangAssoc.Research.below_384' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.outside_four : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  ¬MoufangAssoc.IsAssociative Q →
+    ¬4 ∣ Fintype.card Q ∨ ¬4 ∣ MoufangAssoc.Research.nucleusIndex Q → MoufangAssoc.Research.Conclusion Q
+'MoufangAssoc.Research.outside_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.finish_profile : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  (∀ (R : Type u_1) [inst : MoufangAssoc.MoufangLoop R] [inst_2 : Fintype R],
+      MoufangAssoc.Research.Obstruction R → ∀ (x y : R), ¬MoufangAssoc.Research.ProfilePair x y) →
+    ¬MoufangAssoc.IsAssociative Q → MoufangAssoc.Research.Conclusion Q
+'MoufangAssoc.Research.finish_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.table_profile : ∀ {L : Type u_1} [inst : Mul L] [inst_1 : One L] [inst_2 : Fintype L],
+  (∀ (a : L), 1 * a = a) →
+    (∀ (a : L), a * 1 = a) →
+      (∀ (a : L), Function.Bijective fun b => a * b) →
+        (∀ (b : L), Function.Bijective fun a => a * b) →
+          (∀ (x y z : L), x * y * (z * x) = x * (y * z) * x) →
+            (¬∀ (x y z : L), x * y * z = x * (y * z)) →
+              (Fintype.card L < 384 ∨
+                  ¬4 ∣ Fintype.card L ∨
+                    (Fintype.card L).primeFactorsList.length ≤ 3 ∨
+                      ∃ p a, Nat.Prime p ∧ a ≤ 11 ∧ Fintype.card L = a * p) →
+                64 * MoufangAssoc.Audit.count L ≤ 43 * Fintype.card L ^ 3 ∧
+                  (64 * MoufangAssoc.Audit.count L = 43 * Fintype.card L ^ 3 ↔
+                    ∃ π,
+                      (∀ (x y : L), π (x * y) = π x + π y) ∧
+                        Function.Surjective π ∧
+                          ∀ (n : L),
+                            π n = 0 ↔
+                              ∀ (a b : L), n * a * b = n * (a * b) ∧ a * n * b = a * (n * b) ∧ a * b * n = a * (b * n))
+'MoufangAssoc.Research.table_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.BinaryBlocks.mem_cell : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y z : Q} (B : MoufangAssoc.Research.BinaryBlocks x y) {d : MoufangAssoc.LoopQuotient B.N},
+  z ∈ B.cell d ↔ MoufangAssoc.LoopQuotient.mk B.N z = d
+'MoufangAssoc.Research.BinaryBlocks.mem_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.BinaryBlocks.mem_discord : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y a b z : Q} (B : MoufangAssoc.Research.BinaryBlocks x y) {d : MoufangAssoc.LoopQuotient B.N},
+  z ∈ B.discord d a b ↔
+    MoufangAssoc.LoopQuotient.mk B.N z = d ∧ MoufangAssoc.Research.reflAt a z ≠ MoufangAssoc.Research.reflAt b z
+'MoufangAssoc.Research.BinaryBlocks.mem_discord' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.BinaryBlocks.close_flip : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y a b : Q} (B : MoufangAssoc.Research.BinaryBlocks x y) {d : MoufangAssoc.LoopQuotient B.N},
+  B.CloseOn d a b → B.CloseOn d b a
+'MoufangAssoc.Research.BinaryBlocks.close_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.BinaryBlocks.close_map : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y a b : Q} (B : MoufangAssoc.Research.BinaryBlocks x y) {d : MoufangAssoc.LoopQuotient B.N}
+  (f : Equiv.Perm Q),
+  MoufangAssoc.Research.Symmetry f →
+    B.CloseOn d a b →
+      MoufangAssoc.LoopQuotient.mk B.N (f a) = MoufangAssoc.LoopQuotient.mk B.N (f b) →
+        (∀ (z : Q),
+            MoufangAssoc.LoopQuotient.mk B.N (f z) = MoufangAssoc.LoopQuotient.mk B.N (f a) * d ↔
+              MoufangAssoc.LoopQuotient.mk B.N z = MoufangAssoc.LoopQuotient.mk B.N a * d) →
+          B.CloseOn d (f a) (f b)
+'MoufangAssoc.Research.BinaryBlocks.close_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.BinaryBlocks.close_left : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y a b : Q} (B : MoufangAssoc.Research.BinaryBlocks x y) {d : MoufangAssoc.LoopQuotient B.N}
+  (s : Q), B.CloseOn d a b → B.CloseOn d (s * a) (s * b)
+'MoufangAssoc.Research.BinaryBlocks.close_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.BinaryBlocks.close_right : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y a b : Q} (B : MoufangAssoc.Research.BinaryBlocks x y) {d : MoufangAssoc.LoopQuotient B.N}
+  (s : Q), B.CloseOn d a b → B.CloseOn d (a * s) (b * s)
+'MoufangAssoc.Research.BinaryBlocks.close_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.BinaryBlocks.close_origin : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y a : Q} (B : MoufangAssoc.Research.BinaryBlocks x y) {d : MoufangAssoc.LoopQuotient B.N},
+  B.CloseOn d 1 a → a ∈ B.N ∧ 4 * (B.discord d 1 a).card < (B.cell d).card
+'MoufangAssoc.Research.BinaryBlocks.close_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.BinaryBlocks.test_cost : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y : Q} (B : MoufangAssoc.Research.BinaryBlocks x y) {d : MoufangAssoc.LoopQuotient B.N}
+  (v : Q) (f : Equiv.Perm Q),
+  (∀ z ∈ B.cell d, f z ∈ B.cell d) →
+    {z ∈ B.cell d | (MoufangAssoc.L v * MoufangAssoc.R v) (f z) ≠ f z}.card ≤ (B.discord d 1 v).card
+'MoufangAssoc.Research.BinaryBlocks.test_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.BinaryBlocks.close_adjoint : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y a b : Q} (B : MoufangAssoc.Research.BinaryBlocks x y) {d : MoufangAssoc.LoopQuotient B.N}
+  {v : Q}, B.CloseOn d 1 a → B.CloseOn d 1 v → b ∈ B.N → MoufangAssoc.Assoc a b v
+'MoufangAssoc.Research.BinaryBlocks.close_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.BinaryBlocks.spread_near : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y a : Q} (B : MoufangAssoc.Research.BinaryBlocks x y) {d : MoufangAssoc.LoopQuotient B.N},
+  (∀ (u : Q), B.CloseOn d 1 u → MoufangAssoc.Research.FibreMatch.central B.N a u) →
+    ∀ {u v : Q},
+      Relation.EqvGen (B.CloseOn d) u v →
+        (MoufangAssoc.Research.FibreMatch.central B.N a u ↔ MoufangAssoc.Research.FibreMatch.central B.N a v)
+'MoufangAssoc.Research.BinaryBlocks.spread_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.BinaryBlocks.move_near : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y : Q} (B : MoufangAssoc.Research.BinaryBlocks x y) {d : MoufangAssoc.LoopQuotient B.N}
+  (f : Q → Q),
+  (∀ (i j : Q), B.CloseOn d i j → B.CloseOn d (f i) (f j)) →
+    ∀ {u v : Q}, Relation.EqvGen (B.CloseOn d) u v → Relation.EqvGen (B.CloseOn d) (f u) (f v)
+'MoufangAssoc.Research.BinaryBlocks.move_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.BinaryBlocks.close_eq : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y a b : Q} (B : MoufangAssoc.Research.BinaryBlocks x y) {d : MoufangAssoc.LoopQuotient B.N},
+  MoufangAssoc.Research.Obstruction Q → B.CloseOn d a b → a = b
+'MoufangAssoc.Research.BinaryBlocks.close_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.BinaryBlocks.quarter : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y a b : Q} (B : MoufangAssoc.Research.BinaryBlocks x y),
+  MoufangAssoc.Research.Obstruction Q →
+    MoufangAssoc.LoopQuotient.mk B.N a = MoufangAssoc.LoopQuotient.mk B.N b →
+      a ≠ b → ∀ (c : MoufangAssoc.LoopQuotient B.N), (B.cell c).card ≤ 4 * (B.discord c a b).card
+'MoufangAssoc.Research.BinaryBlocks.quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.BinaryBlocks.mem_losses : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y z : Q} (B : MoufangAssoc.Research.BinaryBlocks x y) {d : MoufangAssoc.LoopQuotient B.N},
+  z ∈ B.losses d ↔ MoufangAssoc.LoopQuotient.mk B.N z = d ∧ ¬MoufangAssoc.Assoc x y z
+'MoufangAssoc.Research.BinaryBlocks.mem_losses' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.BinaryBlocks.inner_cost : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y : Q} (B : MoufangAssoc.Research.BinaryBlocks x y) (a : Q)
+  (c : MoufangAssoc.LoopQuotient B.N), (B.discord c a ((MoufangAssoc.Fmap x y) a)).card ≤ 2 * (B.losses c).card
+'MoufangAssoc.Research.BinaryBlocks.inner_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.BinaryBlocks.eighth : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q} (B : MoufangAssoc.Research.BinaryBlocks x y),
+  MoufangAssoc.Research.Obstruction Q →
+    MoufangAssoc.S_xy x y ≠ Set.univ → ∀ (c : MoufangAssoc.LoopQuotient B.N), (B.cell c).card ≤ 8 * (B.losses c).card
+'MoufangAssoc.Research.BinaryBlocks.eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.mem_changes : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y s z : Q}, z ∈ MoufangAssoc.Research.changes x y s ↔ MoufangAssoc.Research.Changed x y s z
+'MoufangAssoc.Research.mem_changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Changed.forward : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y s t z : Q},
+  MoufangAssoc.Assoc x y s →
+    MoufangAssoc.Research.Changed x y s z →
+      t ∈ MoufangAssoc.Research.good x y s → MoufangAssoc.Research.Changed x y s (t * z)
+'MoufangAssoc.Research.Changed.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Changed.factor : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y s z w : Q},
+  MoufangAssoc.Assoc x y s →
+    2 * Fintype.card Q < 3 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+      MoufangAssoc.Research.Changed x y s z →
+        ¬MoufangAssoc.Research.Changed x y s w →
+          ∃ t ∈ MoufangAssoc.Research.good x y s, ∃ u ∈ MoufangAssoc.Research.good x y s, w = t * u
+'MoufangAssoc.Research.Changed.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Changed.translate : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y s z w : Q} {r : ℕ} (B : MoufangAssoc.Research.BinaryBlocks x y),
+  (∀ (i j : MoufangAssoc.Research.Vertex x y), B.lab i = B.lab j ↔ MoufangAssoc.Research.Block i j) →
+    2 * Fintype.card Q < 3 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+      (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) →
+        3 * r < Fintype.card (MoufangAssoc.Research.Vertex x y) →
+          MoufangAssoc.Assoc x y s →
+            MoufangAssoc.Research.Changed x y s z →
+              ¬MoufangAssoc.Research.Changed x y s w → MoufangAssoc.Research.Changed x y s (w * z)
+'MoufangAssoc.Research.Changed.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Changed.half : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y s z : Q} {r : ℕ} (B : MoufangAssoc.Research.BinaryBlocks x y),
+  (∀ (i j : MoufangAssoc.Research.Vertex x y), B.lab i = B.lab j ↔ MoufangAssoc.Research.Block i j) →
+    2 * Fintype.card Q < 3 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+      (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) →
+        3 * r < Fintype.card (MoufangAssoc.Research.Vertex x y) →
+          MoufangAssoc.Assoc x y s →
+            MoufangAssoc.Research.Changed x y s z → Fintype.card Q ≤ 2 * (MoufangAssoc.Research.changes x y s).card
+'MoufangAssoc.Research.Changed.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.BinaryBlocks.mem_fullLoss : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y z : Q} (B : MoufangAssoc.Research.BinaryBlocks x y), z ∈ B.fullLoss ↔ B.entire z
+'MoufangAssoc.Research.BinaryBlocks.mem_fullLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Changed.cover : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y s z : Q} {r : ℕ} (B : MoufangAssoc.Research.BinaryBlocks x y),
+  (∀ (i j : MoufangAssoc.Research.Vertex x y), B.lab i = B.lab j ↔ MoufangAssoc.Research.Block i j) →
+    2 * Fintype.card Q < 3 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+      (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) →
+        3 * r < Fintype.card (MoufangAssoc.Research.Vertex x y) →
+          MoufangAssoc.Assoc x y s → MoufangAssoc.Research.Changed x y s z → B.entire z ∨ B.entire (s * z)
+'MoufangAssoc.Research.Changed.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Changed.full_quarter : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y s z : Q} {r : ℕ} (B : MoufangAssoc.Research.BinaryBlocks x y),
+  (∀ (i j : MoufangAssoc.Research.Vertex x y), B.lab i = B.lab j ↔ MoufangAssoc.Research.Block i j) →
+    2 * Fintype.card Q < 3 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+      (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) →
+        3 * r < Fintype.card (MoufangAssoc.Research.Vertex x y) →
+          MoufangAssoc.Assoc x y s → MoufangAssoc.Research.Changed x y s z → Fintype.card Q ≤ 4 * B.fullLoss.card
+'MoufangAssoc.Research.Changed.full_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.BinaryBlocks.loss_budget : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] {x y : Q} (B : MoufangAssoc.Research.BinaryBlocks x y),
+  MoufangAssoc.Research.Obstruction Q →
+    MoufangAssoc.S_xy x y ≠ Set.univ →
+      Fintype.card Q + 7 * B.fullLoss.card ≤ 8 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ
+'MoufangAssoc.Research.BinaryBlocks.loss_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.failure_count : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  (x y : Q),
+  MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) + MoufangAssoc.cardSet (MoufangAssoc.S_xy x y)ᶜ = Fintype.card Q
+'MoufangAssoc.Research.failure_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.no_degree : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q},
+  MoufangAssoc.Research.Obstruction Q →
+    MoufangAssoc.S_xy x y ≠ Set.univ →
+      2 * Fintype.card Q < 3 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) →
+        ∀ {r : ℕ},
+          (∀ (i : MoufangAssoc.Research.Vertex x y), (MoufangAssoc.Research.nb i).card = r) →
+            3 * r < Fintype.card (MoufangAssoc.Research.Vertex x y) → False
+'MoufangAssoc.Research.Obstruction.no_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.no_large : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q]
+  {x y : Q},
+  MoufangAssoc.Research.Obstruction Q →
+    MoufangAssoc.S_xy x y ≠ Set.univ → 2 * Fintype.card Q < 3 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) → False
+'MoufangAssoc.Research.Obstruction.no_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.Obstruction.impossible : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q], MoufangAssoc.Research.Obstruction Q → False
+'MoufangAssoc.Research.Obstruction.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.all_orders : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  ¬MoufangAssoc.IsAssociative Q → MoufangAssoc.Research.Conclusion Q
+'MoufangAssoc.Research.all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.ahmadidelir_unconditional : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q],
+  ¬MoufangAssoc.IsAssociative Q →
+    MoufangAssoc.assocProb Q ≤ 43 / 64 ∧ (MoufangAssoc.assocProb Q = 43 / 64 ↔ MoufangAssoc.Audit.QuotientIsCube Q)
+'MoufangAssoc.Research.ahmadidelir_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Research.table_unconditional : ∀ {L : Type u_1} [inst : Mul L] [inst_1 : One L] [inst_2 : Fintype L],
+  (∀ (a : L), 1 * a = a) →
+    (∀ (a : L), a * 1 = a) →
+      (∀ (a : L), Function.Bijective fun b => a * b) →
+        (∀ (b : L), Function.Bijective fun a => a * b) →
+          (∀ (x y z : L), x * y * (z * x) = x * (y * z) * x) →
+            (¬∀ (x y z : L), x * y * z = x * (y * z)) →
+              64 * MoufangAssoc.Audit.count L ≤ 43 * Fintype.card L ^ 3 ∧
+                (64 * MoufangAssoc.Audit.count L = 43 * Fintype.card L ^ 3 ↔
+                  ∃ π,
+                    (∀ (x y : L), π (x * y) = π x + π y) ∧
+                      Function.Surjective π ∧
+                        ∀ (n : L),
+                          π n = 0 ↔
+                            ∀ (a b : L), n * a * b = n * (a * b) ∧ a * n * b = a * (n * b) ∧ a * b * n = a * (b * n))
+'MoufangAssoc.Research.table_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+@moufang_associativity : ∀ {L : Type u_1} [inst : Fintype L] (mul : L → L → L) (e : L),
+  (∀ (a : L), mul e a = a) →
+    (∀ (a : L), mul a e = a) →
+      (∀ (a : L), Function.Bijective (mul a)) →
+        (∀ (b : L), Function.Bijective fun a => mul a b) →
+          (∀ (x y z : L), mul (mul x y) (mul z x) = mul (mul x (mul y z)) x) →
+            (∃ x y z, mul (mul x y) z ≠ mul x (mul y z)) →
+              have T := {t | mul (mul t.1 t.2.1) t.2.2 = mul t.1 (mul t.2.1 t.2.2)}.card;
+              64 * T ≤ 43 * Fintype.card L ^ 3 ∧
+                (64 * T = 43 * Fintype.card L ^ 3 ↔
+                  ∃ π,
+                    (∀ (x y : L), π (mul x y) = π x + π y) ∧
+                      Function.Surjective π ∧
+                        ∀ (n : L),
+                          π n = 0 ↔
+                            ∀ (a b : L),
+                              mul (mul n a) b = mul n (mul a b) ∧
+                                mul (mul a n) b = mul a (mul n b) ∧ mul (mul a b) n = mul a (mul b n))
+'moufang_associativity' depends on axioms: [propext, Classical.choice, Quot.sound]
+MoufangAssoc.Defs  138 declarations
+MoufangAssoc.Nuclear  106 declarations
+MoufangAssoc.AffineTransport  249 declarations
+MoufangAssoc.CheinAndEquality  201 declarations
+MoufangAssoc.Affine  102 declarations
+MoufangAssoc.Quotients  121 declarations
+MoufangAssoc.Paige  313 declarations
+MoufangAssoc.Triality  117 declarations
+MoufangAssoc.TrialityChein  84 declarations
+MoufangAssoc.Main  111 declarations
+MoufangAssoc  0 declarations
+Audit  16 declarations
+Enveloping  86 declarations
+Orbits  112 declarations
+Reduction  20 declarations
+NormalSeries  3 declarations
+Saturation  33 declarations
+Majority  29 declarations
+OddOrder  11 declarations
+SmallIndex  16 declarations
+Tiny  33 declarations
+Threshold  75 declarations
+Triangle  6 declarations
+StrongTriangle  3 declarations
+Weighted  6 declarations
+TwoThirds  29 declarations
+Frontier  27 declarations
+SquareOverlap  7 declarations
+OverlapSum  13 declarations
+SquareNormal  1 declarations
+SingleCoset  4 declarations
+Index  23 declarations
+Twelve  21 declarations
+Reflections  21 declarations
+Fibre  6 declarations
+Motion  32 declarations
+SmallNormal  15 declarations
+Support  16 declarations
+RowClasses  13 declarations
+Agreement  8 declarations
+Rigid  5 declarations
+CommonFailure  16 declarations
+ThreeClasses  15 declarations
+FromTable  2 declarations
+StrongRouteB  32 declarations
+RouteBTable  1 declarations
+ClassGraph  30 declarations
+GraphBlocks  4 declarations
+GraphOverlap  17 declarations
+Cubic  27 declarations
+CubicCycles  17 declarations
+CubicIsland  18 declarations
+FourClasses  10 declarations
+PrimeHarmonic  16 declarations
+PrimeAffine  9 declarations
+PrimeCycle  13 declarations
+PrimeSymmetry  17 declarations
+PrimeExclusion  11 declarations
+GraphOrder  29 declarations
+GraphTable  2 declarations
+BinaryBlocks  35 declarations
+BlockParity  16 declarations
+WalkParity  13 declarations
+OddWalk  53 declarations
+FibreRigidity  9 declarations
+MaskLines  17 declarations
+MaskBound  5 declarations
+MaskSubgroup  14 declarations
+Composite  15 declarations
+Quartic  45 declarations
+QuarticCount  15 declarations
+QuarticLinks  22 declarations
+QuarticCycle  16 declarations
+QuarticCut  25 declarations
+QuarticLines  16 declarations
+FiveClasses  19 declarations
+OverlapParity  7 declarations
+ParityOrder  45 declarations
+ParityTable  14 declarations
+FibreMatch  20 declarations
+OneFibre  6 declarations
+NoCore  6 declarations
+LocalAction  9 declarations
+LocalFive  32 declarations
+DeltaFive  20 declarations
+ParityFive  10 declarations
+ExitCount  16 declarations
+ExitTrade  29 declarations
+TwoExits  16 declarations
+StarFive  11 declarations
+PinFive  14 declarations
+MarkFive  31 declarations
+AlignFive  9 declarations
+ShieldFive  20 declarations
+DegreeFive  8 declarations
+SixOrder  29 declarations
+SixTable  3 declarations
+DetectShift  11 declarations
+DetectCount  12 declarations
+DetectCap  11 declarations
+StrictOverlap  20 declarations
+ShortCycle  15 declarations
+AllDegrees  19 declarations
+DenseReduction  11 declarations
+ChangeSpread  12 declarations
+FullBlock  11 declarations
+BlockBound  16 declarations
+SingleBlock  8 declarations
+ProfileBound  20 declarations
+ProfileOrder  24 declarations
+ProfileTable  3 declarations
+FibreDistance  14 declarations
+FibreQuarter  8 declarations
+FibreSeparation  4 declarations
+FibreEighth  8 declarations
+ChangeHalf  11 declarations
+FullQuarter  9 declarations
+BlockContradiction  15 declarations
+RouteBComplete  2 declarations
+TableCheck  1 declarations
+PASS  120 project modules, 3473 declarations, 2789 theorem entries, no other axioms.

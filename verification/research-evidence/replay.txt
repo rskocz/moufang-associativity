@@ -1,0 +1,156 @@
+Lean (version 4.37.0-rc1, x86_64-w64-windows-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+Verified 280 named theorem entries. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Lean default kernel accepts the solution
+theorem MoufangAssoc.Research.BinaryBlocks.quarter.{u} :
+  forall {Q : Type u} [inst._@.FibreSeparation.3501621626._hygCtx._hyg.3 : MoufangAssoc.MoufangLoop Q]
+    [inst._@.FibreSeparation.3501621626._hygCtx._hyg.6 : Fintype Q] {x y a b : Q}
+    (B : MoufangAssoc.Research.BinaryBlocks x y),
+  MoufangAssoc.Research.Obstruction Q → Eq (MoufangAssoc.LoopQuotient.mk (MoufangAssoc.Research.BinaryBlocks.N B) a)
+      (MoufangAssoc.LoopQuotient.mk (MoufangAssoc.Research.BinaryBlocks.N B) b) →
+  Ne a b → (forall (c : MoufangAssoc.LoopQuotient (MoufangAssoc.Research.BinaryBlocks.N B)),
+  LE.le (Finset.card (MoufangAssoc.Research.BinaryBlocks.cell B c))
+    (HMul.hMul (OfNat.ofNat 4) (Finset.card (MoufangAssoc.Research.BinaryBlocks.discord B c a b)))) :=
+  _
+
+theorem MoufangAssoc.Research.BinaryBlocks.eighth.{u} :
+  forall {Q : Type u} [inst._@.FibreEighth.1377067084._hygCtx._hyg.3 : MoufangAssoc.MoufangLoop Q]
+    [inst._@.FibreEighth.1377067084._hygCtx._hyg.6 : Fintype Q] {x y : Q} (B : MoufangAssoc.Research.BinaryBlocks x y),
+  MoufangAssoc.Research.Obstruction Q → Ne (MoufangAssoc.S_xy x y) Set.univ → (forall (c :
+      MoufangAssoc.LoopQuotient (MoufangAssoc.Research.BinaryBlocks.N B)),
+  LE.le (Finset.card (MoufangAssoc.Research.BinaryBlocks.cell B c))
+    (HMul.hMul (OfNat.ofNat 8) (Finset.card (MoufangAssoc.Research.BinaryBlocks.losses B c)))) :=
+  _
+
+theorem MoufangAssoc.Research.Changed.half.{u} :
+  forall {Q : Type u} [inst._@.ChangeHalf.1294952987._hygCtx._hyg.3 : MoufangAssoc.MoufangLoop Q]
+    [inst._@.ChangeHalf.1294952987._hygCtx._hyg.6 : Fintype Q] {x y s z : Q} {r : Nat}
+    (B : MoufangAssoc.Research.BinaryBlocks x y),
+  (forall (i j : MoufangAssoc.Research.Vertex x y),
+    Iff (Eq (MoufangAssoc.Research.BinaryBlocks.lab B i) (MoufangAssoc.Research.BinaryBlocks.lab B j))
+      (MoufangAssoc.Research.Block i j)) →
+  LT.lt (HMul.hMul (OfNat.ofNat 2) (Fintype.card Q))
+      (HMul.hMul (OfNat.ofNat 3) (MoufangAssoc.cardSet (MoufangAssoc.S_xy x y))) →
+  (forall (i : MoufangAssoc.Research.Vertex x y), Eq (Finset.card (MoufangAssoc.Research.nb i)) r) → LT.lt
+      (HMul.hMul (OfNat.ofNat 3) r) (Fintype.card (MoufangAssoc.Research.Vertex x y)) →
+  MoufangAssoc.Assoc x y s → MoufangAssoc.Research.Changed x y s z → LE.le (Fintype.card Q)
+    (HMul.hMul (OfNat.ofNat 2) (Finset.card (MoufangAssoc.Research.changes x y s))) :=
+  _
+
+theorem MoufangAssoc.Research.Changed.full_quarter.{u} :
+  forall {Q : Type u} [inst._@.FullQuarter.4199072161._hygCtx._hyg.3 : MoufangAssoc.MoufangLoop Q]
+    [inst._@.FullQuarter.4199072161._hygCtx._hyg.6 : Fintype Q] {x y s z : Q} {r : Nat}
+    (B : MoufangAssoc.Research.BinaryBlocks x y),
+  (forall (i j : MoufangAssoc.Research.Vertex x y),
+    Iff (Eq (MoufangAssoc.Research.BinaryBlocks.lab B i) (MoufangAssoc.Research.BinaryBlocks.lab B j))
+      (MoufangAssoc.Research.Block i j)) →
+  LT.lt (HMul.hMul (OfNat.ofNat 2) (Fintype.card Q))
+      (HMul.hMul (OfNat.ofNat 3) (MoufangAssoc.cardSet (MoufangAssoc.S_xy x y))) →
+  (forall (i : MoufangAssoc.Research.Vertex x y), Eq (Finset.card (MoufangAssoc.Research.nb i)) r) → LT.lt
+      (HMul.hMul (OfNat.ofNat 3) r) (Fintype.card (MoufangAssoc.Research.Vertex x y)) →
+  MoufangAssoc.Assoc x y s → MoufangAssoc.Research.Changed x y s z → LE.le (Fintype.card Q)
+    (HMul.hMul (OfNat.ofNat 4) (Finset.card (MoufangAssoc.Research.BinaryBlocks.fullLoss B))) :=
+  _
+
+theorem MoufangAssoc.Research.BinaryBlocks.loss_budget.{u} :
+  forall {Q : Type u} [inst._@.BlockContradiction.3362503586._hygCtx._hyg.3 : MoufangAssoc.MoufangLoop Q]
+    [inst._@.BlockContradiction.3362503586._hygCtx._hyg.6 : Fintype Q] {x y : Q}
+    (B : MoufangAssoc.Research.BinaryBlocks x y),
+  MoufangAssoc.Research.Obstruction Q → Ne (MoufangAssoc.S_xy x y) Set.univ → LE.le
+    (HAdd.hAdd (Fintype.card Q)
+      (HMul.hMul (OfNat.ofNat 7) (Finset.card (MoufangAssoc.Research.BinaryBlocks.fullLoss B))))
+    (HMul.hMul (OfNat.ofNat 8) (MoufangAssoc.cardSet (Compl.compl (MoufangAssoc.S_xy x y)))) :=
+  _
+
+theorem MoufangAssoc.Research.Obstruction.no_degree.{u} :
+  forall {Q : Type u} [inst._@.BlockContradiction.4210600112._hygCtx._hyg.3 : MoufangAssoc.MoufangLoop Q]
+    [inst._@.BlockContradiction.4210600112._hygCtx._hyg.6 : Fintype Q] {x y : Q},
+  MoufangAssoc.Research.Obstruction Q → Ne (MoufangAssoc.S_xy x y) Set.univ → LT.lt
+      (HMul.hMul (OfNat.ofNat 2) (Fintype.card Q))
+      (HMul.hMul (OfNat.ofNat 3) (MoufangAssoc.cardSet (MoufangAssoc.S_xy x y))) →
+  (forall {r : Nat},
+  (forall (U : MoufangAssoc.Research.Vertex x y), Eq (Finset.card (MoufangAssoc.Research.nb U)) r) → LT.lt
+      (HMul.hMul (OfNat.ofNat 3) r) (Fintype.card (MoufangAssoc.Research.Vertex x y)) →
+  False) :=
+  _
+
+theorem MoufangAssoc.Research.Obstruction.impossible.{u} :
+  forall {Q : Type u} [inst._@.BlockContradiction.54064852._hygCtx._hyg.3 : MoufangAssoc.MoufangLoop Q]
+    [inst._@.BlockContradiction.54064852._hygCtx._hyg.6 : Fintype Q],
+  MoufangAssoc.Research.Obstruction Q → False :=
+  _
+
+theorem MoufangAssoc.Research.all_orders.{u} :
+  forall {Q : Type u} [inst._@.BlockContradiction.3682957564._hygCtx._hyg.3 : MoufangAssoc.MoufangLoop Q]
+    [inst._@.BlockContradiction.3682957564._hygCtx._hyg.6 : Fintype Q],
+  Not (MoufangAssoc.IsAssociative Q) → MoufangAssoc.Research.Conclusion Q :=
+  _
+
+theorem MoufangAssoc.Research.ahmadidelir_unconditional.{u} :
+  forall {Q : Type u} [inst._@.RouteBComplete.3104366061._hygCtx._hyg.3 : MoufangAssoc.MoufangLoop Q]
+    [inst._@.RouteBComplete.3104366061._hygCtx._hyg.6 : Fintype Q],
+  Not (MoufangAssoc.IsAssociative Q) → And
+    (LE.le (MoufangAssoc.assocProb Q) (HDiv.hDiv (OfNat.ofNat 43) (OfNat.ofNat 64)))
+    (Iff (Eq (MoufangAssoc.assocProb Q) (HDiv.hDiv (OfNat.ofNat 43) (OfNat.ofNat 64)))
+      (MoufangAssoc.Audit.QuotientIsCube Q)) :=
+  _
+
+theorem MoufangAssoc.Research.table_unconditional.{u} :
+  forall {L : Type u} [inst._@.RouteBComplete.222063391._hygCtx._hyg.3 : Mul L]
+    [inst._@.RouteBComplete.222063391._hygCtx._hyg.6 : One L]
+    [inst._@.RouteBComplete.222063391._hygCtx._hyg.9 : Fintype L],
+  (forall (a : L), Eq (HMul.hMul (OfNat.ofNat 1) a) a) → (forall (a : L), Eq (HMul.hMul a (OfNat.ofNat 1)) a) →
+  (forall (a : L), Function.Bijective (fun (b : L) => HMul.hMul a b)) → (forall (b : L),
+    Function.Bijective (fun (a : L) => HMul.hMul a b)) →
+  (forall (x y z : L), Eq (HMul.hMul (HMul.hMul x y) (HMul.hMul z x)) (HMul.hMul (HMul.hMul x (HMul.hMul y z)) x)) →
+  Not (forall (x y z : L), Eq (HMul.hMul (HMul.hMul x y) z) (HMul.hMul x (HMul.hMul y z))) → And
+    (LE.le (HMul.hMul (OfNat.ofNat 64) (MoufangAssoc.Audit.count L))
+      (HMul.hMul (OfNat.ofNat 43) (HPow.hPow (Fintype.card L) (OfNat.ofNat 3))))
+    (Iff
+      (Eq (HMul.hMul (OfNat.ofNat 64) (MoufangAssoc.Audit.count L))
+        (HMul.hMul (OfNat.ofNat 43) (HPow.hPow (Fintype.card L) (OfNat.ofNat 3))))
+      (Exists
+        (fun (π : L → Fin (OfNat.ofNat 3) → ZMod (OfNat.ofNat 2)) =>
+        And (forall (x y : L), Eq (π (HMul.hMul x y)) (HAdd.hAdd (π x) (π y)))
+          (And (Function.Surjective π)
+            (forall (n : L),
+            Iff (Eq (π n) (OfNat.ofNat 0))
+              (forall (a b : L),
+              And (Eq (HMul.hMul (HMul.hMul n a) b) (HMul.hMul n (HMul.hMul a b)))
+                (And (Eq (HMul.hMul (HMul.hMul a n) b) (HMul.hMul a (HMul.hMul n b)))
+                  (Eq (HMul.hMul (HMul.hMul a b) n) (HMul.hMul a (HMul.hMul b n)))))))))) :=
+  _
+
+theorem moufang_associativity.{u} :
+  forall {L : Type u} [inst._@.TableCheck.2948477785._hygCtx._hyg.3 : Fintype L] (mul : L → L → L) (e : L),
+  (forall (a : L), Eq (mul e a) a) → (forall (a : L), Eq (mul a e) a) → (forall (a : L),
+    Function.Bijective (mul a)) →
+  (forall (b : L), Function.Bijective (fun (a : L) => mul a b)) → (forall (x y z : L),
+    Eq (mul (mul x y) (mul z x)) (mul (mul x (mul y z)) x)) →
+  Exists (fun (x : L) => Exists (fun (y : L) => Exists (fun (z : L) => Ne (mul (mul x y) z) (mul x (mul y z))))) →
+  (let T : Nat :=
+    Finset.card
+      (Finset.filter
+        (fun (t : Prod L (Prod L L)) =>
+        Eq (mul (mul (Prod.fst t) (Prod.fst (Prod.snd t))) (Prod.snd (Prod.snd t)))
+          (mul (Prod.fst t) (mul (Prod.fst (Prod.snd t)) (Prod.snd (Prod.snd t))))) Finset.univ);
+  And (LE.le (HMul.hMul (OfNat.ofNat 64) T) (HMul.hMul (OfNat.ofNat 43) (HPow.hPow (Fintype.card L) (OfNat.ofNat 3))))
+    (Iff (Eq (HMul.hMul (OfNat.ofNat 64) T) (HMul.hMul (OfNat.ofNat 43) (HPow.hPow (Fintype.card L) (OfNat.ofNat 3))))
+      (Exists
+        (fun (π : L → Fin (OfNat.ofNat 3) → ZMod (OfNat.ofNat 2)) =>
+        And (forall (x y : L), Eq (π (mul x y)) (HAdd.hAdd (π x) (π y)))
+          (And (Function.Surjective π)
+            (forall (n : L),
+            Iff (Eq (π n) (OfNat.ofNat 0))
+              (forall (a b : L),
+              And (Eq (mul (mul n a) b) (mul n (mul a b)))
+                (And (Eq (mul (mul a n) b) (mul a (mul n b))) (Eq (mul (mul a b) n) (mul a (mul b n))))))))))) :=
+  _
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 27541 declarations with no errors
+Replay passed. Checked moufang_associativity for all finite nonassociative Moufang loops.

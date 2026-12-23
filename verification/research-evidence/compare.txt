@@ -1,0 +1,48 @@
+@Obstruction.no_twenty_one : ∀ {Q : Type u_1} [inst : MoufangLoop Q] [inst_1 : Fintype Q] {x y : Q},
+  Obstruction Q → ExceptionalPair x y → (∀ (i : Vertex x y), (nb i).card = 21) → 64 ≤ Fintype.card (Vertex x y) → False
+@via_previous_profile : ∀ {Q : Type u_1} [inst : MoufangLoop Q] [inst_1 : Fintype Q], ¬IsAssociative Q → Conclusion Q
+'MoufangAssoc.Research.old_boundary' depends on axioms: [propext]
+'MoufangAssoc.Research.graph_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MoufangAssoc.Research.at_sixty_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MoufangAssoc.Research.incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MoufangAssoc.Research.Obstruction.no_twenty_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MoufangAssoc.Research.profile_eliminated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MoufangAssoc.Research.via_previous_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+@at_equality : ∀ {Q : Type u_1} [inst : MoufangLoop Q] [inst_1 : Fintype Q],
+  ¬IsAssociative Q →
+    assocProb Q = 43 / 64 →
+      ∃ π,
+        (∀ (x y : Q), π (x * y) = π x + π y) ∧
+          Function.Surjective π ∧
+            (∀ (n : Q), π n = 0 ↔ n ∈ Nucleus Q) ∧ ∀ (a b c : Q), Assoc a b c ↔ det3 (π a) (π b) (π c) = 0
+'MoufangAssoc.Research.at_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+ahmadidelir_sharpness : ∃ Q x x_1, Fintype.card Q = 16 ∧ ¬IsAssociative Q ∧ assocProb Q = 43 / 64
+'MoufangAssoc.ahmadidelir_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Root moufang_associativity. Theorem entries 10535. Axioms ['Classical.choice', 'Quot.sound', 'propext'].
+Present in export:
+  MoufangAssoc.Research.BinaryBlocks.eighth
+  MoufangAssoc.Research.BinaryBlocks.loss_budget
+  MoufangAssoc.Research.BinaryBlocks.quarter
+  MoufangAssoc.Research.Changed.block
+  MoufangAssoc.Research.Changed.full_quarter
+  MoufangAssoc.Research.Changed.half
+  MoufangAssoc.Research.Obstruction.ambiguity
+  MoufangAssoc.Research.Obstruction.exceptional
+  MoufangAssoc.Research.Obstruction.impossible
+  MoufangAssoc.Research.Obstruction.no_degree
+  MoufangAssoc.Research.SplitRows.total_failure
+  MoufangAssoc.Research.all_orders
+  MoufangAssoc.Research.counterexample
+  MoufangAssoc.Research.table_unconditional
+  moufang_associativity
+Absent from export:
+  MoufangAssoc.GZPublishedInputs
+  MoufangAssoc.Research.PaigeClassification
+  MoufangAssoc.Research.ProfileOrder
+  MoufangAssoc.Research.finish_profile
+  MoufangAssoc.Research.table_profile
+Single re-export SHA-256 dd4a56d6cc3aa30b85368f4e7d02c9809f37a18842f558d8c5f7313b4208a25e
+Single matches the archived uncompressed proof byte for byte.
+Verified 280 named theorem entries. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Research re-export SHA-256 c8e78015711fcf832ecd59cbcf89db7bbe11ed1b0fda290963b564f582a3e186
+Research matches the archived uncompressed proof byte for byte.

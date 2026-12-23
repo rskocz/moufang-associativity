@@ -10,13 +10,9 @@ args=()
 if [[ $# -eq 1 ]]; then args+=("--packages=$(realpath "$1")"); fi
 cd moufang_assoc
 lake "${args[@]}" env lean --version
-lake "${args[@]}" exe cache get $(cat "$root/modules.txt")
+lake "${args[@]}" exe cache get $(cat "$root/modules.txt") Mathlib.GroupTheory.Perm.Cycle.Type Mathlib.GroupTheory.Subgroup.Centralizer
 lake "${args[@]}" build
-lake "${args[@]}" env leanchecker -v MoufangAssoc
-lake "${args[@]}" env lean -R .. -o .lake/build/lib/lean/Audit.olean ../Audit.lean
-lake "${args[@]}" env leanexport Audit -- $(cat "$root/targets.txt") > "$root/rebuilt.ndjson"
-python3 "$root/checkexport.py" "$root/rebuilt.ndjson"
-lake "${args[@]}" env leanchecker-paranoid --from-export "$root/rebuilt.ndjson"
-if [[ "${RUN_NANODA:-0}" == 1 ]]; then
-    lake "${args[@]}" env nanoda_bin "$root/nanoda.json" < "$root/rebuilt.ndjson"
-fi
+flags=()
+if [[ "${RUN_NANODA:-0}" == 1 ]]; then flags+=(--nanoda); fi
+lake "${args[@]}" env python3 "$root/research.py" --local "${flags[@]}"
+lake "${args[@]}" env lean -R .. ../Degree21Check.lean

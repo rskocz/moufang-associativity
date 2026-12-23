@@ -10,3 +10,11 @@ verification/checktables.py -text
 verification/checkexport.py -text
 verification/targets.txt -text
 verification/nanoda.json -text
+verification/research-evidence/** -text
+verification/Degree21Check.lean -text
+verification/research.py -text
+verification/single.py -text
+verification/compare.py -text
+verification/research-*.txt -text
+verification/research-nanoda.json -text
+verification/single-nanoda.json -text

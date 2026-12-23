@@ -7,7 +7,9 @@ authors:
     affiliation: Independent Researcher
     email: rskoczylas10@gmail.com
 type: software
-version: "1.0.0"
+version: "2.0.0"
+date-released: 2026-12-24
+repository-code: "https://github.com/rskocz/moufang-associativity"
 keywords:
   - Moufang loops
   - associativity probability
@@ -21,5 +23,6 @@ preferred-citation:
       given-names: Robert
       affiliation: Independent Researcher
   year: 2026
-  version: "1"
-  notes: "Preprint dated 23 December 2026. Includes a statement on AI contributions."
+  version: "2"
+  url: "https://github.com/rskocz/moufang-associativity/releases/tag/v2.0.0"
+  notes: "Preprint dated 24 December 2026. Includes an unconditional Lean 4 proof and an account of AI contributions."

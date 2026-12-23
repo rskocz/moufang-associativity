@@ -1,0 +1,20 @@
+@Obstruction.no_twenty_one : ∀ {Q : Type u_1} [inst : MoufangLoop Q] [inst_1 : Fintype Q] {x y : Q},
+  Obstruction Q → ExceptionalPair x y → (∀ (i : Vertex x y), (nb i).card = 21) → 64 ≤ Fintype.card (Vertex x y) → False
+@via_previous_profile : ∀ {Q : Type u_1} [inst : MoufangLoop Q] [inst_1 : Fintype Q], ¬IsAssociative Q → Conclusion Q
+'MoufangAssoc.Research.old_boundary' depends on axioms: [propext]
+'MoufangAssoc.Research.graph_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MoufangAssoc.Research.at_sixty_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MoufangAssoc.Research.incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MoufangAssoc.Research.Obstruction.no_twenty_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MoufangAssoc.Research.profile_eliminated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MoufangAssoc.Research.via_previous_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+@at_equality : ∀ {Q : Type u_1} [inst : MoufangLoop Q] [inst_1 : Fintype Q],
+  ¬IsAssociative Q →
+    assocProb Q = 43 / 64 →
+      ∃ π,
+        (∀ (x y : Q), π (x * y) = π x + π y) ∧
+          Function.Surjective π ∧
+            (∀ (n : Q), π n = 0 ↔ n ∈ Nucleus Q) ∧ ∀ (a b c : Q), Assoc a b c ↔ det3 (π a) (π b) (π c) = 0
+'MoufangAssoc.Research.at_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+ahmadidelir_sharpness : ∃ Q x x_1, Fintype.card Q = 16 ∧ ¬IsAssociative Q ∧ assocProb Q = 43 / 64
+'MoufangAssoc.ahmadidelir_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]

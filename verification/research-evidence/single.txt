@@ -1,0 +1,59 @@
+Root moufang_associativity. Theorem entries 10535. Axioms ['Classical.choice', 'Quot.sound', 'propext'].
+Present in export:
+  MoufangAssoc.Research.BinaryBlocks.eighth
+  MoufangAssoc.Research.BinaryBlocks.loss_budget
+  MoufangAssoc.Research.BinaryBlocks.quarter
+  MoufangAssoc.Research.Changed.block
+  MoufangAssoc.Research.Changed.full_quarter
+  MoufangAssoc.Research.Changed.half
+  MoufangAssoc.Research.Obstruction.ambiguity
+  MoufangAssoc.Research.Obstruction.exceptional
+  MoufangAssoc.Research.Obstruction.impossible
+  MoufangAssoc.Research.Obstruction.no_degree
+  MoufangAssoc.Research.SplitRows.total_failure
+  MoufangAssoc.Research.all_orders
+  MoufangAssoc.Research.counterexample
+  MoufangAssoc.Research.table_unconditional
+  moufang_associativity
+Absent from export:
+  MoufangAssoc.GZPublishedInputs
+  MoufangAssoc.Research.PaigeClassification
+  MoufangAssoc.Research.ProfileOrder
+  MoufangAssoc.Research.finish_profile
+  MoufangAssoc.Research.table_profile
+Lean (version 4.37.0-rc1, x86_64-w64-windows-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+Lean default kernel accepts the solution
+theorem moufang_associativity.{u} :
+  forall {L : Type u} [inst._@.TableCheck.2948477785._hygCtx._hyg.3 : Fintype L] (mul : L → L → L) (e : L),
+  (forall (a : L), Eq (mul e a) a) → (forall (a : L), Eq (mul a e) a) → (forall (a : L),
+    Function.Bijective (mul a)) →
+  (forall (b : L), Function.Bijective (fun (a : L) => mul a b)) → (forall (x y z : L),
+    Eq (mul (mul x y) (mul z x)) (mul (mul x (mul y z)) x)) →
+  Exists (fun (x : L) => Exists (fun (y : L) => Exists (fun (z : L) => Ne (mul (mul x y) z) (mul x (mul y z))))) →
+  (let T : Nat :=
+    Finset.card
+      (Finset.filter
+        (fun (t : Prod L (Prod L L)) =>
+        Eq (mul (mul (Prod.fst t) (Prod.fst (Prod.snd t))) (Prod.snd (Prod.snd t)))
+          (mul (Prod.fst t) (mul (Prod.fst (Prod.snd t)) (Prod.snd (Prod.snd t))))) Finset.univ);
+  And (LE.le (HMul.hMul (OfNat.ofNat 64) T) (HMul.hMul (OfNat.ofNat 43) (HPow.hPow (Fintype.card L) (OfNat.ofNat 3))))
+    (Iff (Eq (HMul.hMul (OfNat.ofNat 64) T) (HMul.hMul (OfNat.ofNat 43) (HPow.hPow (Fintype.card L) (OfNat.ofNat 3))))
+      (Exists
+        (fun (π : L → Fin (OfNat.ofNat 3) → ZMod (OfNat.ofNat 2)) =>
+        And (forall (x y : L), Eq (π (mul x y)) (HAdd.hAdd (π x) (π y)))
+          (And (Function.Surjective π)
+            (forall (n : L),
+            Iff (Eq (π n) (OfNat.ofNat 0))
+              (forall (a b : L),
+              And (Eq (mul (mul n a) b) (mul n (mul a b)))
+                (And (Eq (mul (mul a n) b) (mul a (mul n b))) (Eq (mul (mul a b) n) (mul a (mul b n))))))))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 16462 declarations with no errors
+Single-theorem replay passed.

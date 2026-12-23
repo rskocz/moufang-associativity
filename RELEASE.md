@@ -1,18 +1,21 @@
-# The associativity probability of a finite Moufang loop · v1.0.0
+# The associativity probability of a finite Moufang loop · v2.0.0
 
-**Robert Skoczylas · Preprint v1 · 23 December 2026**
+**Robert Skoczylas · Preprint v2 · 24 December 2026**
 
-This first version presents a proposed proof of the $43/64$ bound for all finite nonassociative Moufang loops. It also characterises equality by the quotient $Q/N(Q)\cong C_2^3$ and gives an example of order 16.
+This version gives an unconditional Lean 4 proof of the sharp $43/64$ bound for every finite nonassociative Moufang loop, with equality exactly when the quotient by the nucleus is $C_2^3$.
 
-The Lean formalisation proves the upper bound and necessity of the equality criterion from three explicit inputs derived in the paper from Grishkov and Zavarnitsine. The converse and the example are independent of those inputs. The PDF appendix describes the roles of the human investigator and the AI systems in developing the proof, manuscript and Lean code. The paper has not been peer reviewed.
+[Read the paper](https://github.com/rskocz/moufang-associativity/releases/download/v2.0.0/Moufang-Preprint-v2.pdf) · [Read the four-page proof guide](https://github.com/rskocz/moufang-associativity/blob/v2.0.0/paper/Moufang-Route-B.pdf) · [Inspect the formal statement](https://github.com/rskocz/moufang-associativity/blob/v2.0.0/verification/moufang_assoc/TableCheck.lean)
 
-## Contents
+## Changes since v1
 
-- `paper/` contains the preprint and its single-file LaTeX source.
-- `verification/` contains the Lean project, the audit, the compressed proof export, checkers' logs and reproduction instructions.
-- `SHA256SUMS` records the file hashes for this version. Run `sha256sum -c SHA256SUMS` from the extracted repository root on Linux.
-- `CITATION.cff` contains the preferred preprint citation.
+- The triality construction and the factor-orbit argument are proved in Lean. Sections 6–8 use reflections and a count on graph blocks to resolve the remaining case without the Paige classification.
+- The theorem `moufang_associativity` starts from a finite multiplication table with a unit, bijective translations, one Moufang law and a witness to nonassociativity. It proves the bound and both directions of equality. Its only axioms are `propext`, `Classical.choice` and `Quot.sound`.
+- A fresh source build reproduced both proof exports byte for byte. Lean's kernel and Nanoda accepted both. Nanoda checked 16,462 declarations for the single-theorem export and 27,541 for the wider research export.
 
-The original build and independent Nanoda check were recorded on 22 December 2026. The release check on 23 December 2026 verified the checksums, both finite examples and Lean kernel acceptance of the restored export. The documentation describes the hypotheses explicitly and preserves the checked Lean sources and pinned dependencies.
+## Files
 
-For comments on the proof, the most useful starting points are the conditional count in §3.4 and the three applications of the literature in §§4–5.
+- `Moufang-Preprint-v2.pdf` is the 20-page paper. The appendix describes AI contributions, verification and the relationship between the paper and the formalisation.
+- `Moufang-Preprint-Source-v2.zip` contains the single-file LaTeX source and build instructions.
+- `Moufang-GitHub-v2.zip` includes the paper, Lean sources, proof exports, checksums, scripts and logs. See the [verification instructions](https://github.com/rskocz/moufang-associativity/blob/v2.0.0/verification/README.md) to replay the proof without building Mathlib.
+
+The paper awaits peer review. The [first release](https://github.com/rskocz/moufang-associativity/releases/tag/v1.0.0) remains available with the earlier argument and conditional formalisation.

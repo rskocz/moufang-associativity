@@ -1,0 +1,28 @@
+{
+  "use_stdin": true,
+  "num_threads": 4,
+  "stack_size_bytes": 67108864,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "print_success_message": true,
+  "pp_declars": [
+    "MoufangAssoc.Research.BinaryBlocks.quarter",
+    "MoufangAssoc.Research.BinaryBlocks.eighth",
+    "MoufangAssoc.Research.Changed.half",
+    "MoufangAssoc.Research.Changed.full_quarter",
+    "MoufangAssoc.Research.BinaryBlocks.loss_budget",
+    "MoufangAssoc.Research.Obstruction.no_degree",
+    "MoufangAssoc.Research.Obstruction.impossible",
+    "MoufangAssoc.Research.all_orders",
+    "MoufangAssoc.Research.ahmadidelir_unconditional",
+    "MoufangAssoc.Research.table_unconditional",
+    "moufang_associativity"
+  ],
+  "pp_to_stdout": true
+}

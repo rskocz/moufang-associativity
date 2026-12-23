@@ -1,5 +1,5 @@
 % The associativity probability of a finite Moufang loop
-% Robert Skoczylas, 23 December 2026. Compile with pdfLaTeX twice.
+% Robert Skoczylas, 24 December 2026. Compile with pdfLaTeX twice.
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
 \usepackage[T1]{fontenc}
@@ -10,8 +10,8 @@
 \usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
   pdfauthor={Robert Skoczylas},
   pdftitle={The associativity probability of a finite Moufang loop},
-  pdfsubject={A proposed proof of Ahmadidelir's conjecture and the equality criterion},
-  pdfkeywords={Moufang loops, associativity degree, triality, Lean 4}]{hyperref}
+  pdfsubject={A Lean-verified proof of Ahmadidelir's conjecture and the equality criterion},
+  pdfkeywords={Moufang loops, associativity degree, triality, failure graph, Lean 4}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\itshape\color{ink}The associativity probability of a finite Moufang loop}
 \fancyhead[R]{\small\color{ink}R. Skoczylas}
@@ -39,10 +39,10 @@
 \emergencystretch=1.5em
 \title{The associativity probability of a finite Moufang loop}
 \author{Robert Skoczylas}
-\date{23 December 2026}
+\date{24 December 2026}
 \begin{document}
 \thispagestyle{plain}
-\noindent{\small\sffamily\bfseries\color{sea}PREPRINT\quad V1\hfill 23 DECEMBER 2026}\par
+\noindent{\small\sffamily\bfseries\color{sea}PREPRINT\quad V2\hfill 24 DECEMBER 2026}\par
 \vspace{4pt}
 \noindent{\LARGE\bfseries\color{ink}The associativity probability of a finite Moufang loop\par}
 \vspace{7pt}
@@ -53,19 +53,19 @@
 \hrule height .45pt
 \vspace{7pt}
 \noindent\textbf{Abstract.}
-We present a proposed proof of Ahmadidelir's conjecture that at most $43/64$ of the ordered triples
-in a finite nonassociative Moufang loop associate.
-Equality holds precisely when the quotient by the nucleus is elementary abelian of order eight. In
-that case, linear dependence in the quotient decides association for every triple.
-The main counting argument treats affine extensions of groups by testing three linear maps
-simultaneously. A reduction using groups with triality supplies the required extension or one of the
-remaining cases.
-The accompanying Lean~4 formalisation derives the upper bound and the necessity of the equality
-criterion from three explicit consequences of results of Grishkov and Zavarnitsine. The paper
-justifies these inputs separately.
+We prove Ahmadidelir's conjecture that at most $43/64$ of the ordered triples in a
+finite nonassociative Moufang loop associate. Equality holds precisely when the
+quotient by the nucleus is elementary abelian of order eight. In that case the
+three images are linearly dependent exactly when the triple associates.
+We reduce to a smallest nonassociative quotient. For an associative monolith we
+use a triality construction and a count for affine extensions. For a nonassociative
+monolith we compare reflections on the blocks of a graph of failed associativity
+tests. Two bounds on these blocks force a failure proportion of at least $11/32$
+where less than $1/3$ would be necessary. The accompanying Lean~4 proof starts
+from the loop axioms and one Moufang identity, with no classification hypothesis.
 
-\noindent{\small\textit{Keywords.} Moufang loops, associativity degree, groups with triality, Paige
-loops.}\par
+\noindent{\small\textit{Keywords.} Moufang loops, associativity degree, triality,
+reflection, finite graphs.}\par
 \noindent{\small\textit{Status.} This preprint has not been peer reviewed. The appendix describes
 verification and AI use.}
 
@@ -96,7 +96,8 @@ Section~\ref{sec:equality} explains why this count governs every case of equalit
 The difficulty is to bound the probability before one knows the structure of the quotient. We adapt
 Levin's count when each proper set of admissible third inputs has size at most half the loop. For
 affine extensions, Section~\ref{sec:affine} replaces that condition by three simultaneous tests on
-the quotient.
+the quotient. For a nonassociative monolith the new argument in
+Sections~\ref{sec:graph}--\ref{sec:block} counts failures in a single large fixed set.
 
 \section{Preliminaries and reduction}\label{sec:prelim}
 A loop has an identity $1$ and bijective left and right translations $L_x(t)=xt$, $R_x(t)=tx$.
@@ -166,8 +167,9 @@ Thus $A$ is the unique minimal nontrivial normal subloop, also called the monoli
 \item If $N(Q)=1$ and $A$ is an abelian group, Section~\ref{sec:triality} produces a description as
   an affine extension of a group. Section~\ref{sec:affine} gives a strict probability bound in this
   case.
-\item If $A$ is nonassociative or is a nonabelian group, Section~\ref{sec:semi} handles the two
-  possibilities by the structure of groups with triality.
+\item If $A$ is a nonabelian group, Section~\ref{sec:semi} gives a Chein loop.
+\item If $A$ is nonassociative, Sections~\ref{sec:graph}--\ref{sec:block}
+  use the failure graph to give a strict bound.
 \end{itemize}
 Section~\ref{sec:equality} returns to the original loop. All uses of minimality refer to quotients,
 so no assumption about proper subloops being associative is needed.
@@ -521,34 +523,48 @@ odd number of such vectors. A common fixed vector gives an element of $N(Q)$ by 
 with third input as above. This contradicts $N(Q)=1$.
 \end{proof}
 
-\section{The triality reduction}\label{sec:triality}
-Return to the smallest nonassociative quotient $Q$ of Section~\ref{sec:prelim}, with monolith $A$.
-The goal is to justify the affine model when $A$ is abelian and $N(Q)=1$.
+\section{A triality model for the group cases}\label{sec:triality}
+Return to a smallest nonassociative quotient $Q$, with monolith $A$. In this section we
+construct the group with triality and establish the orbit properties needed when $A$ is a
+group. We follow the terminology of \cite[Sections~3 and~5]{GZ}. No identification of a
+nonassociative simple loop is needed.
 
 \subsection{The enveloping group}
-Use the reduced enveloping group with triality $D=\mathfrak E(Q)$ from \cite[Section~3]{GZ}, with
-$S=\langle\sigma,\rho\rangle$, where $\sigma^2=\rho^3=(\sigma\rho)^2=1$. Write automorphisms on the
-left, composing from right to left. In particular
+Let $J$ be inversion and put $P_a=L_aR_a$. Two forms of the Moufang identity give
+\begin{equation}\label{eq:translations}
+ L_{ab}=P_aL_bR_a^{-1}=R_b^{-1}L_aP_b .
+\end{equation}
+Consider the triples $(f,g,h)$ of permutations of $Q$ preserving the relation
+$uv=w^{-1}$, that is, $f(u)g(v)=h(w)^{-1}$ whenever $uv=w^{-1}$. This relation is cyclic
+by the inverse property. On triples define
 \[
- M=\{d^{-1}\sigma(d):d\in D\},\qquad
- m\cdot n=\rho(m)^{-1} n\rho^2(m)^{-1}
+ \rho(f,g,h)=(h,f,g),\qquad
+ \sigma(f,g,h)=(JgJ,JfJ,JhJ).
 \]
-models $Q$. The triality identity is $m\rho(m)\rho^2(m)=1$ for all $m\in M$. We use $Z_S(D)=1$ (no
-nontrivial normal $S$-invariant subgroup fixed pointwise by $S$), $[D,S]=D$ and \cite[Lemma~2]{GZ}.
-Thus $D=\langle M,\rho(M)\rangle$ and $m,\rho(m),\rho^2(m)$ commute. Also $\sigma(m)=m^{-1}$,
-$m^{-1}\in M$, and $m^2=m\cdot m\in M$.
+Both preserve the group of such triples and $\sigma^2=\rho^3=(\sigma\rho)^2=1$.
+Let $m_a=(L_a,R_a,P_a^{-1})$ and take $D$ generated by the $m_a$ and $\rho(m_a)$.
+The Moufang law gives preservation of the relation. The rotations of $m_a$ commute with
+each other and have product one, and $\sigma(m_a)=m_a^{-1}$. Hence $D$ is stable under
+$S=\langle \sigma,\rho\rangle$ and finite.
 
-For clarity, the reducedness assertion follows from Doro's construction as described after
-\cite[Lemma~3]{GZ}. Write $D=D_*/K$, where $D_*$ is the universal group with triality of $Q$ and
-$K=Z_S(D_*)$ is the largest normal subgroup fixed pointwise by $S$. This quotient retains the
-associated loop and the generating property. If $U/K$ is normal and fixed pointwise by $S$, then
-$m=u^{-1}\sigma(u)\in K$ for $u\in U$. But $\sigma(m)=m^{-1}=m$ and triality gives $m^3=1$. Hence
-$m=1$. Thus $\sigma$ fixes $U$ pointwise, and the relations on $\sigma,\rho$ force $\rho$ to do so
-too. This gives $U=K$.
+We claim $M=\{d^{-1}\sigma(d):d\in D\}=\{m_a:a\in Q\}$. One inclusion follows from
+$\rho(m_a)^{-1}\sigma(\rho(m_a))=m_a$. Conversely, for $d=(f,g,h)$ choose $a$ with
+$h(a^{-1})=1$. Then $uv=a$ implies $f(u)g(v)=1$. Applying this to $(at,t^{-1})$ and
+$(t^{-1},ta)$ identifies the first two components of $d m_a$ with those of $\sigma(d)$.
+These determine the third. This proves the claim, and in particular the triality identity
+$m\rho(m)\rho^2(m)=1$ on $M$. Comparing the same two components using
+\eqref{eq:translations} and the right-hand analogue gives
+\[
+ m_{ab}=\rho(m_a)^{-1}m_b\rho^2(m_a)^{-1}.
+\]
+Thus $a\mapsto m_a$ identifies $Q$ with $M$ under the product
+$m\cdot n=\rho(m)^{-1}n\rho^2(m)^{-1}$. We have $m^{-1},m^2=m\cdot m\in M$.
 
-The group $D$ is finite. Indeed its action on the finite set $M$ by $t\mapsto d^{-1}t\sigma(d)$ is a
-right action, and the intersection of the $S$-conjugates of its kernel is normal, $S$-invariant and
-fixed pointwise by $\sigma$, hence by $S$. That intersection is trivial.
+Finally any normal subgroup fixed pointwise by $S$ is trivial. Each of its elements is a
+diagonal triple $(f,f,f)$ commuting with inversion in each coordinate. Preservation at
+$(1,1,1)$ gives $f(1)=1$. Comparing the conjugates by $d$ and $\sigma(d)$ shows that
+the element commutes with every $d^{-1}\sigma(d)$. Thus $f$ commutes with all left
+translations and fixes $1$, so is the identity.
 
 For every $S$-invariant subgroup $U$ of $D$, the intersection $M\cap U$ equals $\mathcal
 M(U)=\{u^{-1}\sigma(u):u\in U\}$, since
@@ -559,18 +575,41 @@ $V$ of $D$. Then $M\cap V$ contains $A$. The group $V$ is characteristically sim
 characteristic subgroup of $V$ would be normal and $S$-invariant in $D$. Hence it is either
 elementary abelian or a direct product of isomorphic nonabelian simple groups.
 
-In the latter case, take the subproduct on one $S$-orbit of the simple factors. It is $S$-simple.
-Indeed, any nontrivial normal subgroup of this subproduct contains a full factor. Take an element
-with a nonidentity coordinate and commute it with an element supported there. The factor is
-centreless, so one can obtain a nontrivial element of the intersection with that factor. Simplicity
-gives the full factor, and $S$-invariance then gives all the factors in the orbit. This reasoning
-only requires $S$-invariance of the subproduct in $D$.
+\subsection{Orbits of simple factors}
+Suppose $V$ is a direct product of isomorphic nonabelian simple groups $F$. The factors
+are its minimal normal subgroups, so the actions of $\sigma,\rho$ permute them with
+automorphisms on the transported coordinates. We give the precise orbit argument
+used in \texttt{Orbits.lean}.
 
-By \cite[Lemma~4(i), (iv), (v)]{GZ}, such an orbit is a singleton fixed pointwise by $S$, a triple
-with the natural permutation action, or a simple group with graph triality giving a Paige loop. Its
-associated loop is respectively trivial, a nonabelian simple group, or a simple nonassociative loop.
-The associated loop of a direct product of these orbits is the direct product of their loops, by the
-multiplication formula.
+If a coordinate is fixed by $\rho$ but moved by $\sigma$, take $v$ supported on that
+coordinate with value $t^{-1}$. The triality identity on $v^{-1}\sigma(v)$, restricted
+to that coordinate, gives $t f(t) f^2(t)=1$ for every $t\in F$, where $f$ is the local
+automorphism of $\rho$. This is impossible by the elementary automorphism argument in
+Section~\ref{sec:semi} below. If instead the coordinate lies on a three-cycle of $\rho$,
+then $\sigma$ preserves that cycle. Otherwise the same triality identity for $v$ supported
+on the coordinate would have just one nonidentity contribution there.
+On the cycle $\sigma$ is a transposition. Taking $v$ supported at its fixed coordinate
+shows by triality that $\sigma$ acts there as the identity. Transporting coordinates
+by $\rho$ now identifies the action with the usual permutation action on three factors.
+In the orientation $\sigma=(12),\rho=(123)$ the loop elements are $(t^{-1},t,1)$ and
+their loop product has parameter $tu$ for inputs with parameters $t,u$.
+
+For a singleton let $s,r$ be the automorphisms on $F$ induced by $\sigma,\rho$ and
+put $X=\{g^{-1}s(g):g\in F\}$. For $s=1$ the loop is trivial. Otherwise $X$ generates
+$F$ since the subgroup it generates is nontrivial and normal, by expanding
+$(gh)^{-1}s(gh)$. The action $g:t\mapsto gt s(g)^{-1}$ on $X$ is transitive and faithful
+by simplicity. The loop left translations are the actions of $r(x)^{-1}$ for $x\in X$,
+so they generate this action. On any loop quotient the induced action of $F$ is trivial
+or faithful. In the former case the quotient has one point. In the latter case equal
+images of $x,y$ give equal actions of $r(x)^{-1},r(y)^{-1}$ on the quotient, hence
+$x=y$. Thus the loop is simple.
+
+If it were associative, the identity $L_{x\cdot y}=L_xL_y$ and faithfulness would give
+$x\cdot y=yx$ in group notation. For $a=r(x)^{-1}$ we would then have
+$a y s(a)^{-1}=yx$ for all $y\in X$. Putting $y=1$ first shows that $a$ centralises
+$X$, hence $F$, an impossibility for $x\ne1$. This proves nonassociativity.
+The associated loop on $V$ is the direct product of the loops on its orbits by the
+coordinatewise multiplication formula.
 
 \subsection{An abelian monolith outside the nucleus}
 Suppose $A$ is abelian and $N(Q)=1$. If $V$ were nonabelian, the projections of $A$ onto the simple
@@ -597,66 +636,8 @@ Normality, commutativity and the elementary abelian structure of $V$ make the re
 $a,b$. It takes values in $U$, so subtracting its constant gives linear maps to $U$ itself. Unique
 division gives invertibility. Since $U\ne1$ and $N(Q)=1$, Corollary~\ref{cor:strict} applies.
 
-\section{The two remaining cases}\label{sec:semi}
-
-Keep the assumptions of Section~\ref{sec:triality} on $Q$ and $A$. The classification inputs are
-given in \cite[Sections~3 and~5]{GZ}.
-
-\subsection{A Paige loop and its diagonal extension}
-
-\begin{proposition}
-If $A$ is nonassociative, the probability of associating in $Q$ is strictly less than $43/64$.
-\end{proposition}
-\begin{proof}
-By \cite[Theorem~3(i)]{GZ}, $A$ is simple. If the group-type radical were nontrivial, it would
-contain $A$ as a normal subloop and would therefore have a nongroup composition factor. This
-contradicts the definition of group type. Thus the radical is trivial. Since $A$ is the unique
-minimal normal subloop, the socle has a single factor. By \cite[Theorem~3(ii) and the preceding
-description]{GZ}, $Q$ lies between a simple Paige loop $M(q)$ and its diagonal extension. The index
-is one for even $q$ and two for odd $q$. Thus $Q$ is $M(q)$ or, for odd $q$, $M(q).2$.
-
-Both consist of projective lines of invertible elements of the split octonion algebra $O$ over
-$\mathbb F_q$. The extension uses all such lines and the simple loop uses those with a norm-one
-representative. The split norm $N$ has the form $u\cdot v$ in suitable coordinates on $\mathbb
-F_q^4\oplus\mathbb F_q^4$. Counting $u\ne0$ and then $v$ with $u\cdot v=1$ gives
-\[
- |Q|\ge |M(q)|=q^3(q^4-1)/\gcd(2,q-1).
-\]
-
-For fixed invertible representatives $x,y$, put $D(z)=(xy)z-x(yz)$ and $J=L_{xy}^{-1}L_xL_y$ on $O$.
-Write $B$ for the nondegenerate polar form of $N$. Polarising $N(vz)=N(v)N(z)$ gives
-$B(vz,wz)=N(z)B(v,w)$ for every $z$, including isotropic $z$. The analogous identity holds on the
-left, and $L_x^{-1}=L_{\bar x}/N(x)$, so $L_{\bar x}$ is adjoint to $L_x$. Consequently
-\[
- B((xy)z,z)=N(z)B(xy,1)=N(z)B(y,\bar x)=B(yz,\bar x z)=B(x(yz),z).
-\]
-Thus $(z,w)\mapsto B(Dz,w)$ is alternating even in characteristic two. If $D\ne0$ its rank is at
-least two, so $\dim\ker(J-I)\le6$. For odd $q$, $\dim\ker(J+I)\le5$ since $1,x,y\in\ker(J-I)$ by
-alternativity and these are independent when $D\ne0$.
-
-Let $S_{x,y}$ denote the set of third loop elements associating with the chosen pair. A projective
-equality forces the two outputs to differ by a scalar whose square is one, by multiplicativity of
-the norm. If $S_{x,y}$ is proper, then $D\ne0$. For odd $q$ the two eigenspaces have total dimension
-at most eight, each of dimension at most six. The sum of their line counts is largest for the
-dimension pair $(6,2)$, since moving a dimension from the smaller space to the larger increases the
-sum, subject to the cap. Hence
-\[
- |S_{x,y}|\le (q^6+q^2-2)/(q-1)
-          < q^3(q^4-1)/4\le |Q|/2.
-\]
-The strict inequality reduces to $4(q^2+2/(q^2+1))<q^3(q-1)$ for $q\ge3$. For even $q\ge4$ the
-single eigenspace gives $(q^6-1)/(q-1)<|Q|/2$. For $q=2$, enlarge the fixed subspace to a six-space.
-On it $1+N$ is a polynomial of degree at most two and is nonzero at the origin. It has at least
-$2^4$ nonzero values. Indeed, a nonzero multilinear polynomial of degree $d$ on $\mathbb F_2^k$ is
-nonzero at least $2^{k-d}$ times, by inducting on $d$ using a nonzero first difference and pairing
-the two inputs in its direction. One can reduce squares to first powers. Thus there are at most
-$64-16=48$ eligible vectors, fewer than $|Q|/2=60$.
-
-Lemma~\ref{lem:half} gives the result, with strict inequality because every proper set has size
-strictly below half.
-\end{proof}
-
-\subsection{A monolith which is a nonabelian group}
+\section{A monolith which is a nonabelian group}\label{sec:semi}
+Keep the notation of Section~\ref{sec:triality}.
 
 \begin{proposition}
 If $A$ is a nonabelian group, $Q$ is a Chein loop and $P(Q)\le43/64$.
@@ -666,8 +647,8 @@ Use the group $D$ and its minimal normal $S$-subgroup $V$ from Section~\ref{sec:
 $A\subseteq M\cap V$, $V$ is nonabelian. Moreover $C_D(V)=1$, as otherwise $M\cap C_D(V)$ contains
 $A$ while $C_D(V)\cap V=1$.
 
-The Paige orbit in the classification of $S$-orbits on factors of $V$ is excluded because a simple
-Paige factor would map trivially into the group $Q/A$ and hence embed in the group $A$. We are
+A singleton orbit with nontrivial action would yield a simple nonassociative loop.
+Its map to the group $Q/A$ would be trivial, forcing it to embed in the group $A$. We are
 therefore left with triples of factors on which $S$ permutes the three coordinates and single
 factors on which $S$ acts trivially. Choose coordinates so that
 \[
@@ -791,11 +772,378 @@ index at least four and the centraliser of a noncentral element has index at lea
 \]
 \end{proof}
 
+\section{Reflections and the failure graph}\label{sec:graph}
+We now treat a smallest nonassociative quotient $Q$ whose monolith is nonassociative.
+Write $m=|Q|$. Every nontrivial normal subloop contains the monolith, so
+\begin{equation}\label{eq:nogroup}
+ \text{every associative normal subloop is trivial.}
+\end{equation}
+In particular $N(Q)=1$. Every quotient by a nontrivial normal subloop is a group.
+Our aim is to prove $P(Q)<43/64$.
+
+\subsection{A four-test argument}
+For $a,t\in Q$ put $j_a(t)=(at^{-1})a$. These reflections are permutations. Both
+left and right translations $T$ satisfy $Tj_a(t)=j_{T(a)}(T(t))$. Indeed
+$L_{j_a(t)}=L_aL_t^{-1}L_a$ by the left Bol identity, and substituting the first
+formula of \eqref{eq:translations} into $L_{j_{sa}(st)}$ gives $L_{s j_a(t)}$.
+Inversion also preserves reflections, giving the assertion for right translations.
+The property passes to compositions and inverses.
+
+Let $\pi:Q\to Q/K$ be any normal quotient and write $C_d=\pi^{-1}(d)$.
+For $a,b,v\in K$ put $f=R_a^{-1}$, $g=L_bf$, $h=R_v^{-1}g$. By
+\eqref{eq:translations},
+\begin{align*}
+ L_{(ab)v}&=R_v^{-1}P_a L_b R_a^{-1}P_v,\\
+ L_{a(bv)}&=P_a R_v^{-1}L_b P_v R_a^{-1}.
+\end{align*}
+Hence $(ab)v=a(bv)$ as soon as a single $t$ satisfies
+\begin{equation}\label{eq:four}
+ P_v(t)=t,\quad P_v(ft)=ft,\quad P_a(gt)=gt,\quad P_a(ht)=ht.
+\end{equation}
+Both translations then send $t$ to $ht$, so right cancellation applies.
+Each of $f,g,h$ preserves every fibre. A failed test $P_u(w)\ne w$ says precisely
+that $j_u$ and $j_1$ differ at $w^{-1}$. Thus if both $j_a,j_v$ differ from $j_1$
+on strictly less than a quarter of $C_d$, each test excludes strictly less than
+a quarter of $C_{d^{-1}}$. Their union cannot exhaust that fibre.
+
+\begin{lemma}[Extending a relation]\label{lem:relation}
+Let $\sim$ be a symmetric relation between elements with equal $\pi$-image,
+preserved by all left and right translations. Suppose $1\sim a$ and $1\sim v$
+imply $(ab)v=a(bv)$ for every $b\in K$. Then related elements are equal.
+\end{lemma}
+\begin{proof}
+The equivalence relation generated by the steps is invariant under translations
+and their inverses, so is a loop congruence. Its identity class $H$ is normal and lies
+in $K$. For fixed $a$ put
+\[
+ Z_a=\{v\in K:(av)b=a(vb)\text{ for all }b\in K\}.
+\]
+This set is closed under multiplication. For $u,v\in Z_a$ and $w\in K$,
+permutation invariance and the Moufang law give
+\[
+ ((uv)a)(wu)=(u(va))(wu)=(u((va)w))u
+ =(u(v(aw)))u=(uv)((aw)u)=(uv)(a(wu)).
+\]
+Now $wu$ runs through $K$. If $1\sim a$, the hypothesis puts all neighbours of
+$1$ in $Z_a$. Along a step $i\sim j$, we have $1\sim i^{-1}j$ and $j=i(i^{-1}j)$,
+so $H\subseteq Z_a$. Interchange the two endpoints of the associating triple and
+repeat to obtain $H\subseteq Z_a$ for every $a\in H$. Thus $H$ is associative,
+hence trivial by \eqref{eq:nogroup}. Translate any step back to $1$.
+\end{proof}
+
+\begin{lemma}[Separation on fibres]\label{lem:sep}
+If $a\ne b$ and $\pi(a)=\pi(b)$, the reflections $j_a,j_b$ cannot agree on an
+entire fibre. If $Q/K$ is an elementary abelian $2$-group, they disagree on
+at least a quarter of every fibre.
+\end{lemma}
+\begin{proof}
+For the first assertion suppose the maximum number $p$ of whole fibres of
+agreement for distinct centres of equal image is positive. Relate centres of equal
+image agreeing on at least $p$ whole fibres. This relation is translation invariant
+because translations transport fibres and reflections together.
+
+Suppose $1\sim a$ and $1\sim v$. If the two agreement sets of labels have a
+common member, \eqref{eq:four} gives $(ab)v=a(bv)$ for $b\in K$. Otherwise
+the reflections at $(ab)v$ and $a(bv)$ agree on the union of the two sets of
+fibres. Indeed, on a fibre where $j_1=j_a$, translate the centres by $R_vR_b$
+and by $R_{bv}$, respectively. Both comparisons use the same centre $bv$.
+For $j_1=j_v$ use $L_{ab}$ and $L_a L_b$ with common centre $ab$.
+All these translations preserve the fibre. The union has more than $p$ labels,
+so the two product centres must coincide. Lemma~\ref{lem:relation} now
+contradicts the definition of $p$.
+
+For the quantitative assertion fix a label $d$. Relate centres of equal image
+$c$ whenever their reflections differ on strictly less than a quarter of $C_{cd}$.
+Since the quotient is abelian and associative this relative choice of fibre
+is preserved under translations of the centres and test points together.
+The four tests apply at the identity, so Lemma~\ref{lem:relation} gives equality.
+Varying $d$ proves the assertion on every fibre.
+\end{proof}
+
+\subsection{A proper majority}
+Write $S=S_{x,y}$, $F=L_{xy}^{-1}L_xL_y$. Suppose for now that $m/2<|S|<m$.
+Every element is a product of two elements of $S$, by intersecting $S$ with a
+translate of $S^{-1}=S$. Thus $x,y$ do not commute, since otherwise
+\eqref{eq:pseudo} makes $F$ an automorphism fixing all these products.
+
+\begin{lemma}\label{lem:unsaturated}
+The set $S$ cannot be a union of fibres of a quotient by a nontrivial normal subloop.
+For any elementary abelian $2$-group quotient, each fibre contains at least
+one eighth of its elements outside $S$.
+\end{lemma}
+\begin{proof}
+Take $a$ with $F(a)\ne a$. In a group quotient $a$ and $F(a)$ have the same image.
+The identity
+\[
+ F(j_a(t))=j_{F(a)}(F(t))
+\]
+shows that their reflections agree whenever $t,j_a(t)\in S$. Such a $t$ exists
+by the majority assumption. If $S$ were a union of fibres, this agreement would
+hold on the entire fibre of $t$, since $j_a$ maps a fibre into a single fibre.
+Use the first part of Lemma~\ref{lem:sep}. In a binary quotient $j_a$ permutes
+each individual fibre. The number of disagreements on it is at most twice
+the number of failures, so the second part of that lemma gives the stated eighth.
+\end{proof}
+
+Define $[a]=[b]$ when $at\in S\Longleftrightarrow bt\in S$ for all $t\in Q$.
+Form the graph on these row classes by
+\[
+ [a]\sim_G[b]\quad\Longleftrightarrow\quad ab^{-1}\notin S.
+\]
+Inversion preserves $S$, giving symmetry and showing that the second representative
+is immaterial too. Neighbourhoods distinguish vertices. Write $o=[1]$ and
+$\Gamma(i)$ for the neighbourhood of $i$. For $s\in S$ the sandwich $u\mapsto (su)s$
+preserves $S$ by Section~\ref{sec:prelim}. The law $(sa)(ts)=(s(at))s$ therefore
+shows that $[a]\mapsto[sa]$ is a permutation of the rows and that
+\begin{equation}\label{eq:inc}
+ [a]\sim_G[b]\quad\Longleftrightarrow\quad [sa]\sim_G[s^{-1}b].
+\end{equation}
+These permutations act transitively since $SS=Q$. All classes have common size $k$
+and the graph has constant degree $r$. For $q$ vertices we get
+\begin{equation}\label{eq:graphcount}
+ m=kq,\qquad m-|S|=kr .
+\end{equation}
+The class of $1$ contains $x,y$ by invariance of association under replacing one
+input by its product with another. Applying the row permutations above shows that
+it also contains $xy,yx$. These and $1,x,y$ are distinct by noncommutativity, so $k\ge5$.
+
+For $t\in S$, the statements $at\in S$ and $a^{-1}t\in S$ are equivalent, by
+inverting $at$ and sandwiching by $t$. Consequently at a successful column one
+may invert either row representative without changing incidence. Likewise for $s\in S$,
+\begin{equation}\label{eq:success}
+ [s]\not\sim_G[t]\quad\Longleftrightarrow\quad st\in S .
+\end{equation}
+
+\begin{lemma}\label{lem:split}
+There are $a,b$ with $[a^{-1}]=[b^{-1}]$ and $[a]\ne[b]$. In particular $m\ge25$.
+\end{lemma}
+\begin{proof}
+Otherwise row equality is invariant under inversion, and hence under right as well
+as left multiplication by members of $S$. By \eqref{eq:translations} and $SS=Q$ it
+is invariant under all left translations, and by inversion under all right translations.
+It would give a normal quotient with nontrivial kernel $[1]$ and $S$ a union of fibres,
+contrary to Lemma~\ref{lem:unsaturated}. For the resulting distinct rows, all
+distinguishing columns belong to $\Gamma(o)$ by inversion at successful columns.
+Since the rows have equal size, their symmetric difference has at least two members.
+Thus $r\ge2$ and $q>2r$, giving $m=kq\ge25$.
+\end{proof}
+
+\section{The two-thirds threshold}\label{sec:weight}
+We continue with the nonassociative monolith. We show that $P(Q)\ge43/64$
+would force a proper $S_{x,y}$ larger than $2m/3$. If there were no proper
+majority at all, Lemma~\ref{lem:half} would force $m=8$, since the nucleus is
+trivial. A Moufang loop of order eight is a group, as the elementary argument
+in Section~\ref{sec:equality} shows. Thus Lemma~\ref{lem:split} gives $m\ge25$.
+
+Fix $x\ne1$ and abbreviate $S(y)=S_{x,y}$, $F_y=L_{xy}^{-1}L_xL_y$,
+$H=H_x$, $h=|H|$, $d(y)=m-|S(y)|$. We say $y,z$ are compatible if $z\in S(y)$.
+This relation is symmetric. We record the fibre identity
+\begin{equation}\label{eq:adjoint}
+ F_z=F_y\quad\Longleftrightarrow\quad y^{-1}z\in H .
+\end{equation}
+Indeed put $u=y^{-1}z$. Either side gives $u\in S(y)$, since in the forward
+direction $F_y$ fixes $z$ and hence $y^{-1}z$. Now $P_u$ commutes with $F_y$ and
+\eqref{eq:translations} gives
+\[
+ P_u F_{yu} P_u^{-1}=L_{xy}^{-1}R_u L_x R_u^{-1}L_y .
+\]
+Equality with $F_y$ is equivalent to $R_u L_x=L_x R_u$, precisely $u\in H$.
+
+Thus the sets $yH$ partition $Q$, and compatibility is constant on them in either
+entry. Multiplication on the left by members of $H$ also preserves compatibility in
+either entry, by inversion. We have $h\ge2$, $h\mid m$ and $4h\le m$. For the last
+inequality choose $y\notin H$ and $z\notin S(y)$. Then $H,yH$ are distinct classes
+of successes for $y$ and $zH,(yz)H$ are distinct classes of failures. Indeed $z,yz$
+are incompatible by invariance under generator replacement.
+
+\subsection{Small index}
+Assume throughout the count that $|S(y)|\le2m/3$ whenever $y\notin H$.
+If $m\le8h$, each proper $S(y)$ is pairwise compatible. Otherwise choose
+incompatible $u,v\in S(y)$ and put $T=H\cup uH\cup vH$. These three classes are
+distinct, and both $T$ and $Ty$ lie in $S(y)$. They are disjoint. To see this,
+suppose $a,ay\in T$. If one lies in $H$, the other is compatible with both $u,v$
+by invariance under left multiplication by $H$ and inversion of $y$. Thus both
+lie in $H$, which would give $y\in H$. If neither lies in $H$, they must lie in
+the same class since $a,ay$ are compatible. Equation~\eqref{eq:adjoint} again gives
+$y\in H$. Hence $|S(y)|\ge6h>2m/3$, a contradiction.
+
+It follows that a proper $S(y)$ has size at most $m/2$. Otherwise write any element
+as $uv$ with $u,v\in S(y)$. For $u\in H$ we are done. Otherwise $u,v$ are compatible,
+so $y,uv\in S(u)$ and pairwise compatibility gives $uv\in S(y)$, contradicting
+properness. We obtain $\sum_y d(y)\ge(m-h)m/2\ge3m^2/8$ in this case.
+
+\subsection{A weighted triangle inequality}
+Suppose $y,z$ are incompatible. We claim
+\begin{equation}\label{eq:strong}
+ d(y)+d(z)+d(yz)\ \ge\ m+2h .
+\end{equation}
+Right multiplication by $z$ injects $S(z)\cap S(yz)$ into $S(z)\setminus S(y)$.
+Indeed, write $w=(yz)t$ in the intersection. Then $wz=y(z(tz))$ by right
+Moufang. Association with $x$ gives
+\[
+ ((x(yz))t)z=(xw)z=x(wz).
+\]
+If $wz\in S(y)$, then $z(tz)\in S(y)$, so the same quantity is
+$(xy)(z(tz))=(((xy)z)t)z$. Cancelling twice contradicts incompatibility.
+This injection gives
+\[
+ |S(z)|\le |S(z)\setminus S(y)|+|S(z)\setminus S(yz)|.
+\]
+The first difference omits the common failures $(yz)H$ of $y,z$, and the
+second omits the common failures $yH$ of $yz,z$. This proves \eqref{eq:strong}.
+
+Write $D_x=\sum_y d(y)$ and set $w(y)=\min\{\max(3d(y)-m,0),6h\}$.
+For a failing pair all three degrees in \eqref{eq:strong} are positive, hence at
+least $m/3$. The three weights sum to at least $6h$ even after truncation.
+Among failing ordered pairs each element occurs equally often as $y$, $z$ and
+$yz$, by swapping and replacing a generator. Thus
+\[
+ 6hD_x\le3\sum_y d(y)w(y).
+\]
+For $y\notin H$, the two bounds $w(y)\le3d(y)-m$ and $w(y)\le6h$ give
+$3d(y)w(y)\le(m+6h)(3d(y)-m)$ by writing $3d(y)=m+(3d(y)-m)$.
+Summing yields
+\begin{equation}\label{eq:cap}
+ 3(m+4h)D_x\ge(m+6h)m(m-h).
+\end{equation}
+
+When $m>8h$, divisibility gives $2\le h\le m/9$. Throughout this interval,
+\[
+ 64(m-1)(m+6h)(m-h)>63m^2(m+4h).
+\]
+The difference is concave in $h$. At $h=m/9$ the test is $103m>2560$,
+and at $h=2$ it is $m^3+72m^2-2176m+1536>0$, increasing from a positive value
+at $m=25$. Consequently $64(m-1)D_x>21m^3$ by \eqref{eq:cap}. The same strict
+inequality follows from $D_x\ge3m^2/8$ at small index. Summing over the $m-1$
+choices of $x\ne1$ contradicts $P(Q)\ge43/64$. This proves the asserted
+two-thirds threshold.
+
+\section{Counting entire blocks of failures}\label{sec:block}
+Fix the resulting pair $x,y$, so $2m/3<|S|<m$. Resume the graph notation of
+Section~\ref{sec:graph}. In particular $3r<q$.
+Link two vertices $i,j$ when
+\[
+ \Gamma(i)\mathbin{\triangle}\Gamma(j)\subseteq\Gamma(w)
+ \quad\text{for some vertex }w.
+\]
+Call the connected components of this second graph \emph{blocks}, and use
+the same word for their inverse images in $Q$. Each $[a]$ is linked to
+$[a^{-1}]$ with witness $o$ by inversion at successful columns. The permutations
+of rows in \eqref{eq:inc} preserve links, since the companion column permutation
+transports the entire containment. Thus the resulting equivalence on $Q$ is
+preserved by inversion and left multiplication by $s\in S$. As in
+Lemma~\ref{lem:split} it gives a normal quotient $\pi$. Each element of the
+quotient is its own inverse, so the quotient is elementary abelian by the
+Moufang law. Lemma~\ref{lem:unsaturated} applies on every block.
+
+\subsection{Moving a discrepancy}
+For $s\in S$ put $T_s=\{t\in S:st\in S\}$, so $|T_s|\ge2|S|-m>m/3$.
+Let $U_s$ consist of those $z\in Q$ for which some $a,b$ satisfy
+\[
+ [as]=[bs],\qquad [z]\in\Gamma([a])\mathbin{\triangle}\Gamma([b]).
+\]
+We call these columns changed. The following rules are useful.
+
+\begin{enumerate}[label=(\roman*)]
+\item $U_s\cap T_s=\varnothing$. If $z,sz\in S$, invert the two row representatives
+at $[z]$, then use \eqref{eq:inc} with $s^{-1}$. The representatives are now
+$(as)^{-1},(bs)^{-1}$ at $[sz]$. Invert once more there to contradict $[as]=[bs]$.
+\item For $t\in T_s$, $z\in U_s$ if and only if $t^{-1}z\in U_s$.
+The new witnesses are $ta,tb$. In fact, left multiplication by $st$ preserves
+the equality of $[as],[bs]$. The identity $(st)(as)=s((ta)s)$ and cancellation
+of the row permutation for $s$ give the required row equality. Use
+\eqref{eq:inc} for the distinction. For the reverse implication use
+$t^{-1}\in T_s$, by \eqref{eq:success}.
+\item If $[a^{-1}]=[b^{-1}]$ and $[z]$ distinguishes $[a],[b]$, then
+$z\in U_s$ whenever $s^{-1}z\in S$. Shift the rows by $s$ and invert their
+representatives at $[s^{-1}z]$. The new representatives $a^{-1}s^{-1},b^{-1}s^{-1}$
+witness $s^{-1}z\in U_s$. Use (ii) with $s^{-1}\in T_s$ to get $z\in U_s$.
+\end{enumerate}
+
+\begin{lemma}[Propagation]\label{lem:propagate}
+Every $U_s$ is a union of blocks.
+\end{lemma}
+\begin{proof}
+Write $T=T_s$ and $U=U_s$. First, if $z\in U$, then
+$2|\Gamma(o)\cap\Gamma([z])|<r$. Indeed $|T|>m/3>kr$. For each $t\in T$,
+$t^{-1}z\in U$ and hence $[t^{-1}z]$ lies in $\Gamma(o)\cup\Gamma([s])$
+by (i) and \eqref{eq:success}. By \eqref{eq:inc} at least one of
+$[t^{-1}],[t^{-1}s]$ belongs to $\Gamma([z])$. Both representatives are
+successful, using $t,st\in S$ and inversion at a successful column. Each
+of the two maps on elements is injective, so
+\[
+ kr<|T|\le 2k|\Gamma([z])\setminus\Gamma(o)|.
+\]
+If $w\in T$, shift both $[z],[w]$ by $w^{-1}$. Overlaps are preserved by
+\eqref{eq:inc}, and $w^{-1}z\in U$ by (ii). Thus the overlap of these two
+vertices is also strictly less than $r/2$.
+
+Now suppose $z\in U$, $w\notin U$ and their vertices share at least $r/2$
+neighbours. Write $T^{-1}a=\{t^{-1}a:t\in T\}$. The three sets
+$T,T^{-1}z,T^{-1}w$ all have size greater than $m/3$. The middle set lies in
+$U$ and the others outside, so $T$ meets $T^{-1}w$. Say $t^{-1}w\in T$
+with $t\in T$. Shifting by $t^{-1}$ preserves the overlap and puts
+$t^{-1}z$ in $U$, contradicting the preceding paragraph. Each link has
+overlap at least $r/2$, since its symmetric difference has size at most $r$.
+The result follows along paths.
+\end{proof}
+
+\begin{lemma}[Total failure]\label{lem:total}
+If $[a^{-1}]=[b^{-1}]$ and $[z]$ distinguishes $[a],[b]$, every element of
+the block of $z$ lies outside $S$.
+\end{lemma}
+\begin{proof}
+For any $w$ in that block choose $u$ with $u,uz,uw\in S$. This is possible
+because the three excluded sets have total size less than $m$. By (iii) with
+$s=u^{-1}$ we have $z\in U_s$, so $w\in U_s$ by Lemma~\ref{lem:propagate}.
+If $w\in S$, then $uw\in S$ also gives $u^{-1}w\in S$ by inversion of the
+row representative at a successful column. This puts $w$ in $T_s$, a contradiction.
+\end{proof}
+
+\subsection{A quarter of the loop}
+Take a pair from Lemma~\ref{lem:split} and choose a distinguishing $z$.
+Factor $z=st$ with $s,t\in S$. By (iii), $z\in U_s$. Fix this $s,z$ and
+write $U=U_s$, $T=T_s$.
+
+For \emph{every} $w\notin U$ the same three-set count as in
+Lemma~\ref{lem:propagate} gives $T\cap T^{-1}w\ne\varnothing$. Thus
+$w=tu$ for some $t,u\in T$. Rule (ii) gives $t(uz)\in U$. The quotient
+$\pi$ is associative, so $t(uz)$ and $(tu)z$ are in the same block.
+Hence $wz\in U$. Right translation by $z$ injects $Q\setminus U$ into $U$,
+proving $2|U|\ge m$.
+
+Let $B$ be the union of blocks disjoint from $S$. For $w\in U\setminus B$
+choose a successful $v$ in its block. Then $v\in U$, with witnesses $a,b$.
+As in (i), invert at $[v]$ and shift by $s^{-1}$. The representatives
+$(as)^{-1},(bs)^{-1}$ have equal inverse rows and are distinguished at $[sv]$.
+Lemma~\ref{lem:total} gives $sv\in B$. Since $\pi(w)=\pi(v)$ we also have
+$sw\in B$. Consequently
+\[
+ U\subseteq B\cup L_s^{-1}(B),\qquad m\le 2|U|\le4|B|.
+\]
+
+\begin{proposition}\label{prop:nonassoc}
+If the monolith of a smallest nonassociative quotient $Q$ is nonassociative,
+then $P(Q)<43/64$.
+\end{proposition}
+\begin{proof}
+Otherwise Section~\ref{sec:weight} gives the pair just considered. Count
+each point of $B$ as a failure, and use the eighth bound of
+Lemma~\ref{lem:unsaturated} on the remaining blocks. We obtain
+\[
+ 8(m-|S|)\ge 8|B|+(m-|B|)=m+7|B|\ge 11m/4.
+\]
+This forces a failure proportion at least $11/32>1/3$, a contradiction.
+Equivalently \eqref{eq:graphcount} would require $32r\ge11q$ and $3r<q$
+at the same time. The argument is uniform in the degree.
+\end{proof}
+
 \section{Equality and sharpness}\label{sec:equality}
-We finish the proof of Theorem~\ref{thm:main}. In the smallest nonassociative quotient, the
-preceding cases give the upper bound. Equality is impossible when the nucleus is trivial. The affine
-case is strict by Corollary~\ref{cor:strict}. The Paige case has strict half bounds for every proper
-set $S_{x,y}$. In the Chein case, equality forces $[P:Z(P)]=4$, so $Z(P)$ is nontrivial as groups of
+We finish the proof of Theorem~\ref{thm:main}. The preceding cases give the upper
+bound in the smallest nonassociative quotient. Equality is impossible when the
+nucleus is trivial. The affine and nonassociative monolith cases are strict by
+Corollary~\ref{cor:strict} and Proposition~\ref{prop:nonassoc}, respectively.
+In the Chein case, equality forces $[P:Z(P)]=4$, so $Z(P)$ is nontrivial as groups of
 order four are abelian. For $z\in Z(P)$, $H(z)$ is nuclear in the Chein loop. Indeed, in a triple
 containing $H(z)$ and two swapped entries, replace one of the swapped entries by its product with
 the other. There is now at most one swapped entry, and the commutation test holds because $z$ is
@@ -894,52 +1242,114 @@ $88$ admit all sixteen. Again the count is $168\cdot8+88\cdot16=2752$. The scrip
 \section*{Appendix. Formal verification and provenance}
 \pdfbookmark[1]{Formal verification and provenance}{verification}
 \subhead{The formal statement.}
-The companion project uses Lean~4.37.0-rc1 and a pinned revision of Mathlib. In \texttt{Audit.lean},
-the theorem \texttt{Audit.table\_result} starts with a finite multiplication table, a two-sided
-identity, bijective translations, the identity $(xy)(zx)=(x(yz))x$ and nonassociativity. Let $a(Q)$
-count the ordered associating triples. Given the additional parameter \texttt{GZPublishedInputs},
-the theorem gives $64a(Q)\le43|Q|^3$ and characterises equality by a surjective homomorphism
-$Q\to\mathbb F_2^3$ with kernel exactly $N(Q)$. The theorem \texttt{Audit.canonical\_result} uses
-the quotient by the nucleus itself.
+The companion project uses Lean~4.37.0-rc1 with a locked revision of Mathlib.
+Start with \texttt{moufang\_associativity} in \texttt{TableCheck.lean}. Its inputs
+are a finite type, a binary operation and a two-sided identity, bijective left and
+right translations, the law $(xy)(zx)=(x(yz))x$, and a witness to nonassociativity.
+It defines $T$ by filtering the ordered triples for equality of the two bracketings.
+The result is $64T\le43|Q|^3$, with equality if and only if there is a surjective
+homomorphism to $\mathbb F_2^3$ whose kernel is exactly the set of elements
+associating in all three positions. The theorem \texttt{ahmadidelir\_unconditional}
+in \texttt{RouteBComplete.lean} states the result for the actual quotient by
+the nucleus. The determinant criterion is also checked in \texttt{Degree21Check.lean}
+and the example in \texttt{MoufangAssoc/Main.lean}.
 
-\subhead{What remains external.}
-The following three mathematical inputs in \texttt{Main.lean} are consequences of \cite{GZ}. Their
-derivation from the literature lies outside the formalisation.
-\begin{enumerate}[label=(\roman*)]
-\item The reduced enveloping group realises the loop by the triality multiplication of
-  Section~\ref{sec:triality}. The reducedness argument there checks the extra condition imposed on
-  the group.
-\item For each orbit on a direct product of isomorphic \emph{nonabelian} finite simple groups, the
-  alternatives are the fixed factor, the permuted triple and the Paige case. The coordinate
-  hypotheses in the formal statement transport supports by the stated permutations, since each
-  coordinate automorphism preserves and reflects the identity. The orbit argument in
-  Section~\ref{sec:triality} therefore applies even if the product is not normal in the ambient
-  group. In the triple case the equivariant isomorphism restricts to identifications of the three
-  factors. In the Paige case the intersection formula identifies the supported loop with the
-  associated loop of the factor.
-\item A smallest nonassociative quotient with nonassociative monolith is a Paige loop or its
-  diagonal extension, by the radical and socle argument in Section~\ref{sec:semi}.
-\end{enumerate}
-The upper bound and the forward equality implication use these inputs. The converse, including the
-determinant test, and the existence of an extremiser of order sixteen are proved in Lean without
-them.
+\subhead{What changed in version 2.}
+Version~1 proved the forward implications in Lean from the three fields of
+\texttt{GZPublishedInputs}, with their mathematical justification given separately.
+The first two fields are now theorems of \texttt{Enveloping.lean} and
+\texttt{Orbits.lean}. The argument of Sections~\ref{sec:graph}--\ref{sec:block}
+bypasses the third, which concerned the classification of the nonassociative
+monolith case. The earlier conditional implications remain available.
+The new theorem has no size restriction and accepts no external structure theorem
+as a parameter.
+
+\subhead{Map of the proof.}
+The following files are in \texttt{verification/moufang\_assoc/}.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Step & Selected Lean files\\
+\midrule
+Group cases and reduction & \texttt{Enveloping}, \texttt{Orbits}, \texttt{Reduction}\\
+Threshold & \texttt{StrongTriangle}, \texttt{Weighted}, \texttt{TwoThirds}\\
+Rows and the quotient & \texttt{ClassGraph}, \texttt{BinaryBlocks}, \texttt{NoCore}\\
+Propagation & \texttt{DetectCount}, \texttt{ChangeSpread}, \texttt{FullBlock}\\
+Reflection separation & \texttt{FibreQuarter}, \texttt{FibreSeparation}, \texttt{FibreEighth}\\
+Final count & \texttt{ChangeHalf}, \texttt{FullQuarter}, \texttt{BlockContradiction}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exposition orders some lemmas differently. In particular the text uses
+Lemma~\ref{lem:split} to avoid small orders in Section~\ref{sec:weight}. The
+formal threshold lemma handles small orders independently.
 
 \subhead{Checks.}
-The recorded build and kernel replay of 22 December 2026 cover all eleven project modules, including
-the root import. A separate export contains seventeen selected declarations and their dependencies.
-Lean's standalone kernel checker accepted the export, and Nanoda~0.4.31 checked 23\,940 declarations
-including dependencies. The three axioms in the export are \texttt{propext},
-\texttt{Classical.choice} and \texttt{Quot.sound}. The parameter supplying the three mathematical
-inputs remains in the theorem types. The companion archive includes the proof terms, checker logs
-and a script for the two finite examples.
+The source audit covers 3\,473 declarations in 120 project modules. Lean's
+standalone kernel checker and Nanoda both accepted the export rooted at the
+single multiplication-table theorem. Nanoda checked 16\,462 declarations there
+and 27\,541 in the wider export of 280 results and their dependencies. The
+exports overlap. Both reproduced byte for byte after a fresh project build.
+The only axioms reported for the theorem are \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. These checks concern the
+formal statements and proofs. The exposition and its correspondence with the
+formal statements remain open to human review.
+
+\subhead{A numerical check.}
+For example, if $q=64$ then $3r<q$ gives $r\le21$, whereas the two block
+estimates require $r\ge22$. The extra file \texttt{Degree21Check.lean}
+also supplies the missing implication in the earlier arithmetic reduction
+\texttt{finish\_profile}. The final proof does not depend on this example.
 
 \subhead{Use of AI.}
-Robert Skoczylas initiated this investigation and coordinated the formalisation and checks. OpenAI's
-ChatGPT (Astra) developed the proof strategy, including the three simultaneous tests in
-Section~\ref{sec:affine}, and generated substantial parts of the argument and manuscript. A second
-AI system (Neon) produced the main Lean formalisation. ChatGPT also prepared the additional audit
-statements, ran verification tools and revised the exposition. The available records do not
-establish exact model versions.
+Robert Skoczylas initiated the investigation and coordinated the formalisation and
+checks. OpenAI's ChatGPT (Astra) suggested the problem in an area of interest to
+the author and developed the original proof strategy, including the three
+simultaneous tests in Section~\ref{sec:affine}. A second AI system (Neon) produced
+the main Lean formalisation for version~1. ChatGPT and Codex developed the
+subsequent arguments, wrote the additional Lean proofs and audit statements,
+ran the verification tools and prepared the revised manuscript. No precise model
+identification is intended by these names.
+
+\clearpage
+\section*{Reproducing the checks}
+\pdfbookmark[1]{Reproducing the checks}{reproduction}
+\subhead{Files and review.}
+The \href{https://github.com/rskocz/moufang-associativity/releases/tag/v2.0.0}{version~2 release}
+contains the sources and proof exports. The
+\href{https://github.com/rskocz/moufang-associativity/blob/v2.0.0/verification/README.md}{verification notes}
+give replay instructions. The
+\href{https://github.com/rskocz/moufang-associativity/releases/tag/v1.0.0}{version~1 release}
+preserves the earlier proof using the Paige classification.
+
+\subhead{Replay.}
+Start in the root of the extracted repository. The first command below uses
+Python~3 alone to verify the hashes, the listed axioms and selected names in the
+export. The second asks Lean's \texttt{leanchecker-paranoid} to check the proof
+terms. Use the pinned Lean distribution. Neither step requires a Mathlib checkout.
+The third command also runs the independent checker \texttt{nanoda\_bin}.
+\begin{verbatim}
+python3 verification/single.py --inspect
+python3 verification/single.py
+python3 verification/single.py --nanoda
+\end{verbatim}
+The single-theorem export includes all dependencies. Its printed statement
+should be read together with the axiom report, since an implication can have
+a mathematical premise even when it uses only standard logical axioms.
+
+\subhead{Build from source.}
+With Git, Lake and the pinned compiler available, the following commands build the
+library and the additional proof files, run the audit, replay the newly exported
+terms and compare the exports. The build downloads the locked dependencies.
+\begin{verbatim}
+python3 verification/research.py --build
+cd verification/moufang_assoc
+lake env python3 ../compare.py
+\end{verbatim}
+The last command also checks the regression examples. Byte equality is a stronger
+reproducibility test than kernel acceptance and may depend on the build environment.
+The release includes both source and replay logs in
+\texttt{verification/research-evidence/}.
 
 \begingroup\small
 \let\oldbib\thebibliography
