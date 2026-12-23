@@ -1,0 +1,977 @@
+% The associativity probability of a finite Moufang loop
+% Robert Skoczylas, 23 December 2026. Compile with pdfLaTeX twice.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage{xcolor,fancyhdr,enumitem,booktabs}
+\definecolor{ink}{HTML}{162F45}
+\definecolor{sea}{HTML}{00645F}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+  pdfauthor={Robert Skoczylas},
+  pdftitle={The associativity probability of a finite Moufang loop},
+  pdfsubject={A proposed proof of Ahmadidelir's conjecture and the equality criterion},
+  pdfkeywords={Moufang loops, associativity degree, triality, Lean 4}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}The associativity probability of a finite Moufang loop}
+\fancyhead[R]{\small\color{ink}R. Skoczylas}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2.5pt plus 0.6pt minus 0.5pt}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.55em}
+\setlist[itemize]{label=$\bullet$}
+\newtheoremstyle{result}{8pt}{8pt}{\itshape}{}{\color{sea}\bfseries}{.}{.55em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\newcommand{\subhead}[1]{\par\smallskip\noindent{\color{ink}\bfseries #1}\enspace}
+\setcounter{secnumdepth}{2}
+\renewcommand{\thesection}{\arabic{section}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-14pt plus -3pt minus -2pt}{6pt}{\large\bfseries\color{ink}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-11pt plus -2pt minus -1pt}{4pt}{\normalsize\bfseries\color{ink}}}
+\makeatother
+\raggedbottom
+\clubpenalty=9000 \widowpenalty=9000 \displaywidowpenalty=9000
+\emergencystretch=1.5em
+\title{The associativity probability of a finite Moufang loop}
+\author{Robert Skoczylas}
+\date{23 December 2026}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{sea}PREPRINT\quad V1\hfill 23 DECEMBER 2026}\par
+\vspace{4pt}
+\noindent{\LARGE\bfseries\color{ink}The associativity probability of a finite Moufang loop\par}
+\vspace{7pt}
+\noindent{\large Robert Skoczylas}\par
+\noindent{\small Independent Researcher\quad $\cdot$\quad
+\href{mailto:rskoczylas10@gmail.com}{\texttt{rskoczylas10@gmail.com}}}\par
+\vspace{5pt}
+\hrule height .45pt
+\vspace{7pt}
+\noindent\textbf{Abstract.}
+We present a proposed proof of Ahmadidelir's conjecture that at most $43/64$ of the ordered triples
+in a finite nonassociative Moufang loop associate.
+Equality holds precisely when the quotient by the nucleus is elementary abelian of order eight. In
+that case, linear dependence in the quotient decides association for every triple.
+The main counting argument treats affine extensions of groups by testing three linear maps
+simultaneously. A reduction using groups with triality supplies the required extension or one of the
+remaining cases.
+The accompanying Lean~4 formalisation derives the upper bound and the necessity of the equality
+criterion from three explicit consequences of results of Grishkov and Zavarnitsine. The paper
+justifies these inputs separately.
+
+\noindent{\small\textit{Keywords.} Moufang loops, associativity degree, groups with triality, Paige
+loops.}\par
+\noindent{\small\textit{Status.} This preprint has not been peer reviewed. The appendix describes
+verification and AI use.}
+
+\subhead{The question.}
+For a finite loop $Q$, choose $x,y,z$ independently and uniformly, allowing repetitions. Its
+\emph{associativity probability}, also called its \emph{associativity degree}, is
+\[
+ P(Q)=\Pr\bigl((xy)z=x(yz)\bigr)
+     =\frac{|\{(x,y,z)\in Q^3:(xy)z=x(yz)\}|}{|Q|^3}.
+\]
+Ahmadidelir~\cite{A} announced the sharp bound for Chein loops and modifications and proposed the
+general bound. Levin~\cite[Theorem~2.4 and Corollary~2.5]{Levin} proved it for Moufang loops with
+nuclear commutators. We address the general case.
+
+\begin{theorem}\label{thm:main}
+Let $Q$ be a finite nonassociative Moufang loop with nucleus $N(Q)$. Then
+\[
+   P(Q)\le \frac{43}{64},\qquad
+   P(Q)=\frac{43}{64}\quad\Longleftrightarrow\quad Q/N(Q)\cong C_2^3.
+\]
+The Chein loop $M(D_8,2)$, where $D_8$ is the dihedral group of order eight, attains the bound.
+\end{theorem}
+
+\noindent The value $43/64$ has a simple interpretation. Of the $8^3$ ordered triples of vectors in
+$\mathbb F_2^3$, exactly $7\cdot6\cdot4$ are bases. The complementary proportion is $43/64$.
+Section~\ref{sec:equality} explains why this count governs every case of equality.
+
+The difficulty is to bound the probability before one knows the structure of the quotient. We adapt
+Levin's count when each proper set of admissible third inputs has size at most half the loop. For
+affine extensions, Section~\ref{sec:affine} replaces that condition by three simultaneous tests on
+the quotient.
+
+\section{Preliminaries and reduction}\label{sec:prelim}
+A loop has an identity $1$ and bijective left and right translations $L_x(t)=xt$, $R_x(t)=tx$.
+Permutations act on the left, with the rightmost applied first. We use the Moufang identity and its
+left Bol consequence \cite[Section~1]{Levin},
+\[
+          (xu)(vx)=(x(uv))x,\qquad L_xL_yL_x=L_{xyx}.
+\]
+Here $xyx=(xy)x=x(yx)$. Every two elements generate a group. By Moufang's theorem
+\cite[Theorem~1.2]{Levin}, three elements associate if and only if they generate a group. In
+particular the event is unchanged by permuting the inputs. The nucleus $N(Q)$ consists of the
+elements associating with every pair and is a normal subloop.
+
+\begin{lemma}[Half-size counting lemma]\label{lem:half}
+Write $S_{x,y}=\{z:(xy)z=x(yz)\}$. In a finite nonassociative Moufang loop, if every proper
+$S_{x,y}$ has at most $|Q|/2$ elements, then $P(Q)\le43/64$. Equality requires $[Q:N(Q)]=8$.
+\end{lemma}
+\begin{proof}
+Let $H_x=\{u:S_{x,u}=Q\}$. This is Bruck's adjoint subloop of $\{x\}$ \cite[Definition~1.3]{Levin}.
+To see closure, take $b,c\in H_x$. For every $t$,
+\[
+\begin{aligned}
+ ((bc)x)(tb)&=(b(cx))(tb)=(b((cx)t))b\\
+             &=(b(c(xt)))b=(bc)((xt)b)=(bc)(x(tb)).
+\end{aligned}
+\]
+Here we used the Moufang identity and association with $x$ and either $b$ or $c$. Since $tb$ runs
+over $Q$, permutation invariance gives $bc\in H_x$. Finiteness and $1\in H_x$ give the subloop
+property.
+
+For $x\notin N(Q)$ choose $y\notin H_x$. Then $H_x$ and $yH_x$ are disjoint subsets of $S_{x,y}$,
+since $x,y,u$ generate a group for $u\in H_x$. Also $N(Q)$ and $xN(Q)$ are disjoint subsets of
+$H_x$. Thus the relative sizes of $N(Q),H_x,S_{x,y}$ are at most $1/8,1/4,1/2$ respectively.
+Choosing $x,y,z$ successively outside these sets gives failure probability at least
+$(7/8)(3/4)(1/2)=21/64$. The first bound must be tight for equality.
+\end{proof}
+
+\subsection{A translation identity}
+An autotopism is a triple of bijections $(F,B,C)$ with $F(u)B(v)=C(uv)$. They form a group under
+componentwise composition. The Moufang law provides $\mathcal T_w=(L_w,R_w,L_wR_w)$. The first
+component $F=L_{xy}^{-1}L_xL_y$ of $\mathcal T_{xy}^{-1}\mathcal T_x\mathcal T_y$ fixes $1$, so the
+other two components coincide. Their common value is $B=R_c F$, where $c=B(1)=(yx)(xy)^{-1}$. Thus
+\begin{equation}\label{eq:pseudo}
+ F(u)(F(v)c)=F(uv)c,\qquad B L_u B^{-1}=L_{F(u)} .
+\end{equation}
+Conjugating the left Bol law by $B$ gives $F(uvu)=F(u)F(v)F(u)$. In particular $F$ commutes with
+$L_sR_s$ when it fixes $s$.
+
+The fixed set of $F$ is $S_{x,y}$. One cannot generally assume that this set is a subloop
+\cite{GGZ}. Lemma~\ref{lem:half} only requires a size bound. In one case below we bypass even that
+requirement.
+
+\subsection{The smallest nonassociative quotient}
+Quotient maps preserve uniformity since their fibres have equal size. An associating triple projects
+to an associating triple. Hence passage to a quotient cannot decrease $P$. Choose a nonassociative
+quotient of the original loop of smallest possible order, and for the reduction call this quotient
+$Q$.
+
+Its associator subloop $A$ is the smallest normal subloop with group quotient. Equivalently, it is
+the normal subloop generated by the left defects $\alpha$ defined by $(xy)z=\alpha(x,y,z)\cdot
+x(yz)$. Every nontrivial normal subloop contains $A$, since every proper quotient is associative.
+Thus $A$ is the unique minimal nontrivial normal subloop, also called the monolith.
+
+\begin{itemize}
+\item If $N(Q)\ne1$, then $A\subseteq N(Q)$. Section~\ref{sec:nuclear} gives the half-size bound in
+  this case.
+\item If $N(Q)=1$ and $A$ is an abelian group, Section~\ref{sec:triality} produces a description as
+  an affine extension of a group. Section~\ref{sec:affine} gives a strict probability bound in this
+  case.
+\item If $A$ is nonassociative or is a nonabelian group, Section~\ref{sec:semi} handles the two
+  possibilities by the structure of groups with triality.
+\end{itemize}
+Section~\ref{sec:equality} returns to the original loop. All uses of minimality refer to quotients,
+so no assumption about proper subloops being associative is needed.
+
+\section{Nuclear associators}\label{sec:nuclear}
+
+\begin{proposition}\label{prop:nuclear}
+Let $Q$ be a finite nonassociative Moufang loop whose associator subloop
+$A$ is contained in the nucleus $N$. Then the probability that three
+independent uniform elements of $Q$ associate is at most $43/64$. If every proper quotient of $Q$ is
+associative, then every proper $S_{x,y}$ has size at most $|Q|/2$.
+\end{proposition}
+
+\begin{proof}
+Pass to a nonassociative quotient of smallest order, retaining the
+notation $Q,A,N$ for that quotient and its corresponding subloops.
+The image of the original nucleus is nuclear, and the image of the
+associator subloop is the associator subloop of the quotient. The
+probability can only increase under passage to a quotient. Since every
+proper quotient is now associative, $A$ is nontrivial and contained in
+every nontrivial normal subloop of $Q$.
+
+\subhead{The module and the associator.}
+For $n\in N$ define $T_x(n)$ by $xn=T_x(n)x$. Normality of the
+nucleus makes this a permutation of $N$. Moving nuclear factors across
+$x$ shows $T_x(nm)=T_x(n)T_x(m)$, and
+\[
+ (xy)n=x(yn)=x(T_y(n)y)=(T_x(T_y(n)))(xy).
+\]
+Thus $T$ is a homomorphism into $\operatorname{Aut}(N)$. Its kernel
+contains $A$, so $A\le Z(N)$. Every $T$-invariant subgroup $B$ of $N$
+is normal in $Q$. Indeed $xB=Bx$ and nuclearity gives
+$(xB)(yB)=(xy)B$, making the cosets a quotient loop.
+Taking the subgroup of $A$ consisting of elements killed by a prime $p$ dividing $|A|$
+shows that $A$ is elementary abelian. Minimality also makes $A$ an
+irreducible $\mathbb F_p$-module for the group $G=Q/N$, with action
+$\rho$ induced by $T$, since $N$ acts trivially on $A$.
+
+Write $A$ additively and use the left associator convention
+\[
+                  (xy)z=\alpha(x,y,z)\cdot x(yz).
+\]
+The function $\alpha$ descends to $G^3$. A nuclear factor on the right
+of the last input multiplies both bracketings on the right by that
+factor. A nuclear factor on an earlier input can be moved through the
+later inputs to the right by normality and nuclearity. We use the same
+letters for elements and their images in $G$ when evaluating $\rho$
+and $\alpha$. Expanding $((xy)z)t$ in two ways gives
+\begin{equation}\label{eq:nuc-pentagon}
+ \alpha(x,y,z)+\alpha(x,yz,t)+\rho(x)\alpha(y,z,t)
+       =\alpha(xy,z,t)+\alpha(x,y,zt).
+\end{equation}
+
+\subhead{Two identities for the defect.}
+Fix $x,y$ and put
+\[
+ \varphi=L_{xy}^{-1}L_xL_y,\qquad
+ f(t)=\rho(xy)^{-1}\alpha(x,y,t),\qquad
+ c=(yx)(xy)^{-1}.
+\]
+Thus $\varphi(t)=(-f(t))\cdot t$. By \eqref{eq:pseudo},
+\[
+                  \varphi(u)(\varphi(v)c)=\varphi(uv)c .
+\]
+Moving the nuclear factors to the left on both sides yields
+\begin{equation}\label{eq:nuc-coboundary}
+ \alpha(u,v,c)= f(uv)-f(u)-\rho(u) f(v).
+\end{equation}
+The same autotopism calculation gives
+$\varphi(uvu)=\varphi(u)\varphi(v)\varphi(u)$. It follows that
+\begin{equation}\label{eq:nuc-sandwich}
+ f(uvu)=(I+\rho(uv))f(u)+\rho(u)f(v).
+\end{equation}
+
+\subhead{Reduction to the abelianisation.}
+By \eqref{eq:nuc-coboundary}, $\beta(u,v)=\alpha(u,v,c)$ satisfies
+\[
+ \beta(u,v)+\beta(uv,t)=\rho(u)\beta(v,t)+\beta(u,vt),
+\]
+as is seen by expanding and cancelling. Substituting in
+\eqref{eq:nuc-pentagon} at $(u,v,t,c)$ shows that
+$\alpha(u,v,tc)=\alpha(u,v,t)+\alpha(u,v,c)$.
+As $x,y$ vary, the elements $c$ project onto all simple commutators
+in $G$. Iteration, including the case $t=1$, therefore gives
+\[
+                  f(tk)=f(t)+f(k)\qquad(k\in K=[G,G]).
+\]
+In particular $f|_K$ is a homomorphism. If the zero set $S$ of $f$ in
+$G$ has size greater than $|G|/2$, this homomorphism must vanish,
+since otherwise each coset of $K$ contains at most half its elements
+in $S$. Thus $f$ factors through $G/K$.
+
+Suppose for a contradiction that $|S|>|G|/2$ and $f\ne0$.
+For $k\in K$, equation \eqref{eq:nuc-sandwich} gives
+$f(t)=f(ktk)=\rho(k)f(t)$. Hence the $K$-fixed subspace of $A$ is
+nonzero. It is $G$-invariant, so irreducibility gives $\rho(K)=1$.
+
+\subhead{Excluding a proper majority.}
+The image of $\rho$ is now abelian, so $I-r$ is invertible for every
+nonidentity element $r$ of the image, by irreducibility. Put $a=\rho(u)$
+and $b=\rho(v)$. The values $f(uv^2u)$ and $f(vu^2v)$ agree because
+$f$ factors through the abelianisation. Expanding them by
+\eqref{eq:nuc-sandwich} and using $f(v^2)=(I+b)f(v)$ gives
+\begin{equation}\label{eq:nuc-compare}
+             (I-b)(I-ab)f(u)=(I-a)(I-ab)f(v).
+\end{equation}
+If $\rho$ is nontrivial choose $v\in S$ with $b\ne I$, possible since
+a proper subgroup has size at most $|G|/2$. For every $u\notin S$,
+\eqref{eq:nuc-compare} gives $ab=I$. Since
+$f(vuv)=b f(u)\ne0$, replacing $u$ by $vuv$ gives $b^2=I$.
+Invertibility of $I-b$ implies $b=-I$ and $p$ is odd. Thus every
+element outside $S$ acts by $-I$. Put $w=uv^{-1}$. Then $\rho(w)=I$,
+so $w\in S$. But
+\[
+  2f(u)=f(uvu)=f(wv^3w)=0,
+\]
+where the middle equality uses the abelianisation and the last uses
+\eqref{eq:nuc-sandwich} with $f(w)=f(v)=0$. This is impossible.
+
+If $\rho$ is trivial and $p$ is odd, then
+$2f(uv)=f((uv)^2)=f(uv^2u)=2f(u)+2f(v)$, so $f$ is additive.
+Suppose finally that $\rho$ is trivial and $p=2$. In this case $A$ is central. The nuclearity of
+commutators follows from \cite[Theorem~2.3]{NV}. We include a direct argument for the step needed
+here, as in the formalisation.
+
+For every defining pair $x,y$, equation~\eqref{eq:nuc-sandwich} with $v=u^{-1}$ gives
+$f(u^{-1})=f(u)$. Thus $\alpha$ is invariant under inversion of its last input. Expanding $((xy)z)x$
+and using $(xy)(zx)=(x(yz))x$ gives $\alpha(xy,z,x)=\alpha(x,y,z)$. Apply this identity to
+$(x^{-1},xy,z)$ and then \eqref{eq:nuc-pentagon} to $(x^{-1},x,y,z)$ to get
+\[
+ \alpha(y,z,x)=\alpha(y,z,x^{-1})=\alpha(x^{-1},xy,z)=\alpha(x,y,z).
+\]
+Here terms with first two inputs $x^{-1},x$ vanish and signs agree in characteristic two. It follows
+that inversion in any slot preserves $\alpha$. Inverting the defining equation and using centrality
+now gives $\alpha(z^{-1},y^{-1},x^{-1})=\alpha(x,y,z)$. Together with cyclic symmetry this gives
+full symmetry.
+
+For any $a,b$, equation~\eqref{eq:nuc-coboundary} therefore gives $\alpha(a,b,uv)=\alpha(a,b,vu)$ by
+interchanging $u,v$ on its left. Since $uv=(vu)k$ with $k=u^{-1}v^{-1}uv$ in $G$, additivity along
+$K$ gives $\alpha(a,b,k)=0$. Such $k$ range over all simple commutators. Hence
+\eqref{eq:nuc-coboundary} makes $f$ additive in this case too. In either characteristic a nonzero
+homomorphism cannot vanish on a strict majority.
+
+We have proved that every proper $S_{x,y}$ in $Q$ has size at most
+$|Q|/2$, since this set is the full inverse image of $S$ in $Q$.
+The half-size counting lemma now gives the asserted bound.
+\end{proof}
+
+\section{Affine extensions of groups}\label{sec:affine}
+
+In this section the kernel of the quotient map need not lie in the nucleus. The main counting device
+is to keep track of three different kernels, one for each of the projected inputs.
+
+\begin{proposition}\label{prop:affine}
+Let a finite Moufang loop $Q$ have a normal subloop $A$ with group quotient $G$. Suppose that in
+coordinates on the fibres, identified with a finite vector space $V$ over a prime field,
+multiplication is
+\begin{equation}\label{eq:affine}
+ (x,u)(y,v)=(xy,p_{x,y}u+q_{x,y}v+b_{x,y}),
+\end{equation}
+with invertible linear parts $p_{x,y},q_{x,y}$ and identity $(1,0)$. If $A$ is not contained in the
+nucleus, then $P(Q)\le 43/64$.
+\end{proposition}
+
+\subsection{Discarding the constant part}
+Set all $b_{x,y}$ to zero, obtaining a split loop $E$. Indeed the two division laws follow from
+invertibility, and identity and Moufang laws hold by equating linear parts in the original laws. We
+identify $G$ with the subloop $\{(x,0)\}$ of $E$. Write $V_z=\{z\}\times V$.
+
+Fix quotient inputs $x,y,z$. Subtract the vector coordinate of the right bracketing from that of the
+left. The result is an affine function of $u,v,w$ with linear part
+\[
+\begin{aligned}
+ \Delta_{x,y,z}(u,v,w)={}&(p_{xy,z}p_{x,y}-p_{x,yz})u\\
+ &+(p_{xy,z}q_{x,y}-q_{x,yz}p_{y,z})v\\
+ &+(q_{xy,z}-q_{x,yz}q_{y,z})w .
+\end{aligned}
+\]
+For a nonzero linear part the solution set is empty or a coset of a proper subspace, so at most half
+of all lifts associate. Call a projected triple \emph{good} if its linear part vanishes,
+equivalently if every lift in $E$ associates. Thus
+\begin{equation}\label{eq:liftbound}
+ P(Q)\le \tfrac12+\tfrac12\Pr(\text{good}).
+\end{equation}
+Our target is $\Pr(\text{good})\le 11/32$.
+
+For $x,y\in G$ put $I(x,y)=L_{xy}^{-1}L_xL_y$ in $E$. Let $D_0$ be the group generated by these
+permutations, and $J_z$ its pointwise stabiliser of $V_z$. All elements of $D_0$ preserve every
+fibre, act linearly there, and fix the copy of $G$ pointwise. Hence $J_z\trianglelefteq D_0$. Write
+$J=J_1$. We have $J\ne D_0$. Otherwise in $Q$ the triples with third argument in $A$ always
+associate, since their equation in the vector of that argument has zero linear part and holds at
+$(1,0)$. Moufang's theorem would imply $A\subseteq N(Q)$.
+
+By permuting an associating triple, goodness implies
+\begin{equation}\label{eq:three}
+ I(x,y)\in J_z,\qquad I(x,z)\in J_y,\qquad I(y,z)\in J_x .
+\end{equation}
+For example, the first test says precisely that $\Delta_{x,y,z}(0,0,w)=0$ for every $w$. By
+permutation invariance in $E$, the other tests do the same for the second and first variables. Thus
+the tests also suffice by linearity. We use only their necessity.
+
+\subsection{Transporting a kernel}
+Use $[x,y]=xyx^{-1}y^{-1}$ in $G$, and $\operatorname{Ad}_B(U)=BUB^{-1}$ for permutations. Put
+$P_s=L_sR_s$ in $E$. We give details since conjugation order matters.
+
+\begin{lemma}\label{lem:transport}
+The maps $d_s(B)=L_s^{-1} B L_s$ give a homomorphism $G\to\operatorname{Aut}(D_0)$, and
+$J_s=d_s^{-1}(J)$. For $x,y,z,s\in G$ one has
+\begin{align}
+ I(x,y)^{-1}&=I(y,x), & I(x,yz)&=I(x,y)d_y(I(x,z)),\label{eq:cross}\\
+ d_{[x,y]}&=\operatorname{Ad}_{I(x,y)},&
+ d_s(I(x,y))&=I(s,[x,y]) I(x,y).\label{eq:inner}
+\end{align}
+\end{lemma}
+\begin{proof}
+For $a,b\in G$, the Moufang identities give
+\[
+ L_{ab}=P_a L_b R_a^{-1}=R_b^{-1}L_a P_b.
+\]
+The first formula follows by applying $(au)(va)=a(uv)a$ with $u=b$. For the second, apply the first
+to $b^{-1}(bab)$ and use $L_{bab}=L_bL_aL_b$. Also
+$L_x L_y L_{yx}^{-1}L_y L_x=L_xL_{yx^{-1}}L_x=L_{xy}$
+by two applications of the left Bol law, proving the inverse identity.
+
+Every $I(x,y)$ preserves sandwiches by the autotopism calculation in Section~\ref{sec:prelim}. Since
+it fixes $G$, it commutes with every $P_s$ for $s\in G$. Substitution of the two translation
+formulas gives
+\[
+ L_{sxs^{-1}}=(L_s R_s^2)L_x(L_s R_s^2)^{-1}.
+\]
+Conjugating the three factors of $I(x,y)$, and using $L_sR_s^2=L_s^{-1}P_s^2$, gives
+$d_s(I(x,y))=I(sxs^{-1},sys^{-1})$. This proves the homomorphism assertion on generators. The kernel
+formula follows from $L_s V_1=V_s$.
+
+Next, using $L_{ab}=R_b^{-1}L_a P_b$ twice,
+\begin{align*}
+ I(x,yz)&=P_z^{-1} L_{xy}^{-1} R_z L_x R_z^{-1} L_y P_z\\
+ &= L_{xy}^{-1} L_z^{-1} L_{zx} L_y
+ = I(x,y) L_y^{-1} I(x,z) L_y.
+\end{align*}
+Here the exterior conjugation can be removed since $I(x,yz)$ commutes with $P_z$. From $L_x
+L_y=L_{xy}I(x,y)$ we obtain
+$d_{yx}=\operatorname{Ad}_{I(x,y)^{-1}}d_{xy}$, giving the first part of \eqref{eq:inner}.
+
+Finally let $B=I(x,y)$ and $c=[x,y]^{-1}$. As recalled in Section~\ref{sec:prelim}, $R_c B$ commutes
+with $L_s$ since $B(s)=s$. Thus
+\[
+ d_s(B)B^{-1}=L_s^{-1}R_c^{-1}L_s R_c
+ =L_s^{-1} L_c L_{c^{-1}s}=I(c^{-1},s)^{-1}=I(s,[x,y]).
+\]
+\end{proof}
+
+\subsection{The subgroup governing the exceptional inputs}
+Write $H=G'$ and let $K$ be any one of the kernels $J_z$. For $h\in H$, choose a word for $h$ in
+commutators and replace each commutator $[a,b]$ by $I(a,b)$ to obtain $B\in D_0$. Inverses can be
+handled by interchanging $a,b$. Then
+\begin{equation}\label{eq:word}
+ d_h=\operatorname{Ad}_B,\qquad I(x,h)=d_x(B)B^{-1}.
+\end{equation}
+Indeed this holds on one commutator by \eqref{eq:inner}. For a concatenation with words $B,C$, the
+crossed identity in \eqref{eq:cross} gives
+$d_x(B)B^{-1} B(d_x(C)C^{-1})B^{-1}=d_x(BC)(BC)^{-1}$.
+Every $B\in D_0$ occurs in this way. No well-defined map from $H$ to $D_0$ is required.
+
+It follows that $J_z$ depends only on $zH$, since $d_h$ is inner. Define
+\[
+ E_K=\{x\in G: I(x,h)\in K\text{ for all }h\in H\}.
+\]
+By \eqref{eq:word}, membership is equivalent to $d_x(B)K=BK$ for all $B\in D_0$. Such $d_x$ preserve
+$K$ by finiteness. Thus $E_K$ is a subgroup, the kernel of the action of the stabiliser of $K$ on
+$D_0/K$. In particular
+\begin{equation}\label{eq:index}
+ [H:H\cap E_K]=|\operatorname{Inn}(D_0/K)|,
+ \qquad E_{J_z}=z^{-1} E_J z .
+\end{equation}
+The first equality holds since the action of $H$ on $D_0/K$ gives precisely all inner automorphisms.
+The second follows by conjugating the stabiliser and its action.
+
+\begin{lemma}\label{lem:halfcoset}
+For fixed $x\notin E_K$ and $y$ uniform in any specified $H$-coset, $\Pr(I(x,y)\in K)\le 1/2$.
+\end{lemma}
+\begin{proof}
+If $y_0$ is a solution in that coset, write $y=h y_0$. Since $d_h$ preserves $K$, \eqref{eq:cross}
+shows that $y$ is a solution just when $I(x,h)\in K$. These $h$ form a proper subgroup of $H$ by the
+same crossed identity and $x\notin E_K$.
+\end{proof}
+
+\subsection{Counting the three tests}
+First suppose $D_0/J$ is nonabelian. The same holds for $D_0/K$. A nonabelian group modulo its
+centre cannot be cyclic, so \eqref{eq:index} implies that at most a quarter of any $H$-coset belongs
+to $E_K$.
+
+Fix the three $H$-cosets of $x,y,z$. The variables are independently uniform in them and all three
+kernels in \eqref{eq:three} are fixed. Expose $x$ and ask how many of $E_{J_z},E_{J_y}$ contain it.
+\begin{itemize}
+\item If neither does, the first two tests are independent conditional on $x$ and each succeeds with
+  probability at most $1/2$.
+\item If exactly one does, suppose $x\notin E_{J_y}$. Let $T$ be the test $I(x,z)\in J_y$, let $U$
+  be the third test and put $X=\{z\in E_{J_x}\}$. For fixed $z$ outside $X$, the chance of $U$ over
+  $y$ is at most $1/2$ by Lemma~\ref{lem:halfcoset} and $I(y,z)=I(z,y)^{-1}$. Consequently
+\[
+ \Pr(T\cap U\mid x)\le
+ \tfrac12\bigl(\Pr(T\mid x)+\Pr(T\cap X\mid x)\bigr)
+ \le \tfrac12\bigl(\tfrac12+\tfrac14\bigr)=\tfrac38.
+\]
+The quarter bound applies in the whole coset of $z$ before conditioning on $T$. The other case is
+symmetric.
+\item If both do, the third test alone succeeds with probability at most $1/4+(3/4)/2=5/8$.
+\end{itemize}
+If the two membership probabilities are $a,b$ and their overlap has mass $w$, then $a,b,w\le1/4$.
+Averaging yields
+\[
+ \tfrac14(1-a-b+w)+\tfrac38(a+b-2w)+\tfrac58 w
+ =\tfrac14+\tfrac18(a+b+w)\le\tfrac{11}{32}.
+\]
+
+Now suppose $D_0/J$ is abelian. By \eqref{eq:index}, $H\subseteq E_J$, making $E_J$ normal in $G$
+and all $E_K$ identical. If $E_J$ is proper, the probability all three inputs lie in it is at most
+$1/8$. For every other choice of cosets, an input outside $E_J$ gives two independent half bounds
+upon fixing this input. The resulting bound is $1/8+(7/8)/4=11/32$.
+
+Finally, if $E_J=G$, every $J_z$ is $J$, and $I(x,y)J$ is a nonzero alternating biadditive pairing
+on $G/H$ into $D_0/J$ by \eqref{eq:cross} and $I(x,x)=1$. Here nonzero follows from $J\ne D_0$. Its
+radical has relative size $r\le1/4$ since the quotient by the radical cannot be cyclic. With $x$
+outside the radical, the first two tests cost a factor at most $1/4$ together. Inside, the third
+costs at most $r+(1-r)/2$. Thus the probability is at most
+$(1-r)/4+r(1+r)/2\le11/32$. This completes the proof of Proposition~\ref{prop:affine} by
+\eqref{eq:liftbound}.
+
+\begin{corollary}\label{cor:strict}
+Under the assumptions of Proposition~\ref{prop:affine}, equality is impossible if $N(Q)=1$.
+\end{corollary}
+\begin{proof}
+Suppose equality holds. The representation of $D_0/J$ on $V_1$ is faithful and nontrivial. Every
+nongood triple must give exactly half of its lifts associating, since each triple has positive mass
+and \eqref{eq:liftbound} is tight. Thus the prime is two and every nonzero linear defect has rank
+one. For $(x,y,1)$ the only relevant variable is the vector in the last position, since the unit as
+third input always associates. On this variable the defect has rank equal to that of
+$I(x,y)|_{V_1}-1$ by invertibility of $L_{xy}$ between fibres. Therefore each nonidentity generator
+on $V_1$ is an involution. Indeed an invertible map $1+u\ell$ with $u\ell$ of rank one over $\mathbb
+F_2$ has $\ell(u)=0$.
+
+Put $B=D_0/J$. If $B$ is abelian it is a $2$-group. Otherwise equality in the nonabelian count
+forces $[B:Z(B)]=4$, since a larger index makes each of $a,b,w$ strictly below $1/4$. Hence $B/Z(B)$
+is abelian and all commutators are central. Commutators of the involutory generators have square one
+by the class-two commutator identities, so the derived group is elementary abelian of exponent
+dividing two. The abelianisation is generated by involutions as well. Thus $B$ is again a $2$-group.
+
+Its action on the nonzero vectors of $V_1$ has a fixed vector by orbit counting, since there are an
+odd number of such vectors. A common fixed vector gives an element of $N(Q)$ by the same argument
+with third input as above. This contradicts $N(Q)=1$.
+\end{proof}
+
+\section{The triality reduction}\label{sec:triality}
+Return to the smallest nonassociative quotient $Q$ of Section~\ref{sec:prelim}, with monolith $A$.
+The goal is to justify the affine model when $A$ is abelian and $N(Q)=1$.
+
+\subsection{The enveloping group}
+Use the reduced enveloping group with triality $D=\mathfrak E(Q)$ from \cite[Section~3]{GZ}, with
+$S=\langle\sigma,\rho\rangle$, where $\sigma^2=\rho^3=(\sigma\rho)^2=1$. Write automorphisms on the
+left, composing from right to left. In particular
+\[
+ M=\{d^{-1}\sigma(d):d\in D\},\qquad
+ m\cdot n=\rho(m)^{-1} n\rho^2(m)^{-1}
+\]
+models $Q$. The triality identity is $m\rho(m)\rho^2(m)=1$ for all $m\in M$. We use $Z_S(D)=1$ (no
+nontrivial normal $S$-invariant subgroup fixed pointwise by $S$), $[D,S]=D$ and \cite[Lemma~2]{GZ}.
+Thus $D=\langle M,\rho(M)\rangle$ and $m,\rho(m),\rho^2(m)$ commute. Also $\sigma(m)=m^{-1}$,
+$m^{-1}\in M$, and $m^2=m\cdot m\in M$.
+
+For clarity, the reducedness assertion follows from Doro's construction as described after
+\cite[Lemma~3]{GZ}. Write $D=D_*/K$, where $D_*$ is the universal group with triality of $Q$ and
+$K=Z_S(D_*)$ is the largest normal subgroup fixed pointwise by $S$. This quotient retains the
+associated loop and the generating property. If $U/K$ is normal and fixed pointwise by $S$, then
+$m=u^{-1}\sigma(u)\in K$ for $u\in U$. But $\sigma(m)=m^{-1}=m$ and triality gives $m^3=1$. Hence
+$m=1$. Thus $\sigma$ fixes $U$ pointwise, and the relations on $\sigma,\rho$ force $\rho$ to do so
+too. This gives $U=K$.
+
+The group $D$ is finite. Indeed its action on the finite set $M$ by $t\mapsto d^{-1}t\sigma(d)$ is a
+right action, and the intersection of the $S$-conjugates of its kernel is normal, $S$-invariant and
+fixed pointwise by $\sigma$, hence by $S$. That intersection is trivial.
+
+For every $S$-invariant subgroup $U$ of $D$, the intersection $M\cap U$ equals $\mathcal
+M(U)=\{u^{-1}\sigma(u):u\in U\}$, since
+$\rho(m)^{-1}\sigma(\rho(m))=m$ for every $m\in M\cap U$. If $U$ is normal in $D$, this is the
+kernel of the projection on $M$ to the quotient triality loop. For such $U\ne1$ the kernel is
+nontrivial, since otherwise $S$ fixes $U$ pointwise. Choose a minimal nontrivial normal $S$-subgroup
+$V$ of $D$. Then $M\cap V$ contains $A$. The group $V$ is characteristically simple since a
+characteristic subgroup of $V$ would be normal and $S$-invariant in $D$. Hence it is either
+elementary abelian or a direct product of isomorphic nonabelian simple groups.
+
+In the latter case, take the subproduct on one $S$-orbit of the simple factors. It is $S$-simple.
+Indeed, any nontrivial normal subgroup of this subproduct contains a full factor. Take an element
+with a nonidentity coordinate and commute it with an element supported there. The factor is
+centreless, so one can obtain a nontrivial element of the intersection with that factor. Simplicity
+gives the full factor, and $S$-invariance then gives all the factors in the orbit. This reasoning
+only requires $S$-invariance of the subproduct in $D$.
+
+By \cite[Lemma~4(i), (iv), (v)]{GZ}, such an orbit is a singleton fixed pointwise by $S$, a triple
+with the natural permutation action, or a simple group with graph triality giving a Paige loop. Its
+associated loop is respectively trivial, a nonabelian simple group, or a simple nonassociative loop.
+The associated loop of a direct product of these orbits is the direct product of their loops, by the
+multiplication formula.
+
+\subsection{An abelian monolith outside the nucleus}
+Suppose $A$ is abelian and $N(Q)=1$. If $V$ were nonabelian, the projections of $A$ onto the simple
+loop factors just listed would be abelian normal subloops. Indeed $A$ is normal in $M\cap V$ and
+inner mappings on one factor extend by the identity on the other factors, by using translations
+supported on that factor. All projections would be trivial, contrary to $A\ne1$. Hence $V$ is
+elementary abelian.
+
+Let $U=M\cap V=\mathcal M(V)$. It is the vector subspace $(\sigma-1)V$ with loop product given by
+addition, since $V$ is abelian and triality holds. As $A\subseteq U$, the quotient $G=Q/U$ is a
+group. For each $g\in G$ choose a representative $r_g\in M$ with $r_1=1$. The fibre over $g$
+consists of the elements
+\[
+                r_g\cdot a=\rho(r_g)^{-1}a\rho^2(r_g)^{-1}
+                  \qquad(a\in U).
+\]
+For fixed $g,h$, the vector coordinate of $(r_g\cdot a)\cdot(r_h\cdot b)$ is
+\[
+ \rho(r_{gh})\bigl((r_g\cdot a)\cdot(r_h\cdot b)\bigr)\rho^2(r_{gh}),
+\]
+where juxtaposition is the product in $D$. Expand the loop products by the triality formula. The
+factors involving $a,b$ are in $V$, and moving them to one side conjugates them by constants.
+Normality, commutativity and the elementary abelian structure of $V$ make the result affine in
+$a,b$. It takes values in $U$, so subtracting its constant gives linear maps to $U$ itself. Unique
+division gives invertibility. Since $U\ne1$ and $N(Q)=1$, Corollary~\ref{cor:strict} applies.
+
+\section{The two remaining cases}\label{sec:semi}
+
+Keep the assumptions of Section~\ref{sec:triality} on $Q$ and $A$. The classification inputs are
+given in \cite[Sections~3 and~5]{GZ}.
+
+\subsection{A Paige loop and its diagonal extension}
+
+\begin{proposition}
+If $A$ is nonassociative, the probability of associating in $Q$ is strictly less than $43/64$.
+\end{proposition}
+\begin{proof}
+By \cite[Theorem~3(i)]{GZ}, $A$ is simple. If the group-type radical were nontrivial, it would
+contain $A$ as a normal subloop and would therefore have a nongroup composition factor. This
+contradicts the definition of group type. Thus the radical is trivial. Since $A$ is the unique
+minimal normal subloop, the socle has a single factor. By \cite[Theorem~3(ii) and the preceding
+description]{GZ}, $Q$ lies between a simple Paige loop $M(q)$ and its diagonal extension. The index
+is one for even $q$ and two for odd $q$. Thus $Q$ is $M(q)$ or, for odd $q$, $M(q).2$.
+
+Both consist of projective lines of invertible elements of the split octonion algebra $O$ over
+$\mathbb F_q$. The extension uses all such lines and the simple loop uses those with a norm-one
+representative. The split norm $N$ has the form $u\cdot v$ in suitable coordinates on $\mathbb
+F_q^4\oplus\mathbb F_q^4$. Counting $u\ne0$ and then $v$ with $u\cdot v=1$ gives
+\[
+ |Q|\ge |M(q)|=q^3(q^4-1)/\gcd(2,q-1).
+\]
+
+For fixed invertible representatives $x,y$, put $D(z)=(xy)z-x(yz)$ and $J=L_{xy}^{-1}L_xL_y$ on $O$.
+Write $B$ for the nondegenerate polar form of $N$. Polarising $N(vz)=N(v)N(z)$ gives
+$B(vz,wz)=N(z)B(v,w)$ for every $z$, including isotropic $z$. The analogous identity holds on the
+left, and $L_x^{-1}=L_{\bar x}/N(x)$, so $L_{\bar x}$ is adjoint to $L_x$. Consequently
+\[
+ B((xy)z,z)=N(z)B(xy,1)=N(z)B(y,\bar x)=B(yz,\bar x z)=B(x(yz),z).
+\]
+Thus $(z,w)\mapsto B(Dz,w)$ is alternating even in characteristic two. If $D\ne0$ its rank is at
+least two, so $\dim\ker(J-I)\le6$. For odd $q$, $\dim\ker(J+I)\le5$ since $1,x,y\in\ker(J-I)$ by
+alternativity and these are independent when $D\ne0$.
+
+Let $S_{x,y}$ denote the set of third loop elements associating with the chosen pair. A projective
+equality forces the two outputs to differ by a scalar whose square is one, by multiplicativity of
+the norm. If $S_{x,y}$ is proper, then $D\ne0$. For odd $q$ the two eigenspaces have total dimension
+at most eight, each of dimension at most six. The sum of their line counts is largest for the
+dimension pair $(6,2)$, since moving a dimension from the smaller space to the larger increases the
+sum, subject to the cap. Hence
+\[
+ |S_{x,y}|\le (q^6+q^2-2)/(q-1)
+          < q^3(q^4-1)/4\le |Q|/2.
+\]
+The strict inequality reduces to $4(q^2+2/(q^2+1))<q^3(q-1)$ for $q\ge3$. For even $q\ge4$ the
+single eigenspace gives $(q^6-1)/(q-1)<|Q|/2$. For $q=2$, enlarge the fixed subspace to a six-space.
+On it $1+N$ is a polynomial of degree at most two and is nonzero at the origin. It has at least
+$2^4$ nonzero values. Indeed, a nonzero multilinear polynomial of degree $d$ on $\mathbb F_2^k$ is
+nonzero at least $2^{k-d}$ times, by inducting on $d$ using a nonzero first difference and pairing
+the two inputs in its direction. One can reduce squares to first powers. Thus there are at most
+$64-16=48$ eligible vectors, fewer than $|Q|/2=60$.
+
+Lemma~\ref{lem:half} gives the result, with strict inequality because every proper set has size
+strictly below half.
+\end{proof}
+
+\subsection{A monolith which is a nonabelian group}
+
+\begin{proposition}
+If $A$ is a nonabelian group, $Q$ is a Chein loop and $P(Q)\le43/64$.
+\end{proposition}
+\begin{proof}
+Use the group $D$ and its minimal normal $S$-subgroup $V$ from Section~\ref{sec:triality}. Since
+$A\subseteq M\cap V$, $V$ is nonabelian. Moreover $C_D(V)=1$, as otherwise $M\cap C_D(V)$ contains
+$A$ while $C_D(V)\cap V=1$.
+
+The Paige orbit in the classification of $S$-orbits on factors of $V$ is excluded because a simple
+Paige factor would map trivially into the group $Q/A$ and hence embed in the group $A$. We are
+therefore left with triples of factors on which $S$ permutes the three coordinates and single
+factors on which $S$ acts trivially. Choose coordinates so that
+\[
+  \sigma=(12),\qquad \rho=(123)
+\]
+on each triple, sending a factor in position 1 to position 2 under $\rho$. Denote the positions by
+$1_i,2_i,3_i$ for $1\le i\le k$, and call the remaining positions singletons. There is at least one
+triple since $M\cap V\ne1$. The factors are transitively permuted by $D\rtimes S$ by minimality of
+$V$. We identify $D$ with its faithful conjugation action on $V$. An automorphism of $V$ permutes
+the simple factors and uses an automorphism of the common simple group $F$ on each transported
+coordinate.
+
+\subhead{A consequence of varying the triality identity.}
+For $m\in M$ and $u\in V$, $u^{-1}m\sigma(u)\in M$. Put
+\[
+ \tau=\rho^2\sigma=(23),\qquad B=\sigma(u)\rho(u)^{-1},\qquad W=m(B),
+\]
+where $m(B)=m B m^{-1}$. On triple $i$, $B$ has entries $(t_i,1,t_i^{-1})$ with independently
+arbitrary $t_i=u_{2_i}u_{3_i}^{-1}$, and is trivial on singletons. Expanding triality on
+$u^{-1}m\sigma(u)$ gives
+\[
+ m(B)\,(m\rho(m))(\rho(B))=u\tau(u)^{-1}.
+\]
+Since $m\rho(m)=\rho^2(m)^{-1}=\tau(m)$ and $\tau(\rho(B))=B^{-1}$, this reads
+\[
+ W\tau(W)^{-1}=u\tau(u)^{-1},\quad\text{so}\quad W_{2_i}W_{3_i}^{-1}=t_i.
+\]
+
+Exactly one of $W_{2_i},W_{3_i}$ is nonconstant. At least one must use $t_i$ since the right side
+varies with $t_i$. No other $t_j$ can occur, as it could be varied independently. If both
+coordinates were nonconstant they would use $t_i$ from the two distinct sources $1_i,3_i$. We get an
+identity $f(t)g(t)=t$ or $f(t)g(t)=t^{-1}$ for automorphisms $f,g$ of $F$, reversing the order if
+needed. Evaluation at $t^2$ shows that $f(t),g(t)$ commute and hence each commutes with $t$.
+
+For completeness, an automorphism $f$ commuting pointwise with its arguments on a perfect centreless
+group is the identity. Expand $xyf(xy)=f(xy)xy$ to get $[f(x),y^{-1}]=[x,f(y)^{-1}]$, using the
+local convention $[x,y]=x^{-1}y^{-1}xy$ in this paragraph only. Therefore $[f(x),y]=[x,f(y)]$.
+Expanding the latter with $yz$ in place of $y$ gives $[x,f(y)]^z=[x,f(y)]^{f(z)}$, using
+$v^z=z^{-1}vz$. Thus $f(z)z^{-1}$ centralises the derived group. Applying this to both maps would
+give $t^2=t$ or $t^3=1$ identically, impossible in a finite nonabelian simple group. In the latter
+case Cauchy's theorem would make the group a $3$-group, which has nontrivial centre. A single
+nonconstant coordinate has to transport its source by the identity, since inversion is not an
+automorphism of $F$.
+
+\subhead{The two possible actions on a triple.}
+Write $E_m$ for the indices where $m$ sends $1_i$ to $2_i$ by the identity. Off $E_m$, $m$ fixes
+$3_i$ pointwise. Each unused source from $1_i,3_i$ must go to some $1_j$ or a singleton. The same
+dichotomy holds for $m^{-1}$, with $E_{m^{-1}}=E_m$ because this set consists exactly of the indices
+where $3_i$ is moved. Hence on $E_m$ the factors $1_i,2_i$ are interchanged by the identity. On
+those indices $m^2$ fixes $1_i$, so it must fix $3_i$ pointwise. The image of $3_i$ cannot be $1_j$,
+since no $1_j$ maps to $3_i$. Thus $3_i$ is interchanged with a singleton $r_m(i)$ by mutually
+inverse coordinate maps. Off $E_m$, if $1_i$ went to a singleton $r$, the relation $\sigma
+m\sigma=m^{-1}$ would give $m(r)=2_i$, contradicting the dichotomy for $m^2$ which fixes $3_i$.
+Consequently on the complement of $E_m$, $m$ permutes the $1_i$ by a permutation $p_m$, and
+transports the $2_i$ by the inverse action, including inverse coordinate maps.
+
+\subhead{Transitivity forces a uniform choice.}
+Fix $m$ and let $n\in M$. For $i\in E_m\setminus E_n$ the element $q=m\cdot n$ sends $1_i$ to $2_i$,
+by following the path through $3_i$ in the product formula. In detail, $\rho^2(m)^{-1}$ sends $1_i$
+to $3_i$, then $n$ fixes $3_i$, and $\rho(m)^{-1}$ sends it to $2_i$. Thus $q$ swaps this triple.
+Its action on $2_i$ forces $n$ to fix $r_m(i)$ pointwise, since the outer factors take $2_i$ to
+$r_m(i)$ and then $r_m(i)$ to $1_i$ by mutually inverse coordinate maps. Following $3_i$ first gives
+$1_i$ and then $1_{p_n(i)}$. As $q$ sends $3_i$ to a singleton, this shows that $\rho(m)^{-1}$ sends
+$1_{p_n(i)}$ to a singleton, so $p_n(i)\in E_m$. For $i\in E_m\cap E_n$, the image of $1_i$ under
+$q$ is $\rho(m)^{-1}(r_n(i))$, which cannot be a singleton. Hence $r_n(i)\in r_m(E_m)$.
+
+It follows that the set of triples indexed by $E_m$ together with their assigned singletons
+$r_m(E_m)$ is invariant under every $n\in M$. Indeed $p_n$ maps $E_m\setminus E_n$ into itself and
+hence onto itself by finiteness, so the inverse permutation preserves it as well. The images
+$r_n(E_m\cap E_n)$ must fill exactly the slots of $r_m(E_m)$ not already fixed by $n$ on
+$E_m\setminus E_n$. The set is also $S$-invariant, so is invariant under $D\rtimes S$. It must be
+empty or the entire set of factors.
+
+\subhead{Identifying the loop.} We use $p$ for the action on block 2 of an unswapped element, so
+that the action on block 1 is $p^{-1}$.
+If every $E_m$ is empty, there are no singletons by transitivity and every element has the form
+$(p^{-1},p,1)$ on the three blocks, with $p\in\operatorname{Aut}(F^k)$. The product in $M$ then
+multiplies the parameters in the group, contradicting nonassociativity. Otherwise there are exactly
+$k$ singletons. Every element is either unswapped or swaps all triples. The unswapped ones fix the
+singleton block pointwise by the preceding argument with a fully swapping $m$.
+
+Identify the fourth block with $F^k$ by the transport of block 3 to block 4 under one fixed fully
+swapping element. On the four blocks the two possible kinds of element are
+\[
+ \begin{aligned}
+ H(p)(a,b,c,d)&=(p^{-1}(a),p(b),c,d),\\
+ K(p)(a,b,c,d)&=(b,a,p^{-1}(d),p(c)).
+ \end{aligned}
+\]
+Here $K(1)$ belongs to $M$. Direct substitution into the triality multiplication gives
+\[
+ \begin{array}{ll}
+ H(p)\cdot H(q)=H(pq),& H(p)\cdot K(q)=K(qp),\\
+ K(p)\cdot H(q)=K(pq^{-1}),& K(p)\cdot K(q)=H(q^{-1}p).
+ \end{array}
+\]
+For example, in the last product the successive images of $(a,b,c,d)$ under $\rho^2(K(p))^{-1}$,
+$K(q)$ and $\rho(K(p))^{-1}$ are
+\[
+ (c,p^{-1}(d),a,p(b)),\qquad
+ (p^{-1}(d),c,q^{-1}p(b),q(a)),\qquad
+ (p^{-1}q(a),q^{-1}p(b),c,d).
+\]
+These maps use the same convention of applying the rightmost map first. Multiplying by $K(1)$ on the
+right interchanges the two types with unchanged parameters. Consequently the two parameter sets
+agree and form a group $P$. This is the Chein multiplication \cite{Chein}, and $P$ is nonabelian
+since otherwise the displayed table is associative.
+
+The block type is a homomorphism to $C_2$ with equally sized fibres. Triples of type $000$
+associate. The other seven types all have the same conditional probability of associating. Indeed a
+permutation of entries or the replacement of one entry by its product with another is a bijection
+between the corresponding type classes and preserves the generated subloop in both directions. By
+Moufang's theorem it preserves association. These moves take each nonzero type to $001$. By the
+table, type $001$ associates exactly when the two group parameters in the first two positions
+commute. Writing $c(P)$ for the commuting probability of $P$, the associativity probability is
+therefore $(1+7c(P))/8$. To apply Gustafson's bound \cite{Gust}, observe that the centre of $P$ has
+index at least four and the centraliser of a noncentral element has index at least two. Hence
+\[
+ \Pr(\text{association})\le \tfrac18+\tfrac78\bigl(\tfrac14+\tfrac34\cdot\tfrac12\bigr)
+ =\tfrac{43}{64}.\qedhere
+\]
+\end{proof}
+
+\section{Equality and sharpness}\label{sec:equality}
+We finish the proof of Theorem~\ref{thm:main}. In the smallest nonassociative quotient, the
+preceding cases give the upper bound. Equality is impossible when the nucleus is trivial. The affine
+case is strict by Corollary~\ref{cor:strict}. The Paige case has strict half bounds for every proper
+set $S_{x,y}$. In the Chein case, equality forces $[P:Z(P)]=4$, so $Z(P)$ is nontrivial as groups of
+order four are abelian. For $z\in Z(P)$, $H(z)$ is nuclear in the Chein loop. Indeed, in a triple
+containing $H(z)$ and two swapped entries, replace one of the swapped entries by its product with
+the other. There is now at most one swapped entry, and the commutation test holds because $z$ is
+central. These operations preserve association. This contradicts triviality of the nucleus.
+
+Hence equality forces nucleus index eight in the minimal quotient by Proposition~\ref{prop:nuclear}
+and Lemma~\ref{lem:half}. For the quotient map $\pi:Q_{\rm orig}\to Q$, equality of probabilities
+implies that \emph{every} lift of an associating triple associates. In particular
+$\pi^{-1}(N(Q))=N(Q_{\rm orig})$, and nucleus index eight holds in the original loop as well.
+
+Write $Q$ again for the original loop and put $N=N(Q)$. For $n\in N$,
+\[
+  ((nx)y)z=n((xy)z),\qquad (nx)(yz)=n(x(yz)).
+\]
+Cancellation and permutation invariance show that association depends only on the three cosets
+modulo $N$. In particular, $HN$ is associative for any subgroup $H$ of $Q$ (compare
+\cite[Lemma~2.1]{Levin}). Thus $Q/N$ cannot be generated by two elements, since two lifts generate a
+group.
+
+If a Moufang loop of order eight has an element of order at least four, its cyclic subgroup is
+either the entire loop or has index two, and in the latter case one more generator suffices. Here
+each element order divides eight because its left translation has cycles of that length by
+diassociativity. Thus the quotient has exponent two. It is commutative by diassociativity. The
+Moufang law gives $(xy)(xz)=yz$, hence $(xy)z=y(xz)$ by replacing $z$ by $xz$. Interchanging $x,y$
+gives associativity. The quotient is therefore $C_2^3$.
+
+Conversely, when $Q/N(Q)\cong C_2^3$, three elements associate exactly when their images are
+linearly dependent. A dependent triple lies in a group generated by at most two lifts together with
+the nucleus. An independent associating triple would generate a group mapping onto the quotient,
+forcing $Q$ itself to be associative on adjoining the nucleus. Thus
+\[
+ P(Q)=1-\frac{7\cdot6\cdot4}{8^3}=\frac{43}{64}.
+\]
+This proves the bound and the equivalence. Section~\ref{sec:example} verifies sharpness.
+
+\subsection{What the equality condition measures}
+In an extremal loop, the entire pattern of associativity is determined by the eight cosets of the
+nucleus. Write $\bar x$ for the image of $x$ in $\mathbb F_2^3$. In any basis,
+\[
+  \mathbf 1_{(xy)z\ne x(yz)}=\det(\bar x,\bar y,\bar z)\quad\text{in }\mathbb F_2.
+\]
+Changing the basis does not affect the value, since the only nonzero scalar is one. For each fixed
+pair $x,y$ with independent images, the permitted third inputs are precisely the four cosets in the
+plane spanned by $\bar x,\bar y$. If the images are dependent, every third input is permitted. Thus
+the three factors in the half-size count are all attained. The formula describes whether a defect
+occurs, without specifying its value in $Q$.
+
+\subsection{An explicit extremiser}\label{sec:example}
+For a direct check of sharpness use the four displayed Chein products with $P$ the dihedral group of
+order eight. They define a loop, since for either input fixed the output type determines the other
+type and the group parameter is recovered uniquely. To check the Moufang law, take parameters
+$x,y,z$ and types $i,j,k$ in that order. The parameters on both sides of $(XY)(ZX)=(X(YZ))X$ reduce
+by group cancellation to the following words. The output type in both cases is $j+k\pmod 2$.
+\[
+\begin{array}{ccccc}\toprule
+ ijk&000&001&010&011\\ \midrule
+ \text{parameter}&xyzx&zy&yz^{-1}&xz^{-1}yx\\ \midrule
+ ijk&100&101&110&111\\ \midrule
+ \text{parameter}&z^{-1}y^{-1}&xy^{-1}z^{-1}x&xzy^{-1}x&y^{-1}z\\ \bottomrule
+\end{array}
+\]
+The two central elements of $P$ commute with all eight elements, and the other six have centraliser
+size four. The commuting probability is $5/8$. The type count in Section~\ref{sec:semi} now gives
+$1/8+(7/8)(5/8)=43/64$. More explicitly, the all-unswapped class contributes $8^3=512$ associating
+triples, and each of the seven other classes contributes $8^3(5/8)=320$. Hence
+\[
+ \frac{512+7\cdot320}{16^3}=\frac{2752}{4096}=\frac{43}{64}.
+\]
+
+\subhead{Checking the determinant on this example.}
+Take $P=\langle r,s\mid r^4=s^2=1,\ srs=r^{-1}\rangle$. Write an input as $(a,b,i)$ for parameter
+$s^b r^a$ and type $i$. The group law on parameters is
+\[
+ (a,b)(c,d)=((-1)^d a+c\bmod 4,\ b+d\bmod 2).
+\]
+The map $(a,b,i)\mapsto(a\bmod2,b,i)$ is a homomorphism to $\mathbb F_2^3$, since the Chein table
+only changes the order of the parameters or inverts a parameter. Its kernel is $\{H(1),H(r^2)\}$,
+which is nuclear by centrality in $P$. It is the whole nucleus by the index-eight conclusion, or
+directly because a nonassociative loop cannot be generated by two elements together with its
+nucleus.
+
+Using these coordinates, exhaustive evaluation of the $16^3$ ordered triples gives $1344$
+disagreements between the bracketings. In every case the disagreement indicator equals the
+determinant of the three projected vectors. This checks the example independently of the general
+upper bound.
+
+\subhead{A direct count by pairs.}
+Of the $8^2$ ordered pairs in $\mathbb F_2^3$, exactly $7\cdot6=42$ are independent. Each pair has
+four lifts to the Chein loop. Thus $168$ ordered pairs admit eight third inputs and the remaining
+$88$ admit all sixteen. Again the count is $168\cdot8+88\cdot16=2752$. The script
+\texttt{checktables.py} computes both pair counts directly from the multiplication table.
+
+\clearpage
+\appendix
+\small
+\section*{Appendix. Formal verification and provenance}
+\pdfbookmark[1]{Formal verification and provenance}{verification}
+\subhead{The formal statement.}
+The companion project uses Lean~4.37.0-rc1 and a pinned revision of Mathlib. In \texttt{Audit.lean},
+the theorem \texttt{Audit.table\_result} starts with a finite multiplication table, a two-sided
+identity, bijective translations, the identity $(xy)(zx)=(x(yz))x$ and nonassociativity. Let $a(Q)$
+count the ordered associating triples. Given the additional parameter \texttt{GZPublishedInputs},
+the theorem gives $64a(Q)\le43|Q|^3$ and characterises equality by a surjective homomorphism
+$Q\to\mathbb F_2^3$ with kernel exactly $N(Q)$. The theorem \texttt{Audit.canonical\_result} uses
+the quotient by the nucleus itself.
+
+\subhead{What remains external.}
+The following three mathematical inputs in \texttt{Main.lean} are consequences of \cite{GZ}. Their
+derivation from the literature lies outside the formalisation.
+\begin{enumerate}[label=(\roman*)]
+\item The reduced enveloping group realises the loop by the triality multiplication of
+  Section~\ref{sec:triality}. The reducedness argument there checks the extra condition imposed on
+  the group.
+\item For each orbit on a direct product of isomorphic \emph{nonabelian} finite simple groups, the
+  alternatives are the fixed factor, the permuted triple and the Paige case. The coordinate
+  hypotheses in the formal statement transport supports by the stated permutations, since each
+  coordinate automorphism preserves and reflects the identity. The orbit argument in
+  Section~\ref{sec:triality} therefore applies even if the product is not normal in the ambient
+  group. In the triple case the equivariant isomorphism restricts to identifications of the three
+  factors. In the Paige case the intersection formula identifies the supported loop with the
+  associated loop of the factor.
+\item A smallest nonassociative quotient with nonassociative monolith is a Paige loop or its
+  diagonal extension, by the radical and socle argument in Section~\ref{sec:semi}.
+\end{enumerate}
+The upper bound and the forward equality implication use these inputs. The converse, including the
+determinant test, and the existence of an extremiser of order sixteen are proved in Lean without
+them.
+
+\subhead{Checks.}
+The recorded build and kernel replay of 22 December 2026 cover all eleven project modules, including
+the root import. A separate export contains seventeen selected declarations and their dependencies.
+Lean's standalone kernel checker accepted the export, and Nanoda~0.4.31 checked 23\,940 declarations
+including dependencies. The three axioms in the export are \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. The parameter supplying the three mathematical
+inputs remains in the theorem types. The companion archive includes the proof terms, checker logs
+and a script for the two finite examples.
+
+\subhead{Use of AI.}
+Robert Skoczylas initiated this investigation and coordinated the formalisation and checks. OpenAI's
+ChatGPT (Astra) developed the proof strategy, including the three simultaneous tests in
+Section~\ref{sec:affine}, and generated substantial parts of the argument and manuscript. A second
+AI system (Neon) produced the main Lean formalisation. ChatGPT also prepared the additional audit
+statements, ran verification tools and revised the exposition. The available records do not
+establish exact model versions.
+
+\begingroup\small
+\let\oldbib\thebibliography
+\renewcommand{\thebibliography}[1]{\oldbib{#1}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{Levin}
+\bibitem[A]{A} K. Ahmadidelir.
+\href{https://mat.polsl.pl/groups/bedlewo-2015.pdf}{Associativity degree in finite Moufang loops}.
+\emph{Groups and Their Actions}, B\k{e}dlewo, Poland, 22--26 June 2015, conference abstract, p.~2.
+\bibitem[C]{Chein} O. Chein.
+\href{https://doi.org/10.1090/S0002-9947-1974-0330336-3}{Moufang loops of small order. I}.
+\emph{Trans. Amer. Math. Soc.} \textbf{188} (1974), 31--51.
+\bibitem[GGZ]{GGZ} I. B. Gorshkov, A. N. Grishkov and A. V. Zavarnitsine.
+\href{https://doi.org/10.1134/S0001434617010278}{On two problems related to associators of Moufang loops}.
+\emph{Math. Notes} \textbf{101} (2017), 230--233.
+Preprint as \emph{A Moufang loop with exceptional properties of associators},
+\href{https://arxiv.org/abs/1509.00559}{arXiv:1509.00559}.
+\bibitem[GZ]{GZ} A. N. Grishkov and A. V. Zavarnitsine.
+\href{https://doi.org/10.1016/j.jalgebra.2008.08.035}{Sylow's theorem for Moufang loops}.
+\emph{J. Algebra} \textbf{321} (2009), no.~7, 1813--1825.
+Numbering follows \href{https://arxiv.org/abs/0709.2696}{arXiv:0709.2696}.
+\bibitem[Gu]{Gust} W. H. Gustafson.
+\href{https://doi.org/10.1080/00029890.1973.11993437}{What is the probability that two group elements commute?}
+\emph{Amer. Math. Monthly} \textbf{80} (1973), no.~9, 1031--1034.
+\bibitem[Levin]{Levin} I. Levin.
+\href{https://doi.org/10.1080/00927872.2025.2565683}{How associative can a non-associative Moufang loop be?}
+\emph{Comm. Algebra} \textbf{54} (2026), no.~4, 1723--1727.
+Numbering follows \href{https://arxiv.org/abs/2501.02294}{arXiv:2501.02294}.
+\bibitem[NV]{NV} G. P. Nagy and M. Valsecchi.
+\href{https://doi.org/10.1016/j.jalgebra.2006.01.031}{On nilpotent Moufang loops with central associators}.
+\emph{J. Algebra} \textbf{307} (2007), 547--564.
+\end{thebibliography}
+\endgroup
+\end{document}

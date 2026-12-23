@@ -1,0 +1,23 @@
+# Local Lean builds and unpacked proof terms
+.lake/
+*.olean
+*.olean.*
+*.ilean
+*.ir
+*.ndjson
+# Paper build products
+paper/*.aux
+paper/*.out
+paper/*.log
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/main.pdf
+# Local tools
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

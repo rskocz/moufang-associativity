@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint and identify the version of the verification files used."
+title: "The associativity probability of a finite Moufang loop"
+authors:
+  - family-names: Skoczylas
+    given-names: Robert
+    affiliation: Independent Researcher
+    email: rskoczylas10@gmail.com
+type: software
+version: "1.0.0"
+keywords:
+  - Moufang loops
+  - associativity probability
+  - triality
+  - Lean 4
+preferred-citation:
+  type: unpublished
+  title: "The associativity probability of a finite Moufang loop"
+  authors:
+    - family-names: Skoczylas
+      given-names: Robert
+      affiliation: Independent Researcher
+  year: 2026
+  version: "1"
+  notes: "Preprint dated 23 December 2026. Includes a statement on AI contributions."

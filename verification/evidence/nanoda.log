@@ -1,0 +1,45 @@
+theorem MoufangAssoc.Audit.table_result.{u} :
+  forall {L : Type u} [inst._@.Audit.2296331078._hygCtx._hyg.10 : Mul L]
+    [inst._@.Audit.2296331078._hygCtx._hyg.13 : One L] [inst._@.Audit.2296331078._hygCtx._hyg.16 : Fintype L],
+  MoufangAssoc.GZPublishedInputs → (forall (a : L), Eq (HMul.hMul (OfNat.ofNat 1) a) a) → (forall (a : L),
+    Eq (HMul.hMul a (OfNat.ofNat 1)) a) →
+  (forall (a : L), Function.Bijective (fun (b : L) => HMul.hMul a b)) → (forall (b : L),
+    Function.Bijective (fun (a : L) => HMul.hMul a b)) →
+  (forall (x y z : L), Eq (HMul.hMul (HMul.hMul x y) (HMul.hMul z x)) (HMul.hMul (HMul.hMul x (HMul.hMul y z)) x)) →
+  Not (forall (x y z : L), Eq (HMul.hMul (HMul.hMul x y) z) (HMul.hMul x (HMul.hMul y z))) → And
+    (LE.le (HMul.hMul (OfNat.ofNat 64) (MoufangAssoc.Audit.count L))
+      (HMul.hMul (OfNat.ofNat 43) (HPow.hPow (Fintype.card L) (OfNat.ofNat 3))))
+    (Iff
+      (Eq (HMul.hMul (OfNat.ofNat 64) (MoufangAssoc.Audit.count L))
+        (HMul.hMul (OfNat.ofNat 43) (HPow.hPow (Fintype.card L) (OfNat.ofNat 3))))
+      (Exists
+        (fun (π : L → Fin (OfNat.ofNat 3) → ZMod (OfNat.ofNat 2)) =>
+        And (forall (x y : L), Eq (π (HMul.hMul x y)) (HAdd.hAdd (π x) (π y)))
+          (And (Function.Surjective π)
+            (forall (n : L),
+            Iff (Eq (π n) (OfNat.ofNat 0))
+              (forall (a b : L),
+              And (Eq (HMul.hMul (HMul.hMul n a) b) (HMul.hMul n (HMul.hMul a b)))
+                (And (Eq (HMul.hMul (HMul.hMul a n) b) (HMul.hMul a (HMul.hMul n b)))
+                  (Eq (HMul.hMul (HMul.hMul a b) n) (HMul.hMul a (HMul.hMul b n)))))))))) :=
+  _
+
+theorem MoufangAssoc.ahmadidelir_sharpness :
+  Exists
+    (fun (Q : Type 0) =>
+    Exists
+      (fun (x._@.MoufangAssoc.Main.44821862._hygCtx._hyg.15 : MoufangAssoc.MoufangLoop Q) =>
+      Exists
+        (fun (x._@.MoufangAssoc.Main.44821862._hygCtx._hyg.23 : Fintype Q) =>
+        And (Eq (Fintype.card Q) (OfNat.ofNat 16))
+          (And (Not (MoufangAssoc.IsAssociative Q))
+            (Eq (MoufangAssoc.assocProb Q) (HDiv.hDiv (OfNat.ofNat 43) (OfNat.ofNat 64))))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 23940 declarations with no errors

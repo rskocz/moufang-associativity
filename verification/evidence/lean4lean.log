@@ -1,0 +1,33 @@
+lean4lean found a problem in MoufangAssoc:
+failed to read file './moufang_assoc/.lake/build/lib/lean/MoufangAssoc.olean', incompatible header
+lean4lean found a problem in MoufangAssoc.Affine:
+failed to read file './moufang_assoc/.lake/build/lib/lean/MoufangAssoc/Affine.olean', incompatible header
+lean4lean found a problem in MoufangAssoc.Defs:
+failed to read file './moufang_assoc/.lake/build/lib/lean/MoufangAssoc/Defs.olean', incompatible header
+lean4lean found a problem in MoufangAssoc.CheinAndEquality:
+failed to read file './moufang_assoc/.lake/build/lib/lean/MoufangAssoc/CheinAndEquality.olean', incompatible header
+lean4lean found a problem in MoufangAssoc.AffineTransport:
+failed to read file './moufang_assoc/.lake/build/lib/lean/MoufangAssoc/AffineTransport.olean', incompatible header
+lean4lean found a problem in MoufangAssoc.Paige:
+failed to read file './moufang_assoc/.lake/build/lib/lean/MoufangAssoc/Paige.olean', incompatible header
+lean4lean found a problem in MoufangAssoc.TrialityChein:
+failed to read file './moufang_assoc/.lake/build/lib/lean/MoufangAssoc/TrialityChein.olean', incompatible header
+lean4lean found a problem in MoufangAssoc.Quotients:
+failed to read file './moufang_assoc/.lake/build/lib/lean/MoufangAssoc/Quotients.olean', incompatible header
+lean4lean found a problem in MoufangAssoc.Main:
+failed to read file './moufang_assoc/.lake/build/lib/lean/MoufangAssoc/Main.olean', incompatible header
+lean4lean found a problem in MoufangAssoc.Nuclear:
+failed to read file './moufang_assoc/.lake/build/lib/lean/MoufangAssoc/Nuclear.olean', incompatible header
+lean4lean found a problem in MoufangAssoc.Triality:
+failed to read file './moufang_assoc/.lake/build/lib/lean/MoufangAssoc/Triality.olean', incompatible header
+replaying MoufangAssoc
+replaying MoufangAssoc.Affine
+replaying MoufangAssoc.Defs
+replaying MoufangAssoc.CheinAndEquality
+replaying MoufangAssoc.AffineTransport
+replaying MoufangAssoc.Paige
+replaying MoufangAssoc.TrialityChein
+replaying MoufangAssoc.Quotients
+replaying MoufangAssoc.Main
+replaying MoufangAssoc.Nuclear
+replaying MoufangAssoc.Triality

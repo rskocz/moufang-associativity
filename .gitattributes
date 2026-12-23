@@ -1,0 +1,12 @@
+# Keep the checked source bytes stable on all platforms.
+* text=auto eol=lf
+*.pdf binary
+*.xz binary
+verification/moufang_assoc/** -text
+verification/licenses/** -text
+verification/evidence/** -text
+verification/Audit.lean -text
+verification/checktables.py -text
+verification/checkexport.py -text
+verification/targets.txt -text
+verification/nanoda.json -text

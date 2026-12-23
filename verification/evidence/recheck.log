@@ -1,0 +1,27 @@
+moufang_assoc/lake-manifest.json: OK
+moufang_assoc/README.md: OK
+moufang_assoc/lakefile.toml: OK
+moufang_assoc/lean-toolchain: OK
+moufang_assoc/MoufangAssoc/Paige.lean: OK
+moufang_assoc/MoufangAssoc/Triality.lean: OK
+moufang_assoc/MoufangAssoc/Defs.lean: OK
+moufang_assoc/MoufangAssoc/Nuclear.lean: OK
+moufang_assoc/MoufangAssoc/Quotients.lean: OK
+moufang_assoc/MoufangAssoc/Main.lean: OK
+moufang_assoc/MoufangAssoc/TrialityChein.lean: OK
+moufang_assoc/MoufangAssoc/AffineTransport.lean: OK
+moufang_assoc/MoufangAssoc/Affine.lean: OK
+moufang_assoc/MoufangAssoc/CheinAndEquality.lean: OK
+moufang_assoc/MoufangAssoc.lean: OK
+prooftargets.ndjson: OK
+Audit.lean: OK
+targets.txt: OK
+nanoda.json: OK
+checktables.py: OK
+checkexport.py: OK
+All 17 named declarations found. Exported axioms ['Classical.choice', 'Quot.sound', 'propext']
+Chein M(D8,2) order 16 nucleus size 2 associating triples 2752 of 4096 probability 43/64
+  |S_xy| -> pair count {8: 168, 16: 88}
+Paige M(2) order 120 nucleus size 1 associating triples 179712 of 1728000 probability 13/125
+  |S_xy| -> pair count {6: 6048, 8: 1512, 12: 6048, 24: 378, 120: 414}
+Lean default kernel accepts the solution

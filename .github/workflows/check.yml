@@ -1,0 +1,30 @@
+name: Check archived Lean proof
+"on":
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Verify the distribution and unpack the Lean kernel checker
+        shell: bash
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          package=lean-4.37.0-rc1-linux
+          curl -fsSL --retry 3 -o lean.tar.zst "https://github.com/leanprover/lean4/releases/download/v4.37.0-rc1/$package.tar.zst"
+          echo '2e1bbb832870bb81b7131cb70b13aec2cc7ed9f22e2bdbb236b86076ae20382d  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst --wildcards "$package/bin/lean" "$package/bin/leanchecker-paranoid" "$package/lib/*.so*"
+          echo "$PWD/$package/bin" >> "$GITHUB_PATH"
+      - name: Check release files, examples and proof terms
+        shell: bash
+        run: |
+          sha256sum -c SHA256SUMS
+          bash verification/recheck.sh lean

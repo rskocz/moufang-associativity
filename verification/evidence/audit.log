@@ -1,0 +1,228 @@
+structure MoufangAssoc.GZPublishedInputs.{u} : Prop
+number of parameters: 0
+fields:
+  MoufangAssoc.GZPublishedInputs.enveloping_triality : ∀ (R : Type u) [inst : MoufangAssoc.MoufangLoop R] [Fintype R],
+      MoufangAssoc.IsMinimalNonassoc R → ∃ D x T e, ∀ (a b : R), e (a * b) = T.mulM (e a) (e b)
+  MoufangAssoc.GZPublishedInputs.s_simple_orbit_classification : ∀ (D : Type u) [inst : Group D]
+      (T : MoufangAssoc.TrialityData D) (V : Subgroup D) (hVσ : ∀ v ∈ V, T.σ v ∈ V) (hVρ : ∀ v ∈ V, T.ρ v ∈ V)
+      (F : Type u) [inst_1 : Group F] [inst_2 : Fintype F] [IsSimpleGroup F],
+      (¬∀ (a b : F), a * b = b * a) →
+        ∀ (n : ℕ) [NeZero n] (eV : ↥V ≃* (Fin n → F)) (π_σ π_ρ : Equiv.Perm (Fin n)),
+          (∀ (v : ↥V) (i : Fin n), ∃ φ, eV ⟨T.σ ↑v, ⋯⟩ i = φ (eV v (π_σ⁻¹ i))) →
+            (∀ (v : ↥V) (i : Fin n), ∃ φ, eV ⟨T.ρ ↑v, ⋯⟩ i = φ (eV v (π_ρ⁻¹ i))) →
+              MoufangAssoc.GZLemma4 T V hVσ hVρ eV π_σ π_ρ
+  MoufangAssoc.GZPublishedInputs.paige_monolith_classification : ∀ (R : Type u) [inst : MoufangAssoc.MoufangLoop R]
+      [Fintype R],
+      MoufangAssoc.IsMinimalNonassoc R →
+        ∀ (A : MoufangAssoc.NormalSubloop R),
+          A ≠ ⊥ →
+            (∀ (K : MoufangAssoc.NormalSubloop R), K ≠ ⊥ → A.carrier ⊆ K.carrier) →
+              (∃ a ∈ A, ∃ b ∈ A, ∃ c ∈ A, ¬MoufangAssoc.Assoc a b c) →
+                ∃ F x x_1,
+                  Nonempty (MoufangAssoc.LoopEquiv R (MoufangAssoc.PaigeSimple F)) ∨
+                    Odd (Fintype.card F) ∧ Nonempty (MoufangAssoc.LoopEquiv R (MoufangAssoc.PaigeExt F))
+constructor:
+  MoufangAssoc.GZPublishedInputs.mk.{u}
+    (enveloping_triality :
+      ∀ (R : Type u) [inst : MoufangAssoc.MoufangLoop R] [Fintype R],
+        MoufangAssoc.IsMinimalNonassoc R → ∃ D x T e, ∀ (a b : R), e (a * b) = T.mulM (e a) (e b))
+    (s_simple_orbit_classification :
+      ∀ (D : Type u) [inst : Group D] (T : MoufangAssoc.TrialityData D) (V : Subgroup D) (hVσ : ∀ v ∈ V, T.σ v ∈ V)
+        (hVρ : ∀ v ∈ V, T.ρ v ∈ V) (F : Type u) [inst_1 : Group F] [inst_2 : Fintype F] [IsSimpleGroup F],
+        (¬∀ (a b : F), a * b = b * a) →
+          ∀ (n : ℕ) [NeZero n] (eV : ↥V ≃* (Fin n → F)) (π_σ π_ρ : Equiv.Perm (Fin n)),
+            (∀ (v : ↥V) (i : Fin n), ∃ φ, eV ⟨T.σ ↑v, ⋯⟩ i = φ (eV v (π_σ⁻¹ i))) →
+              (∀ (v : ↥V) (i : Fin n), ∃ φ, eV ⟨T.ρ ↑v, ⋯⟩ i = φ (eV v (π_ρ⁻¹ i))) →
+                MoufangAssoc.GZLemma4 T V hVσ hVρ eV π_σ π_ρ)
+    (paige_monolith_classification :
+      ∀ (R : Type u) [inst : MoufangAssoc.MoufangLoop R] [Fintype R],
+        MoufangAssoc.IsMinimalNonassoc R →
+          ∀ (A : MoufangAssoc.NormalSubloop R),
+            A ≠ ⊥ →
+              (∀ (K : MoufangAssoc.NormalSubloop R), K ≠ ⊥ → A.carrier ⊆ K.carrier) →
+                (∃ a ∈ A, ∃ b ∈ A, ∃ c ∈ A, ¬MoufangAssoc.Assoc a b c) →
+                  ∃ F x x_1,
+                    Nonempty (MoufangAssoc.LoopEquiv R (MoufangAssoc.PaigeSimple F)) ∨
+                      Odd (Fintype.card F) ∧ Nonempty (MoufangAssoc.LoopEquiv R (MoufangAssoc.PaigeExt F))) :
+    MoufangAssoc.GZPublishedInputs
+class MoufangAssoc.MoufangLoop.{u_1} (Q : Type u_1) : Type u_1
+number of parameters: 1
+parents:
+  MoufangAssoc.MoufangLoop.toMul : Mul Q
+  MoufangAssoc.MoufangLoop.toOne : One Q
+  MoufangAssoc.MoufangLoop.toInv : Inv Q
+fields:
+  Mul.mul : Q → Q → Q
+  One.one : Q
+  Inv.inv : Q → Q
+  MoufangAssoc.MoufangLoop.one_mul : ∀ (x : Q), 1 * x = x
+  MoufangAssoc.MoufangLoop.mul_one : ∀ (x : Q), x * 1 = x
+  MoufangAssoc.MoufangLoop.inv_mul_cancel_left : ∀ (x y : Q), x⁻¹ * (x * y) = y
+  MoufangAssoc.MoufangLoop.mul_inv_cancel_right : ∀ (x y : Q), x * y * y⁻¹ = x
+  MoufangAssoc.MoufangLoop.moufang : ∀ (x y z : Q), x * y * (z * x) = x * (y * z) * x
+  MoufangAssoc.MoufangLoop.moufang_left : ∀ (x y z : Q), x * y * x * z = x * (y * (x * z))
+constructor:
+  MoufangAssoc.MoufangLoop.mk.{u_1} {Q : Type u_1} [toMul : Mul Q] [toOne : One Q] [toInv : Inv Q]
+    (one_mul : ∀ (x : Q), 1 * x = x) (mul_one : ∀ (x : Q), x * 1 = x)
+    (inv_mul_cancel_left : ∀ (x y : Q), x⁻¹ * (x * y) = y) (mul_inv_cancel_right : ∀ (x y : Q), x * y * y⁻¹ = x)
+    (moufang : ∀ (x y z : Q), x * y * (z * x) = x * (y * z) * x)
+    (moufang_left : ∀ (x y z : Q), x * y * x * z = x * (y * (x * z))) : MoufangAssoc.MoufangLoop Q
+field notation resolution order:
+  MoufangAssoc.MoufangLoop, Mul, One, Inv
+def MoufangAssoc.assocProb.{u_2} : (Q : Type u_2) → [MoufangAssoc.MoufangLoop Q] → [Fintype Q] → ℚ :=
+fun Q [MoufangAssoc.MoufangLoop Q] [Fintype Q] => ↑{t | MoufangAssoc.Assoc t.1 t.2.1 t.2.2}.card / ↑(Fintype.card Q) ^ 3
+def MoufangAssoc.Nucleus.{u_2} : (Q : Type u_2) → [MoufangAssoc.MoufangLoop Q] → Set Q :=
+fun Q [MoufangAssoc.MoufangLoop Q] => {n | ∀ (x y : Q), MoufangAssoc.Assoc n x y}
+def MoufangAssoc.Audit.QuotientIsCube.{u} : (Q : Type u) → [MoufangAssoc.MoufangLoop Q] → Prop :=
+fun Q [MoufangAssoc.MoufangLoop Q] =>
+  ∃ φ, ∀ (a b : MoufangAssoc.LoopQuotient (MoufangAssoc.nucleusNormalSubloop Q)), φ (a * b) = φ a + φ b
+@MoufangAssoc.minimalQuotientStructure_of_GZ : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q],
+  MoufangAssoc.GZPublishedInputs → ¬MoufangAssoc.IsAssociative Q → Nonempty (MoufangAssoc.MinimalQuotientStructure Q)
+'MoufangAssoc.minimalQuotientStructure_of_GZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.mkMinimalQuotientStructure_of_GZ : {Q : Type u_1} →
+  [inst : MoufangAssoc.MoufangLoop Q] →
+    [inst_1 : Fintype Q] →
+      MoufangAssoc.GZPublishedInputs → ¬MoufangAssoc.IsAssociative Q → MoufangAssoc.MinimalQuotientStructure Q
+'MoufangAssoc.mkMinimalQuotientStructure_of_GZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.ahmadidelir_conjecture_bound_of_GZ : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q],
+  MoufangAssoc.GZPublishedInputs →
+    ¬MoufangAssoc.IsAssociative Q →
+      MoufangAssoc.assocProb Q ≤ 43 / 64 ∧
+        (MoufangAssoc.assocProb Q = 43 / 64 → 8 * MoufangAssoc.cardSet (MoufangAssoc.Nucleus Q) = Fintype.card Q)
+'MoufangAssoc.ahmadidelir_conjecture_bound_of_GZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.ahmadidelir_conjecture_equality_of_GZ : ∀ {Q Q_N : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] [inst_2 : MoufangAssoc.MoufangLoop Q_N] [Fintype Q_N],
+  MoufangAssoc.GZPublishedInputs →
+    ¬MoufangAssoc.IsAssociative Q →
+      ∀ (qN : Q → Q_N),
+        (∀ (a b : Q), qN (a * b) = qN a * qN b) →
+          Function.Surjective qN →
+            (∀ (x : Q), qN x = 1 ↔ x ∈ MoufangAssoc.Nucleus Q) →
+              MoufangAssoc.assocProb Q = 43 / 64 → ∃ φ, ∀ (a b : Q_N), φ (a * b) = φ a + φ b
+'MoufangAssoc.ahmadidelir_conjecture_equality_of_GZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.ahmadidelir_conjecture_converse : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q]
+  [inst_1 : Fintype Q] (π : Q → Fin 3 → ZMod 2),
+  (∀ (a b : Q), π (a * b) = π a + π b) →
+    Function.Surjective π →
+      (∀ (x : Q), π x = 0 ↔ x ∈ MoufangAssoc.Nucleus Q) →
+        MoufangAssoc.assocProb Q = 43 / 64 ∧
+          ∀ (x y z : Q), MoufangAssoc.Assoc x y z ↔ MoufangAssoc.det3 (π x) (π y) (π z) = 0
+'MoufangAssoc.ahmadidelir_conjecture_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+MoufangAssoc.ahmadidelir_sharpness : ∃ Q x x_1,
+  Fintype.card Q = 16 ∧ ¬MoufangAssoc.IsAssociative Q ∧ MoufangAssoc.assocProb Q = 43 / 64
+'MoufangAssoc.ahmadidelir_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.nuclear_monolith_to_NuclearExtension : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [Fintype Q],
+  MoufangAssoc.IsMinimalNonassoc Q →
+    MoufangAssoc.Nucleus Q ≠ {1} →
+      ∃ G x x_1 p, ∃ (x_2 : Fact (Nat.Prime p)), ∃ A x_3 x_4, Nonempty (MoufangAssoc.NuclearExtension Q G p A)
+'MoufangAssoc.nuclear_monolith_to_NuclearExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.abelian_monolith_to_AffineExtension : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [Fintype Q],
+  MoufangAssoc.IsMinimalNonassoc Q →
+    MoufangAssoc.Nucleus Q = {1} →
+      ∀ (A : MoufangAssoc.NormalSubloop Q),
+        A ≠ ⊥ →
+          (∀ (K : MoufangAssoc.NormalSubloop Q), K ≠ ⊥ → A.carrier ⊆ K.carrier) →
+            (∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, MoufangAssoc.Assoc a b c) →
+              (∀ a ∈ A, ∀ b ∈ A, a * b = b * a) →
+                ∀ {D : Type u_1} [inst_2 : Group D] (T : MoufangAssoc.TrialityData D) (eQ : Q ≃ T.M),
+                  (∀ (a b : Q), eQ (a * b) = T.mulM (eQ a) (eQ b)) →
+                    (∀ (V : Subgroup D) (hVσ : ∀ v ∈ V, T.σ v ∈ V) (hVρ : ∀ v ∈ V, T.ρ v ∈ V) (F : Type u_1)
+                        [inst : Group F] [inst_3 : Fintype F] [IsSimpleGroup F],
+                        (¬∀ (a b : F), a * b = b * a) →
+                          ∀ (n : ℕ) [NeZero n] (eV : ↥V ≃* (Fin n → F)) (π_σ π_ρ : Equiv.Perm (Fin n)),
+                            (∀ (v : ↥V) (i : Fin n), ∃ φ, eV ⟨T.σ ↑v, ⋯⟩ i = φ (eV v (π_σ⁻¹ i))) →
+                              (∀ (v : ↥V) (i : Fin n), ∃ φ, eV ⟨T.ρ ↑v, ⋯⟩ i = φ (eV v (π_ρ⁻¹ i))) →
+                                MoufangAssoc.GZLemma4 T V hVσ hVρ eV π_σ π_ρ) →
+                      ∃ G x x_1 p,
+                        ∃ (x_2 : Fact (Nat.Prime p)),
+                          ∃ U x_3 x_4 x_5 E, ¬∀ (w : U), E.e.symm (1, w) ∈ MoufangAssoc.Nucleus Q
+'MoufangAssoc.abelian_monolith_to_AffineExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+MoufangAssoc.paigeSimple_strict_half_bound : ∀ (F : Type u_1) [inst : Field F] [inst_1 : Fintype F]
+  (x y : MoufangAssoc.PaigeSimple F),
+  MoufangAssoc.S_xy x y ≠ Set.univ →
+    2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) < Fintype.card (MoufangAssoc.PaigeSimple F)
+'MoufangAssoc.paigeSimple_strict_half_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+MoufangAssoc.paigeExt_strict_half_bound : ∀ (F : Type u_1) [inst : Field F] [inst_1 : Fintype F]
+  (x y : MoufangAssoc.PaigeExt F),
+  MoufangAssoc.S_xy x y ≠ Set.univ →
+    2 * MoufangAssoc.cardSet (MoufangAssoc.S_xy x y) < Fintype.card (MoufangAssoc.PaigeExt F)
+'MoufangAssoc.paigeExt_strict_half_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.nonabelian_group_monolith_to_Chein : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [Fintype Q],
+  MoufangAssoc.IsMinimalNonassoc Q →
+    ∀ (A : MoufangAssoc.NormalSubloop Q),
+      A ≠ ⊥ →
+        (∀ (K : MoufangAssoc.NormalSubloop Q), K ≠ ⊥ → A.carrier ⊆ K.carrier) →
+          (∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, MoufangAssoc.Assoc a b c) →
+            (¬∀ a ∈ A, ∀ b ∈ A, a * b = b * a) →
+              ∀ {D : Type u_1} [inst_2 : Group D] (T : MoufangAssoc.TrialityData D) (eQ : Q ≃ T.M),
+                (∀ (a b : Q), eQ (a * b) = T.mulM (eQ a) (eQ b)) →
+                  (∀ (V : Subgroup D) (hVσ : ∀ v ∈ V, T.σ v ∈ V) (hVρ : ∀ v ∈ V, T.ρ v ∈ V) (F : Type u_1)
+                      [inst : Group F] [inst_3 : Fintype F] [IsSimpleGroup F],
+                      (¬∀ (a b : F), a * b = b * a) →
+                        ∀ (n : ℕ) [NeZero n] (eV : ↥V ≃* (Fin n → F)) (π_σ π_ρ : Equiv.Perm (Fin n)),
+                          (∀ (v : ↥V) (i : Fin n), ∃ φ, eV ⟨T.σ ↑v, ⋯⟩ i = φ (eV v (π_σ⁻¹ i))) →
+                            (∀ (v : ↥V) (i : Fin n), ∃ φ, eV ⟨T.ρ ↑v, ⋯⟩ i = φ (eV v (π_ρ⁻¹ i))) →
+                              MoufangAssoc.GZLemma4 T V hVσ hVρ eV π_σ π_ρ) →
+                    ∃ P x x_1 iso, (¬∀ (a b : P), a * b = b * a) ∧ ∀ (a b : Q), iso (a * b) = iso a * iso b
+'MoufangAssoc.nonabelian_group_monolith_to_Chein' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.charSimple_nonabelian_decomp : ∀ {V : Type u_1} [inst : Group V] [Fintype V],
+  (∀ (K : Subgroup V), K.Characteristic → K = ⊥ ∨ K = ⊤) →
+    (¬∀ (x y : V), x * y = y * x) →
+      ∃ F x x_1 n,
+        ∃ (_ : NeZero n),
+          ∃ e,
+            IsSimpleGroup F ∧
+              (¬∀ (a b : F), a * b = b * a) ∧
+                ∀ (α : MulAut V), ∃ π φ, ∀ (v : Fin n → F) (i : Fin n), e (α (e.symm v)) i = (φ i) (v (π⁻¹ i))
+'MoufangAssoc.charSimple_nonabelian_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Audit.fromSingleLaw : {Q : Type u_1} →
+  [inst : Mul Q] →
+    [inst_1 : One Q] →
+      (∀ (a : Q), 1 * a = a) →
+        (∀ (a : Q), a * 1 = a) →
+          (∀ (a : Q), Function.Bijective fun b => a * b) →
+            (∀ (b : Q), Function.Bijective fun a => a * b) →
+              (∀ (x y z : Q), x * y * (z * x) = x * (y * z) * x) → MoufangAssoc.MoufangLoop Q
+'MoufangAssoc.Audit.fromSingleLaw' depends on axioms: [Classical.choice]
+@MoufangAssoc.Audit.count_agrees : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  MoufangAssoc.assocProb Q = ↑(MoufangAssoc.Audit.count Q) / ↑(Fintype.card Q) ^ 3
+'MoufangAssoc.Audit.count_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Audit.canonical_converse : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  MoufangAssoc.Audit.QuotientIsCube Q → MoufangAssoc.assocProb Q = 43 / 64
+'MoufangAssoc.Audit.canonical_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Audit.canonical_result : ∀ {Q : Type u_1} [inst : MoufangAssoc.MoufangLoop Q] [inst_1 : Fintype Q],
+  MoufangAssoc.GZPublishedInputs →
+    (¬∀ (x y z : Q), x * y * z = x * (y * z)) →
+      MoufangAssoc.assocProb Q ≤ 43 / 64 ∧ (MoufangAssoc.assocProb Q = 43 / 64 ↔ MoufangAssoc.Audit.QuotientIsCube Q)
+'MoufangAssoc.Audit.canonical_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MoufangAssoc.Audit.table_result : ∀ {L : Type u_1} [inst : Mul L] [inst_1 : One L] [inst_2 : Fintype L],
+  MoufangAssoc.GZPublishedInputs →
+    (∀ (a : L), 1 * a = a) →
+      (∀ (a : L), a * 1 = a) →
+        (∀ (a : L), Function.Bijective fun b => a * b) →
+          (∀ (b : L), Function.Bijective fun a => a * b) →
+            (∀ (x y z : L), x * y * (z * x) = x * (y * z) * x) →
+              (¬∀ (x y z : L), x * y * z = x * (y * z)) →
+                64 * MoufangAssoc.Audit.count L ≤ 43 * Fintype.card L ^ 3 ∧
+                  (64 * MoufangAssoc.Audit.count L = 43 * Fintype.card L ^ 3 ↔
+                    ∃ π,
+                      (∀ (x y : L), π (x * y) = π x + π y) ∧
+                        Function.Surjective π ∧
+                          ∀ (n : L),
+                            π n = 0 ↔
+                              ∀ (a b : L), n * a * b = n * (a * b) ∧ a * n * b = a * (n * b) ∧ a * b * n = a * (b * n))
+'MoufangAssoc.Audit.table_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+MoufangAssoc.Defs  138 declarations
+MoufangAssoc.Nuclear  106 declarations
+MoufangAssoc.AffineTransport  249 declarations
+MoufangAssoc.CheinAndEquality  201 declarations
+MoufangAssoc.Affine  102 declarations
+MoufangAssoc.Quotients  121 declarations
+MoufangAssoc.Paige  313 declarations
+MoufangAssoc.Triality  117 declarations
+MoufangAssoc.TrialityChein  84 declarations
+MoufangAssoc.Main  111 declarations
+MoufangAssoc  0 declarations
+PASS  11 project modules, 1542 declarations, 1141 theorem entries, no other axioms.
